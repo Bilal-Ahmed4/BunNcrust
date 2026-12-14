@@ -1,0 +1,20 @@
+import { NextRequest, NextResponse } from "next/server";
+import { apiErrorResponse } from "@/lib/server/errors";
+import { applyMockNetworkEffects } from "@/lib/server/latency";
+import { getOrderingProvider, toPublicOrder } from "@/lib/server/repo";
+
+export async function GET(
+  request: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  const chaosError = await applyMockNetworkEffects(request.headers);
+  if (chaosError) return chaosError;
+
+  const { id } = await context.params;
+  const order = await getOrderingProvider().getOrder(id);
+  if (!order) {
+    return apiErrorResponse("NOT_FOUND", { orderId: id });
+  }
+
+  return NextResponse.json(toPublicOrder(order));
+}

@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+
+# Next.js / build
+/.next/
+/out/
+/build/
+/dist/
+next-env.d.ts
+
+# Environment & secrets (NEVER commit real phone numbers, PINs, or secrets)
+.env
+.env*.local
+!.env.example
+
+# Testing & coverage
+/coverage/
+/playwright-report/
+/test-results/
+
+# Private raw evidence (consent forms, photos, audio/video recordings stay OUTSIDE git)
+/private-evidence/
+*.m4a
+*.mp3
+*.wav
+*.mp4
+*.mov
+
+# OS / editor
+.DS_Store
+*.tsbuildinfo

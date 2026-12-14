@@ -1,0 +1,15 @@
+# Assumptions Log
+
+Every assumption made where human/client/course input is pending is logged here with how to reverse it once confirmed.
+
+| ID | Topic | Assumption Used | Source / Default | How to Reverse | Status |
+|---|---|---|---|---|---|
+| **ASM-01** | Git & Figma state | GitHub repo `Bilal-Ahmed4/BunNcrust` started empty (verified via `git ls-remote`); no Figma file exists yet. | §23.2 Q1 + remote check 2026-12-14 | Pull/merge if team creates separate branches; link Figma URL in `docs/03-hifi/prototype-link.md` when Alok creates it. | Active |
+| **ASM-02** | Owner menu & assets | No owner menu file, product photos, or written brand permission yet; seed menu uses proposal Figure 2 verified items only, unknown prices flagged `priceTBC`, and icon placeholders for photos. | §23.2 Q2, Appendix A | Replace `menu.seed.ts` entries, `source` metadata, and local `/public/images/menu/*` assets once owner consent and menu list arrive. | Active |
+| **ASM-03** | Hi-fi prototype tool | No Figma MCP connector; designer (Alok) builds clickable Figma frames from agent-produced specs, component tables, and CSS/JSON tokens. Coded prototypes do not substitute unless instructor confirms in writing. | §23.2 Q3–Q4 + user prompt | If instructor approves coded `/design/*` preview in writing, update P3 deliverables accordingly. | Active |
+| **ASM-04** | Store ops & payment | Delivery zones (H-13 & adjacent sectors), fees, minimum order, and opening hours use `⟦CONFIRM WITH MANAGER⟧` placeholders; payment method is cash only. | §23.2 Q5 + user prompt | Update `src/data/store.seed.ts` once manager confirms real operational values. | Active |
+| **ASM-05** | Hosting & demo mode | Deploy on Vercel default subdomain with `NEXT_PUBLIC_DEMO_MODE=true` banner permanently visible during all customer sessions. | §23.2 Q6, Q11 | Set custom domain or turn off demo banner only with written owner approval. | Active |
+| **ASM-06** | Urdu typography & digits | Western digits (`0–9`) in both `en` and `ur`; Urdu font (Noto Nastaliq Urdu vs Noto Naskh Arabic) will be decided in P2 with Urdu-reading participants. | §8.2, §23.2 Q8 + user prompt | Update font CSS variable and write ADR-0002 in P2 after preference test. | Active |
+| **ASM-07** | Heuristic evaluators & staff devices | All 3 team members (Aqib, Alok, Bilal) perform independent heuristic evaluations; staff console targets a 10" tablet and desktop. | §23.2 Q9–Q10 + user prompt | Adjust staff breakpoints or evaluator roster if course/restaurant hardware differs. | Active |
+| **ASM-08** | AI disclosure | AI tool usage disclosure is required by the course; `docs/ai-usage-log.md` tracks all AI-assisted artefacts for team review and viva defence. | §20.4, §23.2 Q7 + user prompt | Format appendix in P6 report according to final instructor template. | Active |
+| **ASM-09** | Vendor integration | Third-party platform (ePOSmatic) integration is out of scope this semester; `OrderingProvider` seam + `VendorProvider` interface + `integration-readiness.md` suffice. | §6.3 + user prompt | Implement `VendorProvider` only in a future phase if owner grants written API access. | Active |

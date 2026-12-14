@@ -1,0 +1,65 @@
+{
+  "app": {
+    "name": "Bun N Crust",
+    "demoBanner": "Prototype for a university project — orders are not sent to the restaurant.",
+    "skipToMenu": "Skip to menu",
+    "p0Notice": "P0 Foundation Scaffold — User-facing UI will be built in Phase 4 after approved Phase 2–3 prototypes."
+  },
+  "common": {
+    "menu": "Menu",
+    "search": "Search",
+    "searchPlaceholder": "Search pizza, burger, fries…",
+    "popular": "Popular",
+    "add": "Add",
+    "addToCart": "Add to cart",
+    "viewCart": "View cart",
+    "yourOrder": "Your order",
+    "placeOrder": "Place order",
+    "delivery": "Delivery",
+    "takeaway": "Takeaway",
+    "subtotal": "Items total",
+    "deliveryFee": "Delivery fee",
+    "total": "Total",
+    "undo": "Undo",
+    "removed": "Removed from cart",
+    "cancelOrder": "Cancel order",
+    "eta": "Estimated time",
+    "open": "Open now",
+    "closed": "Closed",
+    "soldOut": "Sold out",
+    "priceTbc": "Price to be confirmed",
+    "textSize": "Text size",
+    "highContrast": "High contrast",
+    "language": "Language",
+    "retry": "Try again",
+    "callUs": "Call the restaurant",
+    "emptyCart": "Your cart is empty",
+    "cashOnly": "Cash on delivery / at counter"
+  },
+  "review": {
+    "title": "Check your order"
+  },
+  "status": {
+    "received": "Order received",
+    "confirmed": "Order confirmed",
+    "preparing": "Being prepared",
+    "ready": "Ready for pickup",
+    "out": "On the way",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "error": {
+    "generic": "Something went wrong. Your cart is safe.",
+    "ITEM_SOLD_OUT": "One of the items in your cart just sold out.",
+    "PRICE_CHANGED": "An item price changed. Please review the updated total.",
+    "STORE_CLOSED": "Bun N Crust is currently closed for online orders.",
+    "OUT_OF_ZONE": "Delivery is not available in that sector. Try another sector or Takeaway.",
+    "BELOW_MINIMUM": "Your order is below the minimum amount for delivery.",
+    "VALIDATION": "Please check the highlighted details and try again.",
+    "RATE_LIMITED": "Too many attempts. Please wait a moment and try again.",
+    "NOT_FOUND": "We could not find that record.",
+    "UNAUTHORIZED": "Please sign in with a valid staff PIN.",
+    "CONFLICT": "That order can no longer be updated in its current state.",
+    "INTERNAL": "Something went wrong on our side. Your cart is safe."
+  }
+}

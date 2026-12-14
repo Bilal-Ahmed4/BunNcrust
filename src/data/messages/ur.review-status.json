@@ -1,0 +1,13 @@
+{
+  "_note": "Every Urdu string starts as needs_review until verified by a native Urdu reader (MASTER_BRIEF §14.4).",
+  "status": "needs_review",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "keysPendingReview": [
+    "app.*",
+    "common.*",
+    "review.*",
+    "status.*",
+    "error.*"
+  ]
+}
