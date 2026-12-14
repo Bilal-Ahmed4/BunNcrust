@@ -1,1 +1,4 @@
 id,type,date,participant_code,description,file_name,shared_folder_path,consent_ref,used_in_report
+BASE-01,BASE,2026-12-14,N/A (browser audit),Lighthouse mobile (390x844 Slow 4G) and axe-core reports on bunncrust.com,lighthouse-mobile.report.json / axe-*.json,private-evidence/baseline-audit/,N/A (public site),yes
+BASE-02,REC,2026-12-14,N/A (browser audit),Playwright 390x844 mobile walkthrough recordings (entry/T1/T4/T5/remove),walkthrough-*.webm,private-evidence/baseline-audit/recordings/,N/A (public site),yes
+BASE-03,PHOTO,2026-12-14,N/A (browser audit),Mobile 390x844 screenshots across landing/menu/customisation/cart/checkout/zoom,01..17_*.png,private-evidence/baseline-audit/screenshots/,N/A (public site),yes
