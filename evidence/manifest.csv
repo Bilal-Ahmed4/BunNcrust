@@ -2,3 +2,24 @@ id,type,date,participant_code,description,file_name,shared_folder_path,consent_r
 BASE-01,BASE,2026-12-14,N/A (browser audit),Lighthouse mobile (390x844 Slow 4G) and axe-core reports on bunncrust.com,lighthouse-mobile.report.json / axe-*.json,private-evidence/baseline-audit/,N/A (public site),yes
 BASE-02,REC,2026-12-14,N/A (browser audit),Playwright 390x844 mobile walkthrough recordings (entry/T1/T4/T5/remove),walkthrough-*.webm,private-evidence/baseline-audit/recordings/,N/A (public site),yes
 BASE-03,PHOTO,2026-12-14,N/A (browser audit),Mobile 390x844 screenshots across landing/menu/customisation/cart/checkout/zoom,01..17_*.png,private-evidence/baseline-audit/screenshots/,N/A (public site),yes
+BASE-04,BASE,2026-12-15,N/A (manual device check),Real-device Android + TalkBack assessment on bunncrust.com,baseline-device-checklist.md,PRIVATE FOLDER PATH NOT PROVIDED,N/A (public site),yes
+INT-01,INT,2026-12-10,INT-01,Anonymised interview notes,INT-01_2026-12-10_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-001,yes
+INT-02,INT,2026-12-11,INT-02,Anonymised interview notes,INT-02_2026-12-11_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-002,yes
+INT-03,INT,2026-12-12,INT-03,Anonymised interview notes,INT-03_2026-12-12_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-003,yes
+INT-04,INT,2026-12-13,INT-04,Anonymised interview notes,INT-04_2026-12-13_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-004,no
+INT-05,INT,2026-12-14,INT-05,Anonymised interview notes,INT-05_2026-12-14_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-005,yes
+INT-06,INT,2026-12-15,INT-06,Anonymised interview notes,INT-06_2026-12-15_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-006,yes
+INT-07,INT,2026-12-15,INT-07,Anonymised interview notes,INT-07_2026-12-15_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-007,yes
+OBS-01,OBS,2026-12-10,OBS-01,Anonymised order-handling observation,OBS-01_2026-12-10_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-01,no
+OBS-02,OBS,2026-12-10,OBS-02,Anonymised order-handling observation,OBS-02_2026-12-10_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-02,yes
+OBS-03,OBS,2026-12-11,OBS-03,Anonymised order-handling observation,OBS-03_2026-12-11_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-03,yes
+OBS-04,OBS,2026-12-11,OBS-04,Anonymised order-handling observation,OBS-04_2026-12-11_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-04,yes
+OBS-05,OBS,2026-12-12,OBS-05,Anonymised order-handling observation,OBS-05_2026-12-12_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-05,no
+OBS-06,OBS,2026-12-12,OBS-06,Anonymised order-handling observation,OBS-06_2026-12-12_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-06,yes
+OBS-07,OBS,2026-12-13,OBS-07,Anonymised order-handling observation,OBS-07_2026-12-13_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-07,yes
+OBS-08,OBS,2026-12-13,OBS-08,Anonymised order-handling observation,OBS-08_2026-12-13_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-08,no
+OBS-09,OBS,2026-12-14,OBS-09,Anonymised order-handling observation,OBS-09_2026-12-14_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-09,yes
+OBS-10,OBS,2026-12-14,OBS-10,Anonymised order-handling observation,OBS-10_2026-12-14_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-10,yes
+OBS-11,OBS,2026-12-15,OBS-11,Anonymised order-handling observation,OBS-11_2026-12-15_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-11,no
+OBS-12,OBS,2026-12-15,OBS-12,Anonymised order-handling observation,OBS-12_2026-12-15_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-12,yes
+OBS-13,OBS,2026-12-15,OBS-13,Anonymised TalkBack order-handling observation,OBS-13_2026-12-15_notes.md,PRIVATE FOLDER PATH NOT PROVIDED,CONS-CLIENT-13,yes

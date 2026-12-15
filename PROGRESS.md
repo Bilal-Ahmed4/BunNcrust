@@ -1,8 +1,15 @@
 # Bun N Crust HCI Project — Progress Tracker
 
-**Current Phase:** `P0 — Setup (Closed & tagged p0-complete; awaiting human P1 data in docs/01-requirements/raw/)`  
-**Last Updated:** 2026-12-15  
+**Current Phase:** `P1 — Conditionally Closed (approved at n=6 interviews / n=9 observations; tagged p1-complete locally; entering P2 Low-Fidelity while open P1 gaps stay tracked)`
+**Last Updated:** 2026-12-16
 **Repository:** `https://github.com/Bilal-Ahmed4/BunNcrust` (local commits only; not pushed without explicit user approval)
+
+## Done in P1
+- Replaced anonymised note summaries from the latest supplied session sheet and updated manifest selection (`INT-03=yes`, `INT-04=no`; `OBS-01/05/08=no`).
+- Added `INT-06`, `INT-07`, `OBS-11`–`OBS-13` (`OBS-11` excluded; `OBS-12` and `OBS-13` included) and partial Galaxy A54 / Android 14 / Chrome / TalkBack findings in `baseline-device-checklist.md` (`BASE-04`).
+- Rebuilt `docs/01-requirements/synthesis.md` strictly from included `raw/` records (`n=6` interviews `INT-01`–`03`, `05`–`07`; `n=9` observations `OBS-02`–`04`, `06`–`07`, `09`–`10`, `12`–`13`; plus `BASE-01`–`04`): `40` atomic observations (`AO-01`–`AO-40`), `7` affinity themes with counts & H-12/H-13 tags, supporting quotes/terms by code, Customer & Staff journey maps, `5` HMWs, Customer & Staff HTA with error-prone steps, and honest gaps.
+- Regenerated downstream P1 deliverables from `synthesis.md` (`n=6/9`): `docs/01-requirements/requirements.md` (`FR-01`–`FR-14`, `NFR-01`–`NFR-09`, §4 scope review), `docs/01-requirements/personas.md` v2 (removing ungrounded draft traits), `docs/01-requirements/scenarios.md` (`SC-01`–`SC-04`), and `docs/hci-traceability.md` (`TR-001`–`TR-015`).
+- Recorded conditional P1 approval (`n=6` interviews / `n=9` observations) and §3.1 scope sign-off (`F6` `"Your usual"` → **Should**; Dark Mode, TalkBack semantics, and `> 30`-char Block/Gate fields → **Must**), keeping `-1` observation shortfall and all evidence/housekeeping gaps explicit.
 
 ## Done in P0
 - Converted source `.docx` files into `docs/source/HCI_Project_Proposal.md` and `docs/source/HCI_Project_Proposal_Requirements.md` (originals preserved; manager phone redacted).
@@ -16,20 +23,20 @@
   - `docs/01-requirements/baseline-audit.md`
   - `docs/01-requirements/baseline-device-checklist.md` (real-device Android + TalkBack checklist, all `UNMEASURED`)
   - `evidence/manifest.csv`
-- Prepared empty P1 skeleton templates (no invented content, `⟦TO BE COLLECTED⟧` only): `docs/01-requirements/raw/README.md`, `synthesis.md`, `requirements.md`, `personas.md`, `scenarios.md`.
-- **Completed automated browser baseline audit of `https://bunncrust.com` (`2026-12-14`–`2026-12-15`, `390 × 844` @ 3× DPR):** Lighthouse mobile (partial baseline on `/`), axe-core across 6 states, viewport/200% zoom, typography/contrast/target-size & Fitts measurements, and T1/T4/T5/T7 walkthroughs; saved screenshots, `.webm` recordings, and JSON/HTML reports in gitignored `private-evidence/baseline-audit/`.
-- Created & updated governance docs: `docs/assumptions.md` (`ASM-01`–`ASM-10`, keeping strictly H-13 scope), `docs/ai-usage-log.md`, `docs/hci-traceability.md` (`TR-001`–`TR-010` linked to `BASE-01`–`BASE-03`), `docs/decisions/ADR-0001-architecture-and-stack.md`, `docs/04-implementation/integration-readiness.md`.
-- Built strict TypeScript non-UX groundwork: Zod schemas (`src/types/*`), shared integer-PKR pricing (`src/lib/pricing.ts`), order state machine (`src/lib/order-state.ts`), `MemoryRepository` / `MockProvider` + `VendorProvider` interface (`src/lib/server/repo.ts`), latency/chaos helper, Route Handlers (`/api/health`, `/api/menu`, `/api/store`, `/api/orders`, `/api/orders/[id]`, `/api/orders/[id]/cancel`), `next-intl` EN/UR RTL scaffold, CSS tokens (`src/styles/tokens.css`), quality scripts (`validate-menu`, `check-i18n`, `check-contrast`), Vitest unit tests, and GitHub Actions CI.
+- Prepared empty P1 skeleton templates (`raw/README.md`, `synthesis.md`, `requirements.md`, `personas.md`, `scenarios.md`).
+- Completed automated browser baseline audit of `https://bunncrust.com` (`2026-12-14`–`2026-12-15`, `390 × 844` @ 3× DPR) in gitignored `private-evidence/baseline-audit/`.
+- Created & updated governance docs (`assumptions.md`, `ai-usage-log.md`, `hci-traceability.md`, `ADR-0001`, `integration-readiness.md`) and built strict TypeScript non-UX groundwork + CI.
 
 ## Next
-1. Humans collect real evidence & place anonymised notes in `docs/01-requirements/raw/` (`INT-xx`, `OBS-xx`), update `evidence/manifest.csv`, and complete `docs/01-requirements/baseline-device-checklist.md` on a real Android phone with TalkBack.
-2. Begin **P1 (Requirements)** synthesis once real raw notes arrive.
+1. **P2 — Low-Fidelity Prototype (`§17.1`):** Create `docs/02-lowfi/screen-inventory.md`, `flows.md` (Mermaid), greyscale annotated wireframes with real EN + ≥ 3 Urdu RTL screens, 3 risky-decision alternatives (IA, customisation, review), A5 templates, and P2 feedback kit (`FB-LF-xx`).
+2. **Carried P1 Housekeeping / Remediation:** Add `≥ 1` eligible H-13 observation (to close the `9` vs `≥ 10` gap), log exclusion reasons in the private log for `INT-04`/`OBS-01`/`05`/`08`/`11`, replace `PRIVATE FOLDER PATH NOT PROVIDED` in `evidence/manifest.csv`, finish unreported `baseline-device-checklist.md` fields, confirm owner menu/hours/fees/zones/gates (`⟦CONFIRM WITH MANAGER⟧`), and obtain native Urdu review.
 
 ## Blockers & Human Asks
-- **Recruiting & Permissions (Critical Path):** Written owner permission (`consent-client.md`), full owner menu/prices/photos, manager operational details (`⟦CONFIRM WITH MANAGER⟧` hours, delivery zones, fees, minimums), and shared private evidence folder outside Git.
-- **Real-Device & Post-OTP Baseline Gaps (`UNMEASURED`):** Fill `docs/01-requirements/baseline-device-checklist.md` (mid-range Android + TalkBack, without submitting an order).
-- **Urdu Review:** Native Urdu speaker review of Day-1 pack and `src/data/messages/ur.json`.
-- **Hi-Fi Tool Confirmation:** Confirm with course instructor whether Figma-only is required (currently treated as "yes, Figma required").
+- **P1 Observation Floor (Carried Open After Conditional P1 Close):** Current included sample is `6` interviews / `9` observations (`-1` short of `≥ 10`). Earlier sessions describe H-12/NUST, while newer interviews and observations include H-13.
+- **Owner-confirmed operational details & Manifest Paths:** Full owner menu/prices/photos, manager operational details (`⟦CONFIRM WITH MANAGER⟧`), and real restricted-folder paths in `evidence/manifest.csv`.
+- **Hours confirmation:** User-provided Google hours (2 p.m.–2 a.m.) differ from the H-13 Foodpanda schedule currently displayed (3 p.m.–midnight, then midnight–2:30 a.m.); confirm restaurant and delivery hours with the manager before publishing them.
+- **Real-Device Baseline:** Partial Samsung Galaxy A54/Android 14/TalkBack findings are recorded; complete zoom, cart-control, version, and evidence-reference fields without submitting an order.
+- **Urdu Review & Hi-Fi Tool:** Native Urdu speaker review of `src/data/messages/ur.json` + Day-1 pack + Urdu quotes; instructor confirmation on Figma vs coded hi-fi.
 
 ## Key Decisions
 - **ADR-0001:** Next.js App Router + strict TS (`noUncheckedIndexedAccess`, zero `any`) + Zod + `next-intl` EN/UR RTL + `MockProvider` / `VendorProvider` seam + integer PKR.
