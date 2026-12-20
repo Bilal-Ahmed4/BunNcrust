@@ -27,7 +27,8 @@
     "demo:seed": "node --import tsx scripts/demo-data.ts seed",
     "demo:reset": "node --import tsx scripts/demo-data.ts reset",
     "check-shared": "python3 scripts/check-shared.py",
-    "check-recovery": "node --import tsx scripts/check-recovery.ts"
+    "check-recovery": "node --import tsx scripts/check-recovery.ts",
+    "check-catalog": "node --import tsx scripts/check-catalog.ts"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

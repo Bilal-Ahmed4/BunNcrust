@@ -9,6 +9,7 @@ import { CartLine } from "@/types/order";
 import { Stepper } from "@/components/cart/stepper";
 import { StateMessage } from "@/components/feedback/states";
 import { Button } from "@/components/ui/button";
+import { ProductImage } from "./product-image";
 import { Money, Nav, Note, Page, useShop } from "./shared";
 
 export function Item({ id, editId }: { id: string; editId?: string }) {
@@ -46,12 +47,13 @@ export function Item({ id, editId }: { id: string; editId?: string }) {
       {price.ok && <> · <Money value={quantity * price.unitPrice} /></>}
     </Button> : <Nav href="" cta>{t("shop.return")}</Nav>}>
     <h1 className="title">{label(item.name)}</h1>
+    <ProductImage item={item} detail />
     {category && <p className="muted">{label(category.name)}</p>}
     {item.description && <p>{label(item.description)}</p>}
     {item.priceTBC ? <><StateMessage state="pendingPrice" /><p>{t("shop.askHint")}</p></> :
       !item.available ? <StateMessage state="soldOut" /> : <>
         <div className="product amount big"><Money value={price.ok ? price.unitPrice : item.basePrice} /></div>
-        <p className="muted">{t("shop.optionsHint")}</p>
+        <p className="muted">{t(item.optionGroups.length ? "shop.verifiedOptions" : "shop.optionsHint")}</p>
         {item.optionGroups.map(group => {
           const single = group.kind === "single";
           const min = Math.max(group.min, Number(group.required));

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ChevronDown, Plus, Search, ShoppingBag, Store } from "lucide-react";
 import { Sheet } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { ProductImage } from "./product-image";
 import { Estimate, Money, Nav, Page, useShop } from "./shared";
 
 function normalize(text: string) {
@@ -47,8 +48,16 @@ export function Menu() {
         {store.isOpen && zones.length > 0 && <Estimate eta={store.defaultEtaDelivery} />}
       </div>
       {!zones.length && <p className="notice warning" role="status">{t("shop.noZones")}</p>}
-      {zones.map(zone => <p key={zone.id}>{t("common.delivery")} <bdi dir="ltr">{zone.id.toUpperCase()}</bdi> · <Money value={zone.fee} /> · {t("shop.minimum")} <Money value={zone.minOrder} /></p>)}
-      <p className="muted">{t(zones.length ? "common.cashOnly" : "shop.counter")} · {t("shop.rules")}</p>
+      <p className="muted">{t("shop.catalogDate")}</p>
+      <details className="menu-details">
+        <summary>{t("shop.info")}</summary>
+        <div className="compact">
+          {zones.map(zone => <p key={zone.id}>{t("common.delivery")} <bdi dir="ltr">{zone.id.toUpperCase()}</bdi> · <Money value={zone.fee} /> · {t("shop.minimum")} <Money value={zone.minOrder} /></p>)}
+          <p className="muted">{t(zones.length ? "common.cashOnly" : "shop.counter")} · {t("shop.rules")}</p>
+          <p className="muted">{t("shop.catalogNote")}</p>
+          <Nav href="/info">{t("shop.info")}</Nav>
+        </div>
+      </details>
     </div>
     <div className="compact">
       <label className="search"><Search size={21} aria-hidden />
@@ -59,7 +68,7 @@ export function Menu() {
         {(["", "pizza"] as const).map(value => <Button variant="outline" aria-pressed={category === value}
           key={value} onClick={() => edit({ category: value })}>{t(value ? "shop.pizza" : "shop.all")}</Button>)}
         <Button variant="outline" aria-haspopup="dialog" aria-pressed={!!selected} onClick={() => setOpen(true)}>
-          {t("shop.categories")}<ChevronDown size={16} aria-hidden />
+          {selected ? label(selected.name) : t("shop.categories")}<ChevronDown size={16} aria-hidden />
         </Button>
       </div>
     </div>
@@ -73,7 +82,8 @@ export function Menu() {
       <h2 className="heading">{label(group.name)}</h2>
       {items.map(item => {
         const action = item.priceTBC ? t("shop.ask") : !item.available ? t("common.soldOut") : t("common.add");
-        return <article key={item.id} className="product spread">
+        return <article key={item.id} className="product spread menu-product">
+          <ProductImage item={item} />
           <div className="food">
             <h3 className="item-name">{label(item.name)}</h3>
             {item.description && <p className="muted">{label(item.description)}</p>}

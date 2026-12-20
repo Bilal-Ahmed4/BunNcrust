@@ -13,7 +13,7 @@ const Snapshot = z.object({
 }).strict();
 type Snapshot = z.infer<typeof Snapshot>;
 const maxBytes = 2 * 1024 * 1024;
-const ttl = 86400;
+const seedTtl = z.coerce.number().int().min(86400).max(60 * 86400).default(86400);
 const swap = `
 if redis.call('GETRANGE', KEYS[1], 0, 35) ~= ARGV[1] then return 0 end
 redis.call('SET', KEYS[1], ARGV[2], 'KEEPTTL')
@@ -61,7 +61,7 @@ export class RedisRepository {
     const initial = emptyState();
     const data = encode({ schema: 1, orders: await new MemoryRepository().snapshot(),
       staff: { sessions: [], failures: [] }, facilitator: initial.facilitator, submissions: [] });
-    return (await this.command("SET", this.key, data, "EX", String(ttl), "NX")) === "OK";
+    return (await this.command("SET", this.key, data, "EX", String(seedTtl.parse(process.env.DEMO_TTL_SECONDS)), "NX")) === "OK";
   }
 
   async transaction<T>(write: boolean, run: () => Promise<T>): Promise<T> {

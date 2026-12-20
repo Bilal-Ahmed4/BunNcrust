@@ -65,7 +65,7 @@ async function task(browser: Browser, locale: "en" | "ur") {
   await staff.locator('nav a[href$="/staff/menu"]').click();
   const stock = staff.locator('[data-stock="behari-kabab-pizza"]');
   await stock.waitFor();
-  assert(await staff.locator('[data-stock="kabab-crust-pizza"]').isDisabled());
+  assert(await staff.locator('[data-stock="azaadi-deal"]').isDisabled());
   await audit("availability");
   await stock.click();
   await staff.locator('[data-stock="behari-kabab-pizza"][aria-pressed="false"]').waitFor();

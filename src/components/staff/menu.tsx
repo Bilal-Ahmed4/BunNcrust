@@ -54,9 +54,11 @@ export function Availability({ role }: { role: StaffRole }) {
   const { data, error, refresh } = useFeed(menuData);
   const change = useSave();
   const [editing, setEditing] = useState<MenuItem>();
+  const [search, setSearch] = useState("");
   const t = useTranslations();
   const locale = useLocale() as LocaleCode;
   const label = (item: MenuItem) => item.name[locale] ?? item.name.en;
+  const visible = (data?.items ?? []).filter(item => [item.name.en, item.name.ur].join(" ").normalize("NFKC").toLowerCase().includes(search.trim().normalize("NFKC").toLowerCase()));
   const blocked = (id: string) => change.blocked(id) || !!error;
   function toggle(current: Snapshot) {
     void change.save(async () => {
@@ -114,7 +116,12 @@ export function Availability({ role }: { role: StaffRole }) {
       <section className="compact">
         <h2 className="heading">{t("staff.availability")}</h2>
         <p className="muted">{t("staff.draft")}</p>
-        {data.items.map(item => {
+        <label className="field">{t("shop.search")}
+          <input type="search" value={search} maxLength={80} onChange={e => setSearch(e.target.value)} />
+        </label>
+        <p role="status" className="muted">{t("staff.results", { count: visible.length })}</p>
+        {visible.length === 0 && <p>{t("shop.noResults")}</p>}
+        {visible.map(item => {
           const state = item.priceTBC ? "staff.locked" : item.available ? "staff.available" : "common.soldOut";
           const Icon = item.priceTBC ? CircleHelp : item.available ? CheckCircle2 : CircleOff;
           return <div className="staff-card stock-row" key={item.id}>

@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
 import { z } from "zod";
+import { MENU_SEED } from "../src/data/menu.seed";
 import { origin } from "./browser-audit";
 
 declare global { interface Window { sampleINP?: number } }
@@ -46,7 +47,7 @@ async function run() {
       await page.locator('dialog[open] [data-step="1"]').tap();
       await page.keyboard.press("Escape");
       await page.locator('input[type="search"]').tap();
-      await page.keyboard.type("Behari");
+      await page.keyboard.type("Behari Kabab");
       await page.waitForFunction(() => typeof window.sampleINP === "number");
       await page.evaluate(() => new Promise<void>(resolve => requestIdleCallback(() => resolve())));
       const inpMs = await page.evaluate(() => window.sampleINP!);
@@ -58,19 +59,19 @@ async function run() {
       assert(offline?.fromServiceWorker());
       await page.waitForSelector("html[data-theme]");
       const search = page.locator('input[type="search"]');
-      await page.waitForFunction(() => document.querySelector<HTMLInputElement>('input[type="search"]')?.value === "Behari");
+      await page.waitForFunction(() => document.querySelector<HTMLInputElement>('input[type="search"]')?.value === "Behari Kabab");
       assert.equal(await page.locator("[data-item]").count(),1);
       await search.fill("");
-      await page.waitForFunction(() => document.querySelectorAll("[data-item]").length === 7);
-      assert.equal(await page.locator("[data-item]").count(),7);
-      await page.locator('input[type="search"]').fill("Behari");
+      await page.waitForFunction(count => document.querySelectorAll("[data-item]").length === count, MENU_SEED.items.length);
+      assert.equal(await page.locator("[data-item]").count(),MENU_SEED.items.length);
+      await page.locator('input[type="search"]').fill("Behari Kabab");
       await page.locator('[data-item="malai-boti-pizza"]').waitFor({state:"detached"});
       assert.equal(await page.locator("[data-item]").count(),1);
       const cached = await page.evaluate(async () => {
         const cache = await caches.open("bnc-menu-v1");
         return (await cache.keys()).map(req => new URL(req.url).pathname);
       });
-      assert(cached.every(path => /^\/(en|ur)(\/menu)?$/.test(path) || path === "/api/menu" || path.startsWith("/_next/static/") ||
+      assert(cached.every(path => /^\/(en|ur)(\/menu)?$/.test(path) || path === "/api/menu" || path.startsWith("/_next/static/") || /^\/menu\/[a-z0-9-]+\.webp$/.test(path) ||
         /^\/fonts\/NotoSansArabic-(Regular|Bold)\.woff2$/.test(path)));
       if (locale === "ur") {
         for (const weight of ["Regular","Bold"]) assert(cached.includes("/fonts/NotoSansArabic-"+weight+".woff2"));

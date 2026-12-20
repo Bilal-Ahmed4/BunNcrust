@@ -10,7 +10,7 @@ async function run() {
   if (action === "seed") {
     const created = await new RedisRepository().seed();
     await withRepository(async () => undefined);
-    console.log(created ? "Seeded a fresh 24-hour demo." : "Verified existing demo. No changes.");
+    console.log(created ? "Seeded a fresh demo with the configured lifetime." : "Verified existing demo. No changes.");
     return;
   }
   if (action !== "reset" || !namespace || namespace !== process.env.DEMO_NAMESPACE) {

@@ -42,6 +42,18 @@ async function journey(page: Page, locale: "en" | "ur") {
       await page.screenshot({path:"test-results/menu-"+locale+"-"+theme+".png"});
     }
   }
+  // The baseline item detail has real, verified size prices. Exercise them before the synthetic cart journey.
+  await page.locator('[data-item="cheese-crust-pizza"]').click();
+  const sizes = page.locator('fieldset button');
+  await sizes.nth(0).waitFor();
+  assert.equal(await sizes.count(), 3);
+  assert.match(await action("save").innerText(), /1,450/);
+  await sizes.nth(1).click();
+  assert.match(await action("save").innerText(), /2,050/);
+  await sizes.nth(2).click();
+  assert.match(await action("save").innerText(), /3,050/);
+  await audit("T2-captured-size-pricing");
+  await page.goto(origin + prefix);
   const search = page.locator('input[type="search"]');
   await search.fill("Bihari kebab");
   await page.locator('[data-item="malai-boti-pizza"]').waitFor({ state: "detached" });

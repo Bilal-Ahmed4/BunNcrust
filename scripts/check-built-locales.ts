@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { MENU_SEED } from "../src/data/menu.seed";
 import en from "../src/data/messages/en.json";
 import ur from "../src/data/messages/ur.json";
 
@@ -24,7 +25,7 @@ for (const [locale, dir, messages] of [["en", "ltr", en], ["ur", "rtl", ur]] as 
   // Next can stream the loading fallback before the real menu in a second main.
   const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   assert(body.includes(messages.shell.menu) && body.includes(messages.common.priceTbc));
-  assert.equal(body.match(/data-item=/g)?.length, 7);
+  assert.equal(body.match(/data-item=/g)?.length, MENU_SEED.items.length);
   assert(!body.includes('href="/' + locale + '/test'), "Facilitator mode must stay unlinked");
   assert(!body.includes("Rs 0<") && !body.includes(messages.app.setupNotice));
   assert(body.includes('href="/' + locale + '/item/behari-kabab-pizza"'));
@@ -36,5 +37,5 @@ for (const [locale, dir, messages] of [["en", "ltr", en], ["ur", "rtl", ur]] as 
   assert(gallery.includes("NEXT_HTTP_ERROR_FALLBACK;404") && !gallery.includes('id="gallery-view"'),
     "The component gallery must be unavailable in production");
   assert(html.includes('data-action="display"') && html.includes('data-action="language"'));
-  console.log(`/${locale} PASS (${dir}, viewport, demo configuration, seven menu items, customer routes, display controls, production gallery guard, no pre-rendered staff or facilitator sessions)`);
+  console.log(`/${locale} PASS (${dir}, viewport, demo configuration, ${MENU_SEED.items.length} menu items, customer routes, display controls, production gallery guard, no pre-rendered staff or facilitator sessions)`);
 }

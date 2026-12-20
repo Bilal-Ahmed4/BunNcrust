@@ -4,6 +4,13 @@
 **Last Updated:** 2026-12-20
 **Repository:** [Bilal-Ahmed4/BunNcrust](https://github.com/Bilal-Ahmed4/BunNcrust)
 
+## Demo readiness refresh · 2026-12-20
+
+- User authorized demo readiness work for 22/28 December and confirmed permission to use restaurant content and genuine existing early research/Maze evidence. [Refresh provenance and acceptance](docs/04-implementation/demo-readiness.md).
+- Extended production Redis expiry to 1 February 2027 at 00:00 PKT without clearing existing data (three orders). Fresh seed TTL configurable 1–60 days with 24-hour default.
+- Recovered public H-13 menu from the earlier baseline capture: 20 categories, 76 identifiable entries, 75 captured prices and one inquiry-only item; captured Cheese Crust size selection and three local food thumbnails. Remaining catalog data, authorized original photos, operating rules and native Urdu review need confirmation. No live restaurant order.
+- Isolated two-server production Redis and expanded-catalog browser checks passed (58 customer, 14 staff, 14 facilitator, 6 polish, 4 recovery); 106 automated tests pass. Final compact delivery disclosure passed 8 focused EN/UR Chrome samples (including 320px/150% text). Deployment pending. Gate F stays open. No new human study evidence.
+
 ## P4 Gate F · Shared demo and release QA (2026-12-20)
 
 - [Gate F report](docs/04-implementation/gate-f.md), [release and rehearsal guide](docs/04-implementation/release.md) and [dated local checks](docs/04-implementation/checks-gate-f-2026-12-20.json). The user approved Gate E. Gate F remains open.

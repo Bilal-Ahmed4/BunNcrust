@@ -31,6 +31,14 @@ describe("pricing engine", () => {
     }
   });
 
+  it("calculates the captured Cheese Crust sizes without double charging the base", () => {
+    const cheese = MENU_SEED.items.find(item => item.id === "cheese-crust-pizza")!;
+    for (const [size, price] of [["regular", 1450], ["large", 2050], ["extra-large", 3050]] as const) {
+      expect(computeItemUnitPrice(cheese, { size: [size] })).toEqual({ ok: true, unitPrice: price });
+    }
+    expect(computeItemUnitPrice(cheese, {}).ok).toBe(false);
+  });
+
   it("blocks priceTBC items from ordering", () => {
     const tbcItem = MENU_SEED.items.find((i) => i.priceTBC);
     expect(tbcItem).toBeDefined();

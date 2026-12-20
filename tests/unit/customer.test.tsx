@@ -220,7 +220,7 @@ for (const [locale, messages] of [["en", en], ["ur", ur]] as const) {
       expect(menu).toContain(messages.shell.menu);
       expect(menu).toContain("/" + locale + "/item/behari-kabab-pizza");
       expect(menu).not.toContain("Rs 0");
-      const item = render(<Item id="kabab-crust-pizza" />);
+      const item = render(<Item id="azaadi-deal" />);
       expect(item).toContain(messages.common.priceTbc);
       expect(item).not.toContain('data-action="save"');
       expect(render(<Review />)).not.toContain('data-action="place"');

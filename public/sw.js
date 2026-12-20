@@ -12,7 +12,7 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin || request.method !== "GET" || url.search ||
       request.headers.has("rsc") || request.headers.has("authorization")) return;
   const page = request.mode === "navigate" && /^\/(en|ur)(\/menu)?$/.test(url.pathname);
-  const asset = url.pathname.startsWith("/_next/static/") ||
+  const asset = url.pathname.startsWith("/_next/static/") || /^\/menu\/[a-z0-9-]+\.webp$/.test(url.pathname) ||
     /^\/fonts\/NotoSansArabic-(Regular|Bold)\.woff2$/.test(url.pathname);
   if (!page && !asset && url.pathname !== "/api/menu") return;
   event.respondWith((async () => {

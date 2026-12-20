@@ -75,10 +75,10 @@ for (const [locale, messages] of [["en", en], ["ur", ur]] as const) {
     it("separates locked prices from stock and manager-only configuration", () => {
       feed.data = { items: MENU_SEED.items, store: STORE_SEED, version: "test" };
       const html = page("menu");
-      expect(html.match(/data-stock=/g)).toHaveLength(7);
+      expect(html.match(/data-stock=/g)).toHaveLength(MENU_SEED.items.length);
       expect(html).not.toContain("Rs 0");
       expect(html).toContain(messages.staff.price);
-      expect(html.match(/<button[^>]*data-stock="[^"]+"[^>]*disabled/g)).toHaveLength(3);
+      expect(html.match(/<button[^>]*data-stock="[^"]+"[^>]*disabled/g)).toHaveLength(MENU_SEED.items.filter(item => item.priceTBC).length);
       const counter = render(<Console role="counter" screen="menu" />);
       expect(counter).not.toContain("/staff/settings");
       expect(counter).not.toContain(messages.staff.price);
