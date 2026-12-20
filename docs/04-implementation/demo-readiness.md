@@ -29,6 +29,10 @@ The original production key `bnc:v1:bunncrust-main` had a fixed expiry on 21 Dec
 - The hosted Redis catalog-only update verified the original seven-item catalog and absence of a study or staff menu edits. The atomic write preserved every other snapshot byte, three orders and the expiration (`KEEPTTL`), and readback matched the source JSON exactly. Follow-up read confirmed 20 categories, 76 entries, three orders, no active study and a remaining TTL of 3,632,442 seconds. No reset, resource creation or credentials change.
 - Fresh hosted HTTPS page and full order journey still require verification from an actual browser/device. Prior direct hosted access was blocked; the browser inventory on resumption contained no available tabs or browsers. This is a verified deployment and storage update, not a completed live-device rehearsal.
 
+## Final technical rerun
+
+The corrective source revision `e9c9c7d69e01c3fcaeffbfecc39eca19a570290a` reached Vercel success. [GitHub CI 50660182069](https://github.com/Bilal-Ahmed4/BunNcrust/actions/runs/50660182069) completed successfully: 106 unit/API tests, build, locale, contrast, 104 shared production Chrome audit samples and 44 gallery checks. Local rerun independently passed all 104 shared production samples and isolated Redis reset. [Dated QA record](checks-demo-refresh-2026-12-20.json) captures synthetic check names/counts, scope and measured performance. Hosted CI's loopback Lighthouse LCP was 919 ms English and 1,063 ms Urdu, CLS 0 for both; synthetic INP 96/48 ms, gzip JS 157,966/167,911 bytes, warmed offline search passed both. These are controlled lab checks, not live mobile-data or physical accessibility results. No participant results were invented.
+
 ## Instructor rehearsal (6–8 minutes)
 
 1. Show the demo notice, search Cheese Crust Pizza and select Regular/Large/Extra Large (Rs 1,450/2,050/3,050). Add a drink and demonstrate Undo. Choose takeaway or delivery, use synthetic contact details, show the review and place one mock order.
@@ -38,7 +42,7 @@ The original production key `bnc:v1:bunncrust-main` had a fixed expiry on 21 Dec
 
 ## Acceptance remaining
 
-- Expanded source published and hosted catalog refreshed; close the corrected CI run before tagging a tested release.
+- Expanded source published, hosted catalog refreshed and corrected CI passed. Tag a release only after the actual hosted and physical-device rehearsal.
 - Verify the hosted production revision and catalog after deployment, including the full HTTPS customer-to-staff journey and physical devices (Wi-Fi/mobile data, print, TalkBack).
 - Obtain owner menu/photos, missing size and modifier information, current delivery rules and Urdu review.
 - Preserve actual P1 and Maze records and existing version-specific limitations. Complete separate real P5 sessions before reporting metrics. Final slides, report and fallback video remain open.

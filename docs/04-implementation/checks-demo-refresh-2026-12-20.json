@@ -1,0 +1,555 @@
+{
+  "recordedAt": "2026-12-20T18:06:48.423005+00:00",
+  "sourceCommit": "e9c9c7d69e01c3fcaeffbfecc39eca19a570290a",
+  "scope": "Synthetic QA on isolated local production Next.js processes with disposable Redis and real Chrome; no human or hosted browser evidence",
+  "suites": {
+    "study": {
+      "at": "2026-12-20T18:01:48.558Z",
+      "count": 14,
+      "results": [
+        {
+          "sample": "en/test/pin",
+          "targets": 4,
+          "errors": []
+        },
+        {
+          "sample": "en/test/setup",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "en/test/cards",
+          "targets": 16,
+          "errors": []
+        },
+        {
+          "sample": "en/test/running",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "en/test/rate",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "en/test/survey",
+          "targets": 26,
+          "errors": []
+        },
+        {
+          "sample": "en/test/export",
+          "targets": 6,
+          "errors": []
+        },
+        {
+          "sample": "ur/test/pin",
+          "targets": 4,
+          "errors": []
+        },
+        {
+          "sample": "ur/test/setup",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/test/cards",
+          "targets": 16,
+          "errors": []
+        },
+        {
+          "sample": "ur/test/running",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "ur/test/rate",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "ur/test/survey",
+          "targets": 26,
+          "errors": []
+        },
+        {
+          "sample": "ur/test/export",
+          "targets": 6,
+          "errors": []
+        }
+      ]
+    },
+    "staff": {
+      "at": "2026-12-20T18:02:48.969Z",
+      "count": 14,
+      "results": [
+        {
+          "sample": "en/staff/login",
+          "targets": 17,
+          "errors": []
+        },
+        {
+          "sample": "en/staff/T10-note",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "en/staff/T10-ready",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "en/staff/narrow",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "en/staff/availability",
+          "targets": 164,
+          "errors": []
+        },
+        {
+          "sample": "en/staff/settings",
+          "targets": 23,
+          "errors": []
+        },
+        {
+          "sample": "en/staff/today",
+          "targets": 12,
+          "errors": []
+        },
+        {
+          "sample": "ur/staff/login",
+          "targets": 17,
+          "errors": []
+        },
+        {
+          "sample": "ur/staff/T10-note",
+          "targets": 17,
+          "errors": []
+        },
+        {
+          "sample": "ur/staff/T10-ready",
+          "targets": 17,
+          "errors": []
+        },
+        {
+          "sample": "ur/staff/narrow",
+          "targets": 17,
+          "errors": []
+        },
+        {
+          "sample": "ur/staff/availability",
+          "targets": 164,
+          "errors": []
+        },
+        {
+          "sample": "ur/staff/settings",
+          "targets": 23,
+          "errors": []
+        },
+        {
+          "sample": "ur/staff/today",
+          "targets": 12,
+          "errors": []
+        }
+      ]
+    },
+    "polish": {
+      "at": "2026-12-20T18:03:01.974Z",
+      "count": 6,
+      "results": [
+        {
+          "sample": "en/info",
+          "targets": 6,
+          "errors": []
+        },
+        {
+          "sample": "en/T9-expanded-label",
+          "targets": 11,
+          "errors": []
+        },
+        {
+          "sample": "en/T9-review",
+          "targets": 8,
+          "errors": []
+        },
+        {
+          "sample": "ur/info",
+          "targets": 6,
+          "errors": []
+        },
+        {
+          "sample": "ur/T9-expanded-label",
+          "targets": 11,
+          "errors": []
+        },
+        {
+          "sample": "ur/T9-review",
+          "targets": 8,
+          "errors": []
+        }
+      ]
+    },
+    "recovery": {
+      "at": "2026-12-20T18:03:31.514Z",
+      "count": 4,
+      "results": [
+        {
+          "sample": "en/sold-out",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "en/reprice",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/sold-out",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/reprice",
+          "targets": 7,
+          "errors": []
+        }
+      ]
+    },
+    "customer": {
+      "at": "2026-12-20T18:05:53.479Z",
+      "count": 58,
+      "results": [
+        {
+          "sample": "en/390/menu-light",
+          "targets": 88,
+          "errors": []
+        },
+        {
+          "sample": "en/390/menu-dark",
+          "targets": 88,
+          "errors": []
+        },
+        {
+          "sample": "en/390/menu-hc",
+          "targets": 88,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T2-captured-size-pricing",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T1-search",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T2-quantity-and-note",
+          "targets": 10,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T8-150-percent-and-language",
+          "targets": 10,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T3-undo",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T4-details",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T4-review",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T6-reorder",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T5-details",
+          "targets": 20,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T5-review",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "en/390/offline-review",
+          "targets": 8,
+          "errors": []
+        },
+        {
+          "sample": "en/390/T7-tracker",
+          "targets": 8,
+          "errors": []
+        },
+        {
+          "sample": "en/390/erased",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/menu-light",
+          "targets": 88,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/menu-dark",
+          "targets": 88,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/menu-hc",
+          "targets": 88,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T2-captured-size-pricing",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T1-search",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T2-quantity-and-note",
+          "targets": 10,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T8-150-percent-and-language",
+          "targets": 10,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T3-undo",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T4-details",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T4-review",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T6-reorder",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T5-details",
+          "targets": 20,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T5-review",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/offline-review",
+          "targets": 8,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/T7-tracker",
+          "targets": 8,
+          "errors": []
+        },
+        {
+          "sample": "ur/390/erased",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T2-captured-size-pricing",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T1-search",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T2-quantity-and-note",
+          "targets": 10,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T8-150-percent-and-language",
+          "targets": 10,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T3-undo",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T4-details",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T4-review",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T6-reorder",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T5-details",
+          "targets": 20,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T5-review",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/offline-review",
+          "targets": 8,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/T7-tracker",
+          "targets": 8,
+          "errors": []
+        },
+        {
+          "sample": "en/1280/erased",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T2-captured-size-pricing",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T1-search",
+          "targets": 13,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T2-quantity-and-note",
+          "targets": 10,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T8-150-percent-and-language",
+          "targets": 10,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T3-undo",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T4-details",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T4-review",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T6-reorder",
+          "targets": 15,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T5-details",
+          "targets": 20,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T5-review",
+          "targets": 7,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/offline-review",
+          "targets": 8,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/T7-tracker",
+          "targets": 8,
+          "errors": []
+        },
+        {
+          "sample": "ur/1280/erased",
+          "targets": 7,
+          "errors": []
+        }
+      ]
+    }
+  },
+  "catalog": {
+    "count": 8,
+    "stdout": "check-catalog PASS 8 samples",
+    "method": "EN and UR compact menu, expanded delivery details, 320px/150% menu and size selection; real photo availability checked"
+  },
+  "sharedRedis": "Concurrent order replay, staff transition, redaction, stock and price races, study event deduplication, reset and logout; independent production processes and isolated reset passed",
+  "totalBrowserSamples": 104,
+  "hosted": {
+    "catalogEntries": 76,
+    "categories": 20,
+    "ordersPreserved": 3,
+    "expiryPKT": "2027-02-01T00:00:00+05:00",
+    "deploymentStatus": "success",
+    "workflowRun": 50660182069,
+    "workflowStatusAtRecording": "success",
+    "physicalDeviceRehearsal": "pending",
+    "ciBrowserSamples": 148,
+    "ciUnitTests": 106,
+    "ciPerformance": {
+      "method": "GitHub runner loopback Lighthouse mobile 13.8.0 and synthetic touch/search, not physical phone or hosted URL",
+      "en": {
+        "at": "2026-12-20T18:01:43.460Z",
+        "lcpMs": 919.1699,
+        "cls": 0,
+        "inpMs": 96,
+        "offlineSearch": true,
+        "jsGzipBytes": 157966
+      },
+      "ur": {
+        "at": "2026-12-20T18:01:52.864Z",
+        "lcpMs": 1062.6891,
+        "cls": 0,
+        "inpMs": 48,
+        "offlineSearch": true,
+        "jsGzipBytes": 167911
+      }
+    }
+  }
+}
