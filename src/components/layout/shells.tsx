@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Phone } from "lucide-react";
@@ -39,6 +40,7 @@ function Shell({ children, navigation, footer, staff, back, tools }: ShellProps 
       )}
       <header className="masthead">
         {back || <div className="brand">
+          <Image className="brand-logo" src="/menu/brand-logo.webp" alt="" width={48} height={48} unoptimized />
           <strong>{t("app.name")}</strong>
           <span className="muted">{t(staff ? "shell.staff" : "shell.branch")}</span>
         </div>}

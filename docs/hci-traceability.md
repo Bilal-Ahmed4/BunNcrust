@@ -75,3 +75,5 @@ TR-023–029 are reconstructions using the explicit ID mappings in the two feedb
 
 | **TR-062** | Restore complete captured menu entries, show verified sizes and actual local photos where available; search stock by name | Recognition, mapping, feedback and efficiency | Menu, item, staff stock | BASE-02/03, ASM-32 | F2, F4, F10 | Captured prices; current owner facts and human verification open |
 | **TR-063** | Extend rehearsal lifetime without deleting existing orders | Reliability and error prevention | Hosted demo | ASM-31, demo readiness record | §18.5–18.6 | Redis expiry verified; hosted device rehearsal pending |
+
+| **TR-064** | Show actual visible storefront image for every identified menu item and original logo; use larger images and confirmed included bundle choices | Recognition, mapping, feedback, consistent identity | Customer menu and detail | BASE-02/03, ASM-33 | F2, F4 | Native review, real-device and owner facts open |

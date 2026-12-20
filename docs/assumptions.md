@@ -37,3 +37,5 @@ Every assumption made where human/client/course input is pending is logged here 
 
 | **ASM-31** | Instructor demo retention | Explicitly extend the existing synthetic demo namespace through 31 January without reset; fresh seeds default to one day, optionally 1–60 days. | Gate F refresh | Export consented study results separately and confirm retention. | Demo readiness |
 | **ASM-32** | Captured menu expansion | Use the 14–15 Dec public H-13 audit for names, display prices, documented cheese-crust sizes and three cropped food photos with user-confirmed content permission. Other menu facts require confirmation. | BASE-02/03 | Confirm current catalog, exact options and photos with owner; native Urdu review. | Demo readiness |
+
+| **ASM-33** | Complete original image catalog | Map captured public image alt to item names; download local WebP assets; crop promo contact strips. Use posted fixed Deal For 2 choices and preselect first choices in demo. | BASE-02/03, catalog-assets.md | Owner confirms live prices, promo availability and remaining modifiers; native review. | Demo readiness |

@@ -12,6 +12,8 @@ async function run() {
       await page.waitForSelector("html[data-theme]");
       await page.waitForFunction(count => document.querySelectorAll('[data-item]').length === count, MENU_SEED.items.length);
       await page.waitForFunction(() => document.querySelectorAll('[data-action="display"]').length === 1);
+      assert.equal(await page.locator(".menu-product img.product-photo").count(), MENU_SEED.items.length);
+      assert.equal(await page.locator(".brand-logo").count(), 1);
       await inspect(page, locale + "/catalog-compact");
       await page.locator('.menu-details summary').click();
       assert(await page.locator('.menu-details[open]').count());
@@ -32,6 +34,16 @@ async function run() {
       await page.locator('fieldset button').nth(1).click();
       assert.match(await page.locator('[data-action="save"]').innerText(), /2,050/);
       await inspect(page, locale + "/catalog-size-320-150-percent");
+      await page.goto(origin + "/" + locale);
+      await page.locator('input[type="search"]').fill("Deal For 2");
+      await page.locator('[data-item="deal-for-2"]').click();
+      const groups = page.locator("fieldset");
+      await groups.nth(1).waitFor();
+      assert.equal(await groups.count(), 2);
+      await groups.nth(0).locator("button").last().click();
+      await groups.nth(1).locator("button").last().click();
+      assert.match(await page.locator('[data-action="save"]').innerText(), /1,549/);
+      await inspect(page, locale + "/catalog-bundle-choices-320-150-percent");
       await page.close();
     }
     assert.deepEqual(results.filter(r => r.errors.length), []);

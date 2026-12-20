@@ -126,7 +126,9 @@ svg { flex-shrink: 0; }
   font-size: .875rem;
 }
 .masthead { padding: 12px clamp(12px, 3vw, 28px); gap: 12px; }
-.brand { display: grid; gap: 2px; }
+.brand { display: grid; grid-template-columns: 40px minmax(0,1fr); column-gap: .65rem; row-gap: 2px; align-items: center; min-inline-size: 0; }
+.brand-logo { grid-column: 1; grid-row: 1 / span 2; inline-size: 40px; block-size: 40px; object-fit: contain; border-radius: 50%; }
+.brand strong, .brand .muted { grid-column: 2; }
 .brand strong { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
 .brand .muted { font-size: .875rem; }
 .controls > .control { padding-inline: .55rem; }
@@ -343,11 +345,11 @@ details:not([open]) > :not(summary) { display: none; }
 }
 
 /* Authentic captured photos, with neutral category icons for missing assets. */
-.menu-product { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; }
-.product-photo { inline-size: 100%; max-inline-size: 4.5rem; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-card); }
+.menu-product { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; }
+.product-photo { inline-size: 100%; max-inline-size: 5.5rem; aspect-ratio: 1; object-fit: contain; background: var(--surface-2); border-radius: var(--radius-card); }
 .product-placeholder { display: grid; place-items: center; background: var(--surface-2); color: var(--text-muted); }
-.detail-photo { max-inline-size: 17rem; aspect-ratio: 1; justify-self: center; }
-@media (max-width: 480px) { .menu-product { grid-template-columns: minmax(0, 3.5rem) minmax(0, 1fr); } .menu-product > .control { grid-column: 2; justify-self: start; } }
+.detail-photo { max-inline-size: 19rem; max-block-size: 19rem; aspect-ratio: auto; justify-self: center; }
+@media (max-width: 480px) { .menu-product { grid-template-columns: minmax(0, clamp(64px, 23vw, 96px)) minmax(0, 1fr); } .menu-product > .product-photo { grid-row: 1 / span 2; align-self: start; max-inline-size: 96px; } .menu-product > .food { grid-column: 2; } .menu-product > .control { grid-column: 2; justify-self: start; } }
 
 .menu-details { background: var(--surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding-inline: .75rem; }
 .menu-details summary { min-block-size: 48px; display: list-item; padding-block: .6rem; font-weight: 600; cursor: pointer; }

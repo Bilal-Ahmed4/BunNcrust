@@ -1,0 +1,338 @@
+{
+  "1-scoop-ice-cream-50g": {
+    "width": 192,
+    "height": 192
+  },
+  "1-scoop-ice-cream-80g": {
+    "width": 480,
+    "height": 480
+  },
+  "2-scoop-ice-cream-50g": {
+    "width": 192,
+    "height": 192
+  },
+  "2-scoop-ice-cream-80g": {
+    "width": 480,
+    "height": 480
+  },
+  "3-scoop-ice-cream-50g": {
+    "width": 192,
+    "height": 192
+  },
+  "3-scoop-ice-cream-80g": {
+    "width": 480,
+    "height": 480
+  },
+  "achari-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "afghani-wrap": {
+    "width": 480,
+    "height": 480
+  },
+  "alfredo-pasta": {
+    "width": 480,
+    "height": 480
+  },
+  "arabic-roll": {
+    "width": 480,
+    "height": 480
+  },
+  "azaadi-deal": {
+    "width": 480,
+    "height": 432
+  },
+  "bbq-wings": {
+    "width": 480,
+    "height": 480
+  },
+  "behari-kabab-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "behari-roll": {
+    "width": 480,
+    "height": 480
+  },
+  "bun-n-crust-special-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "bun-n-crust-special-wrap": {
+    "width": 480,
+    "height": 480
+  },
+  "burger-cheese-slice-topping": {
+    "width": 480,
+    "height": 480
+  },
+  "burger-deal-1": {
+    "width": 480,
+    "height": 480
+  },
+  "burger-deal-2": {
+    "width": 480,
+    "height": 480
+  },
+  "burger-deal-3": {
+    "width": 480,
+    "height": 480
+  },
+  "calzone-chunks-4-pcs": {
+    "width": 480,
+    "height": 480
+  },
+  "cheese-crust-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "cheeze-sticks-4-pcs": {
+    "width": 480,
+    "height": 480
+  },
+  "chicken-crust-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "classic-roll-platter": {
+    "width": 480,
+    "height": 480
+  },
+  "cocacola-can": {
+    "width": 447,
+    "height": 447
+  },
+  "creamy-pasta": {
+    "width": 480,
+    "height": 480
+  },
+  "crown-crust-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "crunchy-chicken-pasta": {
+    "width": 480,
+    "height": 480
+  },
+  "crunchy-coffee-cake": {
+    "width": 480,
+    "height": 480
+  },
+  "crunchy-spicy-fries": {
+    "width": 480,
+    "height": 480
+  },
+  "deal-for-2": {
+    "width": 480,
+    "height": 405
+  },
+  "deal-for-3": {
+    "width": 480,
+    "height": 436
+  },
+  "dip-sauce": {
+    "width": 480,
+    "height": 480
+  },
+  "euro-sandwich": {
+    "width": 480,
+    "height": 480
+  },
+  "extra-large-pizza-topping": {
+    "width": 480,
+    "height": 480
+  },
+  "fajita-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "family-deal-1": {
+    "width": 480,
+    "height": 480
+  },
+  "family-deal-2": {
+    "width": 480,
+    "height": 480
+  },
+  "family-deal-3": {
+    "width": 480,
+    "height": 480
+  },
+  "fudge-brownie": {
+    "width": 480,
+    "height": 480
+  },
+  "honey-baked-wings": {
+    "width": 480,
+    "height": 480
+  },
+  "hot-spicy-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "hot-wings": {
+    "width": 480,
+    "height": 480
+  },
+  "jalapeno-burger": {
+    "width": 480,
+    "height": 480
+  },
+  "jumba-chocolate": {
+    "width": 480,
+    "height": 480
+  },
+  "kabab-bites-4-pcs": {
+    "width": 480,
+    "height": 480
+  },
+  "kabab-crust-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "kababish-paratha-roll": {
+    "width": 480,
+    "height": 480
+  },
+  "large-pizza-topping": {
+    "width": 480,
+    "height": 480
+  },
+  "loaded-fries": {
+    "width": 480,
+    "height": 480
+  },
+  "malai-boti-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "matilda-cake": {
+    "width": 480,
+    "height": 480
+  },
+  "meal-1": {
+    "width": 480,
+    "height": 480
+  },
+  "meal-2": {
+    "width": 480,
+    "height": 480
+  },
+  "mexican-sandwich": {
+    "width": 480,
+    "height": 480
+  },
+  "pepperoni-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "peri-peri-wings": {
+    "width": 480,
+    "height": 480
+  },
+  "pizza-deal-1": {
+    "width": 480,
+    "height": 480
+  },
+  "pizza-deal-2": {
+    "width": 480,
+    "height": 480
+  },
+  "pizza-deal-3": {
+    "width": 480,
+    "height": 480
+  },
+  "pizza-deal-4": {
+    "width": 480,
+    "height": 480
+  },
+  "pizza-stacker-sandwich": {
+    "width": 480,
+    "height": 480
+  },
+  "regular-fries": {
+    "width": 480,
+    "height": 480
+  },
+  "regular-pizza-topping": {
+    "width": 480,
+    "height": 480
+  },
+  "saucy-wings": {
+    "width": 480,
+    "height": 480
+  },
+  "signature-sauce": {
+    "width": 480,
+    "height": 480
+  },
+  "small-pizza-topping": {
+    "width": 480,
+    "height": 480
+  },
+  "smoke-burger": {
+    "width": 480,
+    "height": 480
+  },
+  "soft-drink-1-5-liter": {
+    "width": 480,
+    "height": 480
+  },
+  "soft-drink-1-liter": {
+    "width": 480,
+    "height": 480
+  },
+  "soft-drink-small": {
+    "width": 480,
+    "height": 480
+  },
+  "special-family-deals": {
+    "width": 480,
+    "height": 480
+  },
+  "special-roasted-platter": {
+    "width": 480,
+    "height": 480
+  },
+  "supreme-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "tandoori-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "tikka-pizza": {
+    "width": 480,
+    "height": 480
+  },
+  "tower-burger": {
+    "width": 480,
+    "height": 480
+  },
+  "water-large": {
+    "width": 480,
+    "height": 480
+  },
+  "water-small": {
+    "width": 480,
+    "height": 480
+  },
+  "zinger-burger": {
+    "width": 480,
+    "height": 480
+  },
+  "zinger-cheese-burger": {
+    "width": 480,
+    "height": 480
+  },
+  "zinger-paratha-roll": {
+    "width": 480,
+    "height": 480
+  },
+  "zinger-supreme-burger": {
+    "width": 480,
+    "height": 480
+  }
+}

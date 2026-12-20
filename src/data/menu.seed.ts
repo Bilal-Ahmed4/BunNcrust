@@ -1,7 +1,9 @@
 import { type Category, MenuCatalog, type MenuItem, type OptionGroup } from "@/types/menu";
+import photos from "./menu-photos.json";
 
 // Public H-13 storefront walkthrough, 14–15 Dec 2026. The captured text is
-// truncated; omit unlabeled or incomplete products rather than guessing.
+// truncated; the corresponding public image alt text confirms remaining item names.
+// Unknown prices remain inquiry-only.
 const source = {
   note: "Bun N Crust H-13 public menu, baseline walkthrough BASE-02/03 (15 Dec 2026); captured display price, not a live quote",
   verifiedOn: "2026-12-15",
@@ -58,6 +60,7 @@ const groups: readonly Group[] = [
     ["Pizza Deal 1", "پیزا ڈیل ۱", 1200, "2 small Traditional pizzas, 2 × 345 ml drinks", "۲ چھوٹے روایتی پیزا، ۲ عدد ۳۴۵ ملی لیٹر مشروبات"],
     ["Pizza Deal 2", "پیزا ڈیل ۲", 2400, "2 regular Traditional pizzas, 1 litre drink", "۲ ریگولر روایتی پیزا، ۱ لیٹر مشروب"],
     ["Pizza Deal 3", "پیزا ڈیل ۳", 3300, "2 large Traditional pizzas, 1.5 litre drink", "۲ بڑے روایتی پیزا، ڈیڑھ لیٹر مشروب"],
+    ["Pizza Deal 4", "پیزا ڈیل ۴", 5100, "2 party Traditional pizzas, 1.5 litre drink", "۲ پارٹی سائز روایتی پیزا، ڈیڑھ لیٹر مشروب"],
   ]],
   ["burger-deals", "Burger Deals", "برگر ڈیلز", [
     ["Burger Deal 1", "برگر ڈیل ۱", 1300, "2 Zinger burgers, 1 large fries, 2 × 345 ml drinks", "۲ زنگر برگر، ۱ بڑے فرائز، ۲ عدد ۳۴۵ ملی لیٹر مشروبات"],
@@ -97,8 +100,18 @@ const groups: readonly Group[] = [
     ["JUMBA CHOCOLATE", "جمبا چاکلیٹ", 499], ["CRUNCHY COFFEE CAKE", "کرنچی کافی کیک", 499],
   ]],
   ["deals", "Deals", "ڈیلز", [
-    ["Deal For 2", "دو افراد کی ڈیل", 1549], ["DEAL FOR 3", "تین افراد کی ڈیل", 1649],
-    ["Azaadi Deal", "آزادی ڈیل", null],
+    ["Deal For 2", "دو افراد کی ڈیل", 1549, "1 small pizza, fries, 1 pasta with Zinger topping, 2 × 300 ml drinks", "۱ چھوٹا پیزا، فرائز، زنگر ٹاپنگ والا ۱ پاستا، ۲ عدد ۳۰۰ ملی لیٹر مشروبات"],
+    ["DEAL FOR 3", "تین افراد کی ڈیل", 1649, "3 Bun N Crust Special wraps, regular fries, 3 drinks", "۳ بن این کرسٹ اسپیشل ریپ، ریگولر فرائز، ۳ مشروبات"],
+    ["Azaadi Deal", "آزادی ڈیل", null, "2 Zinger burgers with cheese, 1 pasta, 1.5 litre drink", "۲ زنگر چیز برگر، ۱ پاستا، ڈیڑھ لیٹر مشروب"],
+    ["Special Family Deals", "اسپیشل فیملی ڈیلز", 3250, "1 large Crown Crust pizza, 1 pasta, loaded fries, 1.5 litre drink", "۱ بڑا کراؤن کرسٹ پیزا، ۱ پاستا، لوڈڈ فرائز، ڈیڑھ لیٹر مشروب"],
+  ]],
+  ["ice-cream", "ICE CREAM", "آئس کریم", [
+    ["1 Scoop Ice Cream 80g", "۱ اسکوپ آئس کریم ۸۰ گرام", null],
+    ["2 Scoop Ice Cream 80g", "۲ اسکوپ آئس کریم ۸۰ گرام", null],
+    ["3 Scoop Ice Cream 80g", "۳ اسکوپ آئس کریم ۸۰ گرام", null],
+    ["1 Scoop Ice Cream 50g", "۱ اسکوپ آئس کریم ۵۰ گرام", null],
+    ["2 Scoop Ice Cream 50g", "۲ اسکوپ آئس کریم ۵۰ گرام", null],
+    ["3 Scoop Ice Cream 50g", "۳ اسکوپ آئس کریم ۵۰ گرام", null],
   ]],
 ];
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -112,16 +125,29 @@ const cheeseSize: OptionGroup = {
     { id: "extra-large", label: { en: "Extra Large", ur: "ایکسٹرا لارج" }, priceDelta: 1600, isDefault: false, available: true },
   ],
 };
-const photographed = new Set(["kabab-crust-pizza", "cheese-crust-pizza", "chicken-crust-pizza"]);
+// The original Deal For 2 artwork explicitly lists the included choices at
+// one advertised price. Preselect the first choice for the demo; the user can change it.
+function includedGroup(id: string, en: string, ur: string, choices: readonly (readonly [string,string])[]): OptionGroup {
+  return {
+    id, label: { en,ur }, kind: "single", required: true, min: 1, max: 1,
+    choices: choices.map(([en,ur], index) => ({ id: slug(en), label: { en,ur }, priceDelta: 0, isDefault: index === 0, available: true })),
+  };
+}
+const dealForTwo = [
+  includedGroup("pizza-flavor", "Pizza flavour", "پیزا کا فلیور", [["Fajita", "فجیتا"], ["Tikka", "تکہ"], ["Supreme", "سپریم"], ["Tandori", "تندوری"], ["Hot & Spicy", "ہاٹ اینڈ اسپائسی"]]),
+  includedGroup("pasta-flavor", "Pasta flavour", "پاستا کا فلیور", [["Crunchy Chicken Pasta", "کرنچی چکن پاستا"], ["Creamy Pasta", "کریمی پاستا"]]),
+];
+const photographed: Readonly<Record<string, { width: number; height: number }>> = photos;
 export const SEED_CATEGORIES: Category[] = groups.map(([id,en,ur], sortOrder) => ({ id, name: { en,ur }, sortOrder, source }));
 export const SEED_ITEMS: MenuItem[] = groups.flatMap(([categoryId,,,rows]) => rows.map(([en,ur,price,description,descriptionUr],sortOrder) => {
   const id = slug(en);
+  const photo = photographed[id];
   return {
     id, categoryId, name: { en,ur }, ...(description ? { description: { en: description, ur: descriptionUr } } : {}),
     basePrice: price ?? 0, priceTBC: price === null, tags: [], available: price !== null, sortOrder,
-    optionGroups: id === "cheese-crust-pizza" ? [cheeseSize] : [],
-    ...(photographed.has(id) ? { image: { src: `/menu/${id}.webp`, alt: { en,ur }, width: 324, height: 360 } } : {}),
-    source: id === "cheese-crust-pizza" ? { ...source, note: source.note + "; item detail captured Regular 1450 / Large 2050 / Extra Large 3050" } : source,
+    optionGroups: id === "cheese-crust-pizza" ? [cheeseSize] : id === "deal-for-2" ? dealForTwo : [],
+    ...(photo ? { image: { src: `/menu/${id}.webp`, alt: { en,ur }, width: photo.width, height: photo.height } } : {}),
+    source: { ...source, note: source.note + (price === null ? "; name corroborated by captured public image alt; price pending" : id === "pizza-deal-4" ? "; item name from public image alt order, adjacent party deal price/contents from captured text" : id === "cheese-crust-pizza" ? "; item detail captured Regular 1450 / Large 2050 / Extra Large 3050" : id === "special-family-deals" ? "; price and contents printed on original promo image, availability not confirmed" : id === "deal-for-2" ? "; included flavour choices from original promo artwork; first choice selected by demo" : "") + (photo ? "; original public product photo retrieved locally, 20 Dec 2026" : "") },
   };
 }));
 SEED_ITEMS.sort((a,b) => Number(b.id === "behari-kabab-pizza") - Number(a.id === "behari-kabab-pizza"));

@@ -39,6 +39,16 @@ describe("pricing engine", () => {
     expect(computeItemUnitPrice(cheese, {}).ok).toBe(false);
   });
 
+  it("keeps the captured Deal For 2 included flavours within its bundle price", () => {
+    const deal = MENU_SEED.items.find(item => item.id === "deal-for-2")!;
+    for (const pizza of ["fajita", "tikka", "supreme", "tandori", "hot-spicy"]) {
+      for (const pasta of ["crunchy-chicken-pasta", "creamy-pasta"]) {
+        expect(computeItemUnitPrice(deal, { "pizza-flavor": [pizza], "pasta-flavor": [pasta] })).toEqual({ ok: true, unitPrice: 1549 });
+      }
+    }
+    expect(computeItemUnitPrice(deal, { "pizza-flavor": ["supreme"] }).ok).toBe(false);
+  });
+
   it("blocks priceTBC items from ordering", () => {
     const tbcItem = MENU_SEED.items.find((i) => i.priceTBC);
     expect(tbcItem).toBeDefined();
