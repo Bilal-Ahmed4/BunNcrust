@@ -1,3 +1,4 @@
+import { demoRoute } from "@/lib/server/redis";
 import type { NextRequest } from "next/server";
 import { getOrderingProvider } from "@/lib/server/repo";
 import { authorized, json } from "@/lib/server/staff-session";
@@ -7,7 +8,7 @@ const date = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit",
 });
 
-export function GET(request: NextRequest) {
+function handleGET(request: NextRequest) {
   return authorized(request, async () => {
     const range = MetricsRange.parse(request.nextUrl.searchParams.get("range") ?? "today");
     const now = Date.now();
@@ -27,3 +28,5 @@ export function GET(request: NextRequest) {
     return json(Metrics.parse({ range, days }));
   });
 }
+
+export const GET = demoRoute(handleGET);

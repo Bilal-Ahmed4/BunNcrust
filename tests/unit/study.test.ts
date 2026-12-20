@@ -43,15 +43,15 @@ afterEach(async () => {
   vi.stubEnv("TEST_MODE_PIN",pin);
   vi.stubEnv("NEXT_PUBLIC_DEMO_MODE","true");
   await login();
-  const data = Reading.parse(await read(request("session")).json());
+  const data = Reading.parse(await (await read(request("session"))).json());
   if (data.session) await send({action:"reset",id:data.session.id,confirm:true});
   await send({action:"logout"});
   vi.unstubAllEnvs();
 });
 
 it("rejects unconfigured and non-demo access, invalid consent, foreign writes and expired cookies", async () => {
-  expect(read(request("session")).status).toBe(401);
-  expect(download(request("export")).status).toBe(401);
+  expect((await read(request("session"))).status).toBe(401);
+  expect((await download(request("export"))).status).toBe(401);
   expect((await send(create)).status).toBe(401);
   vi.stubEnv("TEST_MODE_PIN","");
   expect((await send({action:"login",pin})).status).toBe(503);
@@ -67,7 +67,7 @@ it("rejects unconfigured and non-demo access, invalid consent, foreign writes an
   expect((await send({...create,kind:"staff"})).status).toBe(400);
   vi.useFakeTimers();
   vi.advanceTimersByTime(4*3600000+1);
-  expect(read(request("session")).status).toBe(401);
+  expect((await read(request("session"))).status).toBe(401);
 });
 
 it("limits login attempts and revokes the facilitator cookie on logout", async () => {
@@ -77,7 +77,7 @@ it("limits login attempts and revokes the facilitator cookie on logout", async (
   vi.advanceTimersByTime(61000);
   await login();
   await send({action:"logout"});
-  expect(read(request("session")).status).toBe(401);
+  expect((await read(request("session"))).status).toBe(401);
 });
 
 it("requires the link, rejects free text and spoofed outcomes and deduplicates events",async () => {
@@ -95,7 +95,7 @@ it("requires the link, rejects free text and spoofed outcomes and deduplicates e
   await sendEvent(body);
   await send({action:"stop",id,taskId:"T1"});
   await sendEvent({...body,event:{...event,id:randomUUID()}});
-  const state = Reading.parse(await read(request("session")).json());
+  const state = Reading.parse(await (await read(request("session"))).json());
   expect(state.session!.events.filter(e => e.type === "tap")).toHaveLength(1);
   expect(state.online).toBe(true);
 });
@@ -105,7 +105,7 @@ it("captures all customer tasks and exports timed results without the pairing to
   vi.useFakeTimers();
   await getOrderingProvider().createOrder(delivery,randomUUID());
   const get = (format:string) => download(request("export?id="+id+"&format="+format));
-  expect(get("json").status).toBe(409);
+  expect((await get("json")).status).toBe(409);
   expect((await send(create)).status).toBe(409);
   expect((await send({action:"start",id,taskId:"T10"})).status).toBe(409);
   for(let i=1;i<=9;i++) {
@@ -122,20 +122,20 @@ it("captures all customer tasks and exports timed results without the pairing to
   }
   expect((await send({action:"finish",id,sus:Array(10).fill(6)})).status).toBe(400);
   await send({action:"finish",id,sus:Array(10).fill(3)});
-  const json = await get("json").json();
+  const json = await (await get("json")).json();
   expect(json.tasks).toHaveLength(9);
   expect(json.tasks[1]).toMatchObject({durationMs:8500,seq:null,slip:1});
   expect(json.score).toBe(50);
   expect(JSON.stringify(json)).not.toContain(join);
-  const csv = await get("csv").text();
+  const csv = await (await get("csv")).text();
   expect(csv.trim().split("\r\n")).toHaveLength(10);
   expect(csv).not.toMatch(/Private|Example|contact|address/);
-  expect(get("csv").headers.get("cache-control")).toContain("no-store");
+  expect((await get("csv")).headers.get("cache-control")).toContain("no-store");
   expect((await send({action:"reset",id:randomUUID(),confirm:true})).status).toBe(409);
   expect((await getOrderingProvider().listOrders()).length).toBe(1);
   await send({action:"reset",id,confirm:true});
   expect(await getOrderingProvider().listOrders()).toEqual([]);
-  expect(get("csv").status).toBe(409);
+  expect((await get("csv")).status).toBe(409);
 });
 
 it("keeps the staff task separate and leaves skipped SUS answers unscored",async () => {
@@ -145,7 +145,7 @@ it("keeps the staff task separate and leaves skipped SUS answers unscored",async
   for (const action of ["start","stop"]) await send({action,id:s.id,taskId:"T10"});
   await send({action:"rate",id:s.id,taskId:"T10",outcome:"stopped",seq:null});
   await send({action:"finish",id:s.id,sus:Array(10).fill(null)});
-  const result = await download(request("export?id="+s.id+"&format=json")).json();
+  const result = await (await download(request("export?id="+s.id+"&format=json"))).json();
   expect(result.score).toBeNull();
   expect(result.tasks[0].outcome).toBe("stopped");
 });

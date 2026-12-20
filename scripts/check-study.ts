@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { chromium, type Browser } from "playwright-core";
-import { inspect, origin, results } from "./browser-audit";
+import { inspect, origin, participantOrigin, results } from "./browser-audit";
 import { copy } from "../src/components/test/copy";
 
 async function journey(browser: Browser, locale: "en" | "ur") {
@@ -26,7 +26,9 @@ async function journey(browser: Browser, locale: "en" | "ur") {
   await audit("setup");
   await button(t.create).click();
   const link = await f.locator("#join-link").innerText();
-  await p.goto(link);
+  const participantBase = participantOrigin + "/" + locale;
+  assert.equal(new URL(link).origin,origin);
+  await p.goto(participantOrigin + link.slice(origin.length));
   await f.getByText(t.online).waitFor();
   assert.equal(await p.locator('a[href$="/test"],[name="pin"]').count(),0);
   await audit("cards");
@@ -42,9 +44,9 @@ async function journey(browser: Browser, locale: "en" | "ur") {
   await p.locator('[data-action="next"]').click();
   await p.locator("#name:focus").waitFor();
   await p.locator("nav.back a").click();
-  await p.waitForURL(base);
+  await p.waitForURL(participantBase);
   await p.locator('[data-action="language"]').click();
-  await p.waitForURL(origin + "/" + (locale === "en" ? "ur" : "en"));
+  await p.waitForURL(participantOrigin + "/" + (locale === "en" ? "ur" : "en"));
   await f.waitForFunction(() => ["validation","back","undo","language"].every(key =>
     Number(document.querySelector('[data-count="' + key + '"]')?.textContent) >= 1));
   await f.locator('[data-tag="slip"]').click();

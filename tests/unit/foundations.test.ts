@@ -81,8 +81,25 @@ describe("API boundaries", () => {
     const result = await store(new NextRequest("http://localhost/api/store"));
     expect(result.headers.get("cache-control")).toBe("no-store");
     expect(Store.parse(await result.json()).confirmationNote).toContain("CONFIRM WITH MANAGER");
-    vi.stubEnv("REPOSITORY", "redis");
     expect(await (await health()).json()).toMatchObject({ repository: "memory", provider: "mock" });
+  });
+
+  it("fails closed when hosted without Redis or when the selected store cannot be verified", async () => {
+    vi.stubEnv("VERCEL", "1");
+    vi.stubEnv("NEXT_PUBLIC_DEMO_MODE", "true");
+    expect((await health()).status).toBe(503);
+    vi.stubEnv("REPOSITORY", "redis");
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
+    expect((await health()).status).toBe(503);
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://example.invalid");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "synthetic");
+    vi.stubEnv("DEMO_NAMESPACE", "unit");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(Response.json({result:null}))
+      .mockResolvedValueOnce(Response.json({result:"bad snapshot"})));
+    expect((await health()).status).toBe(503);
+    const response = await store(new NextRequest("https://example.invalid/api/store"));
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual(apiErrorBody("INTERNAL"));
   });
 
   it("validates API responses at the client boundary and exposes recoverable errors", async () => {

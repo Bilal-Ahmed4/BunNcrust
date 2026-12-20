@@ -12,6 +12,7 @@ const child = spawn(process.execPath, [next, "dev", "--hostname", "127.0.0.1", "
   stdio: "inherit",
   env: {
     ...process.env,
+    REPOSITORY: "memory",
     TEST_MODE_PIN: study ? String(study) : "",
     NEXT_PUBLIC_DEMO_MODE: "true",
     STAFF_SESSION_SECRET: randomBytes(32).toString("hex"),

@@ -37,6 +37,15 @@ export class MemoryIdempotencyStore {
     });
   }
 
+  entries() {
+    return [...this.cache.entries()].filter(([, entry]) => entry.expiresAt > Date.now());
+  }
+
+  restore(entries: [string, CachedSubmission][]) {
+    this.clear();
+    for (const [key, entry] of entries) this.cache.set(key, entry);
+  }
+
   clear(): void {
     this.cache.clear();
   }

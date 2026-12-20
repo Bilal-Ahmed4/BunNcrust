@@ -1,3 +1,4 @@
+import { demoRoute } from "@/lib/server/redis";
 import type { NextRequest } from "next/server";
 import { isDeepStrictEqual } from "node:util";
 import { storeRevision } from "@/lib/server/revisions";
@@ -13,11 +14,11 @@ function response(store: Store) {
   return result;
 }
 
-export function GET(request: NextRequest) {
+function handleGET(request: NextRequest) {
   return authorized(request, async () => response(await getOrderingProvider().getStore()));
 }
 
-export function PUT(request: NextRequest) {
+function handlePUT(request: NextRequest) {
   return authorized(request, async role => {
     const input = Settings.parse(await request.json());
     const provider = getOrderingProvider();
@@ -42,3 +43,7 @@ export function PUT(request: NextRequest) {
     return saved ? response(saved) : apiErrorResponse("CONFLICT");
   });
 }
+
+export const GET = demoRoute(handleGET);
+
+export const PUT = demoRoute(handlePUT);

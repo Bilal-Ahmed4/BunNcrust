@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { chromium, type Browser } from "playwright-core";
-import { origin, inspect, results } from "./browser-audit";
+import { origin, participantOrigin, inspect, results } from "./browser-audit";
 import { address, delivery } from "../tests/fixtures/checkout";
 import { Order } from "../src/types/order";
 import en from "../src/data/messages/en.json";
@@ -14,6 +14,7 @@ async function task(browser: Browser, locale: "en" | "ur") {
   const staff = await browser.newPage({ viewport: { width: 1024, height: 768 }, reducedMotion: "reduce" });
   const customer = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const t = locale === "ur" ? ur : en;
+  const customerBase = participantOrigin + "/" + locale;
   const base = origin + "/" + locale;
   const audit = (name: string) => inspect(staff, locale + "/staff/" + name);
   staff.setDefaultTimeout(60000);
@@ -33,12 +34,12 @@ async function task(browser: Browser, locale: "en" | "ur") {
   await staff.keyboard.press("Escape");
   await staff.locator("dialog[open]").waitFor({ state: "detached" });
 
-  const response = await customer.request.post(origin + "/api/orders", {
+  const response = await customer.request.post(participantOrigin + "/api/orders", {
     data: { ...delivery, locale }, headers: { "Idempotency-Key": randomUUID() },
   });
   assert.equal(response.status(), 201);
   const order = Order.parse(await response.json());
-  await customer.goto(base + "/order/" + order.id);
+  await customer.goto(customerBase + "/order/" + order.id);
   const current = customer.locator('[aria-current="step"]');
   await current.filter({ hasText: t.status.received }).waitFor();
   const ticket = staff.locator('[data-ticket="' + order.code + '"]');
@@ -58,7 +59,7 @@ async function task(browser: Browser, locale: "en" | "ur") {
   await staff.setViewportSize({ width: 320, height: 800 });
   await audit("narrow");
   await staff.setViewportSize({ width: 1024, height: 768 });
-  await customer.goto(base);
+  await customer.goto(customerBase);
   const customerItem = customer.locator('[data-item="behari-kabab-pizza"]');
   await customerItem.filter({ hasText: t.common.add }).waitFor();
   await staff.locator('nav a[href$="/staff/menu"]').click();

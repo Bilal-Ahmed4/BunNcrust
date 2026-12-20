@@ -1,3 +1,4 @@
+import { state } from "./context";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
@@ -9,11 +10,6 @@ import { applyMockNetworkEffects } from "./latency";
 export const staffCookie = "bnc_staff";
 const lifetime = 8 * 60 * 60;
 const pinEntry = z.tuple([StaffRole, StaffLogin.shape.pin]);
-type Session = { role: StaffRole; expires: number };
-const scope = globalThis as typeof globalThis & {
-  __bncStaff?: { sessions: Map<string, Session>; failures: number[] };
-};
-const memory = scope.__bncStaff ??= { sessions: new Map<string, Session>(), failures: [] };
 
 function configuration() {
   const secret = process.env.STAFF_SESSION_SECRET?.trim();
@@ -37,6 +33,7 @@ function matches(a: string, b: string) {
 }
 
 export function sessionFor(token?: string) {
+  const memory = state().staff;
   const config = configuration();
   if (!token || !config) return;
   const [id, mac, ...extra] = token.split(".");
@@ -67,13 +64,14 @@ function cookie(response: NextResponse, value: string, maxAge: number, request: 
 }
 
 export async function login(request: NextRequest) {
+  const memory = state().staff;
   if (!sameOrigin(request)) return apiErrorResponse("UNAUTHORIZED");
   const config = configuration();
   if (!config) return apiErrorResponse("INTERNAL", { reason: "staff_unconfigured" });
   const input = StaffLogin.safeParse(await request.json().catch(() => null));
   if (!input.success) return apiErrorResponse("VALIDATION");
   const now = Date.now();
-  // A single bounded window for this single-process demo. Do not trust client IP headers.
+  // A single bounded window for this dedicated demo. Do not trust client IP headers.
   memory.failures = memory.failures.filter(at => now - at < 60_000);
   if (memory.failures.length >= 5) {
     const blocked = apiErrorResponse("RATE_LIMITED");
@@ -98,6 +96,7 @@ export async function login(request: NextRequest) {
 }
 
 export function logout(request: NextRequest) {
+  const memory = state().staff;
   if (!sameOrigin(request)) return apiErrorResponse("UNAUTHORIZED");
   const current = sessionFor(request.cookies.get(staffCookie)?.value);
   if (current) memory.sessions.delete(current.id);

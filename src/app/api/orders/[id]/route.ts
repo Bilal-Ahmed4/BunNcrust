@@ -1,10 +1,11 @@
+import { demoRoute } from "@/lib/server/redis";
 import { OrderId } from "@/types/order";
 import { NextRequest, NextResponse } from "next/server";
 import { apiErrorResponse } from "@/lib/server/errors";
 import { applyMockNetworkEffects } from "@/lib/server/latency";
 import { getOrderingProvider, toPublicOrder } from "@/lib/server/repo";
 
-export async function GET(
+async function handleGET(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
@@ -20,3 +21,5 @@ export async function GET(
 
   return NextResponse.json(toPublicOrder(order), { headers: { "Cache-Control": "no-store" } });
 }
+
+export const GET = demoRoute(handleGET);

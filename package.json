@@ -23,7 +23,11 @@
     "sus-score": "node --import tsx scripts/sus-score.ts",
     "check-performance": "node --import tsx scripts/check-performance.ts",
     "dev:study": "node --import tsx scripts/staff-demo.ts --study",
-    "check-polish": "node --import tsx scripts/check-polish.ts"
+    "check-polish": "node --import tsx scripts/check-polish.ts",
+    "demo:seed": "node --import tsx scripts/demo-data.ts seed",
+    "demo:reset": "node --import tsx scripts/demo-data.ts reset",
+    "check-shared": "python3 scripts/check-shared.py",
+    "check-recovery": "node --import tsx scripts/check-recovery.ts"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

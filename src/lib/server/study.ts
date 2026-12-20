@@ -6,12 +6,7 @@ import { sameOrigin, json } from "./staff-session";
 import { resetDemoRepository } from "./repo";
 import { csv, report } from "@/lib/analytics/study";
 
-type State = {
-  access?: string; expires: number; failed: number[];
-  study: TestSession | null; join: string | null; seen: number;
-};
-const root = globalThis as typeof globalThis & { __bncStudy?: State };
-const state: State = root.__bncStudy ??= { expires: 0, failed: [], study: null, join: null, seen: 0 };
+import { state as demoState } from "./context";
 const cookie = "bnc_facilitator";
 const ttl = 4 * 3600;
 const now = () => new Date().toISOString();
@@ -23,16 +18,19 @@ function enabled() {
   return process.env.NEXT_PUBLIC_DEMO_MODE !== "false" && /^\d{4,8}$/.test(process.env.TEST_MODE_PIN ?? "");
 }
 function expire() {
+  const state = demoState().facilitator;
   if (Date.now() >= state.expires) {
     state.access = undefined;
     state.join = null;
   }
 }
 function allowed(req: NextRequest) {
+  const state = demoState().facilitator;
   expire();
   return enabled() && !!state.access && req.cookies.get(cookie)?.value === state.access;
 }
 function view() {
+  const state = demoState().facilitator;
   return json(Reading.parse({ session: state.study, join: state.join,
     online: !!state.join && Date.now() - state.seen < 6500, now: now() }));
 }
@@ -50,6 +48,7 @@ function record(s: TestSession, type: TestEventType, id: string = randomUUID(), 
 }
 
 export async function command(req: NextRequest) {
+  const state = demoState().facilitator;
   if (!sameOrigin(req)) return fail(403);
   if (!enabled()) return fail(503);
   const body = Command.safeParse(await req.json().catch(() => null));
@@ -129,6 +128,7 @@ export async function command(req: NextRequest) {
 }
 
 export async function signal(req: NextRequest) {
+  const state = demoState().facilitator;
   if (!sameOrigin(req) || !enabled()) return fail(403);
   const body = SignalInput.safeParse(await req.json().catch(() => null));
   if (!body.success) return fail(400);
@@ -146,6 +146,7 @@ export async function signal(req: NextRequest) {
 }
 
 export function download(req: NextRequest) {
+  const state = demoState().facilitator;
   if (!allowed(req)) return fail(401);
   const query = z.object({ format: z.enum(["json","csv"]), id: z.string().uuid() }).strict()
     .safeParse(Object.fromEntries(req.nextUrl.searchParams));

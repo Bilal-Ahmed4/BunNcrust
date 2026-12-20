@@ -1,6 +1,20 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+/* The Urdu layout preloads both local weights. English only fetches them for Arabic glyphs. */
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("/fonts/NotoSansArabic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("/fonts/NotoSansArabic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 html {
   font-size: calc(100% * var(--font-scale));
   scroll-padding-block-start: 5rem;
@@ -10,7 +24,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: var(--font-latin), var(--font-arabic), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-latin), "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
   line-height: 1.5;
   min-block-size: 100dvh;
 }

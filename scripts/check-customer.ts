@@ -6,10 +6,11 @@ import { address, takeaway } from "../tests/fixtures/checkout";
 import { CreateOrderInput } from "../src/types/order";
 
 async function journey(page: Page, locale: "en" | "ur") {
+  const initialSize = page.viewportSize()!;
   const prefix = "/" + locale;
   const other = locale === "en" ? "ur" : "en";
   const action = (name: string) => page.locator('[data-action="' + name + '"]');
-  const audit = (name: string) => inspect(page, locale + "/" + name);
+  const audit = (name: string) => inspect(page, locale + "/" + initialSize.width + "/" + name);
   const errors: string[] = [];
   page.on("pageerror", e => errors.push(e.name));
   const posts: unknown[] = [];
@@ -29,6 +30,18 @@ async function journey(page: Page, locale: "en" | "ur") {
 
   await page.goto(origin + prefix, { timeout: 120000 });
   await page.waitForSelector("html[data-theme]");
+  await page.locator('input[type="search"]').waitFor();
+  await page.waitForFunction(() => document.querySelectorAll('[data-action="display"]').length === 1);
+  if (initialSize.width === 390) {
+    for (const theme of ["light","dark","hc"]) {
+      await action("display").click();
+      await page.locator('[data-choice="'+theme+'"]').click();
+      await page.keyboard.press("Escape");
+      await page.waitForSelector('html[data-theme="'+theme+'"]');
+      await audit("menu-"+theme);
+      await page.screenshot({path:"test-results/menu-"+locale+"-"+theme+".png"});
+    }
+  }
   const search = page.locator('input[type="search"]');
   await search.fill("Bihari kebab");
   await page.locator('[data-item="malai-boti-pizza"]').waitFor({ state: "detached" });
@@ -56,7 +69,7 @@ async function journey(page: Page, locale: "en" | "ur") {
   await page.keyboard.press("Escape");
   await action("language").click();
   await page.waitForURL("**/" + locale + "/item/behari-kabab-pizza");
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize(initialSize);
   await action("decrease").click();
   await action("save").click();
   await page.locator('footer a[href$="/checkout"]').click();
@@ -106,28 +119,51 @@ async function journey(page: Page, locale: "en" | "ur") {
   await page.locator("[data-fee]").waitFor();
   assert.match(await action("place").innerText(), /1,450/);
   await audit("T5-review");
-  await action("place").click();
+  await page.context().setOffline(true);
+  await page.waitForFunction(() => document.querySelector<HTMLButtonElement>('[data-action="place"]')?.disabled);
+  await audit("offline-review");
+  await page.context().setOffline(false);
+  await page.waitForFunction(() => !document.querySelector<HTMLButtonElement>('[data-action="place"]')?.disabled);
+  // Two activations in one turn must still issue only one submission.
+  await action("place").evaluate(el => { (el as HTMLButtonElement).click(); (el as HTMLButtonElement).click(); });
   await page.locator('[aria-current="step"]').waitFor();
   await page.getByText(address.gateNote, { exact: false }).waitFor();
   assert.match(await page.locator(".estimate").innerText(), /30.*45/);
   assert.equal(posts.length, 3);
   await audit("T7-tracker");
+  await page.emulateMedia({media:"print"});
+  assert(await page.locator("[data-code]").isVisible());
+  assert.equal(await page.locator(".customer .control:visible").count(),0);
+  await page.emulateMedia({media:"screen"});
   const cancelled = page.waitForResponse("**/cancel");
   await action("cancel").click();
   await page.mouse.move(0, 0);
   assert.equal((await cancelled).status(), 200);
   await action("cancel").waitFor({ state: "detached" });
+  await page.locator('main a[href$="/orders"]').click();
+  await action("forget").click();
+  await action("undo").click();
+  await action("reorder").first().waitFor();
+  await action("forget").click();
+  await page.mouse.move(0,0);
+  await action("reorder").first().waitFor({state:"detached"});
+  assert(await page.evaluate(() => !localStorage.getItem("bnc:history:v1") &&
+    !localStorage.getItem("bnc:display:v1") && !sessionStorage.getItem("bnc:draft:v1")));
+  await audit("erased");
   assert.deepEqual(errors, []);
 }
 
 async function run() {
+  await mkdir("test-results", { recursive: true });
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
   try {
-    for (const locale of ["en", "ur"] as const) {
-      const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
-      page.setDefaultTimeout(60000);
-      await journey(page, locale);
-      await page.close();
+    for (const viewport of [{width:390,height:844},{width:1280,height:800}]) {
+      for (const locale of ["en", "ur"] as const) {
+        const page = await browser.newPage({ reducedMotion: "reduce", viewport });
+        page.setDefaultTimeout(60000);
+        await journey(page, locale);
+        await page.close();
+      }
     }
     assert.deepEqual(results.filter(r => r.errors.length), []);
     console.log("check-customer PASS", results.length, "samples");

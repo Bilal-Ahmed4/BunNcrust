@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { transactions, repositoryMode, state } from "./context";
 import crypto from "node:crypto";
 import { storeRevision } from "./revisions";
 import { MENU_SEED } from "@/data/menu.seed";
@@ -5,11 +7,11 @@ import { STORE_SEED } from "@/data/store.seed";
 import { calculateOrderPricing } from "@/lib/pricing";
 import { canTransitionOrderStatus } from "@/lib/order-state";
 import { MemoryIdempotencyStore } from "./idempotency";
-import type { ApiErrorCode } from "@/types/api";
+import { ApiErrorCode } from "@/types/api";
 import { MenuCatalog, type MenuItem } from "@/types/menu";
 import { CreateOrderInput, Order, type OrderStatus, PublicOrder, IdempotencyKey } from "@/types/order";
-import { Store, type StaffRole } from "@/types/store";
-import { itemRevision, type StatusUpdate, type ItemUpdate } from "@/types/staff";
+import { Store, StaffRole } from "@/types/store";
+import { itemRevision, StatusUpdate, ItemUpdate } from "@/types/staff";
 import { isDeepStrictEqual } from "node:util";
 
 type Transition = {
@@ -76,6 +78,24 @@ export interface Repository {
   reset(): Promise<void>;
 }
 
+const savedResult = z.discriminatedUnion("ok", [
+  z.object({ ok: z.literal(true), data: Order, statusCode: z.number().optional() }),
+  z.object({ ok: z.literal(false), code: ApiErrorCode, details: z.record(z.unknown()).optional() }),
+]);
+export const OrderSnapshot = z.object({
+  menu: MenuCatalog, store: Store, orders: z.array(Order),
+  submissions: z.array(z.tuple([IdempotencyKey, z.object({
+    input: CreateOrderInput, order: Order, expiresAt: z.number(),
+  })])),
+  transitions: z.array(z.tuple([IdempotencyKey, z.object({
+    orderId: z.string(), update: StatusUpdate, expires: z.number(), result: savedResult,
+  })])),
+  audit: z.array(z.object({
+    at: z.string().datetime(), actor: StaffRole, itemId: z.string(), before: ItemUpdate, after: ItemUpdate,
+  })).max(500),
+}).strict();
+type Snapshot = z.infer<typeof OrderSnapshot>;
+
 export class MemoryRepository implements Repository {
   private categories = structuredClone(MENU_SEED.categories);
   private items = structuredClone(MENU_SEED.items);
@@ -84,6 +104,30 @@ export class MemoryRepository implements Repository {
   readonly transitions = new Map<string, Transition>();
   readonly menuAudit: MenuChange[] = [];
   private readonly idempotency = new MemoryIdempotencyStore();
+
+  constructor(data?: Snapshot) {
+    if (!data) return;
+    this.categories = data.menu.categories;
+    this.items = data.menu.items;
+    this.store = data.store;
+    this.orders = new Map(data.orders.map(o => [o.id, o]));
+    this.idempotency.restore(data.submissions);
+    for (const [key, entry] of data.transitions) {
+      this.transitions.set(key, { ...entry, result: Promise.resolve(entry.result) });
+    }
+    this.menuAudit.push(...data.audit);
+  }
+
+  async snapshot(): Promise<Snapshot> {
+    const transitions: Snapshot["transitions"] = [];
+    for (const [key, entry] of this.transitions) {
+      if (entry.expires > Date.now()) transitions.push([key, { ...entry, result: await entry.result }]);
+    }
+    return {
+      menu: await this.getMenu(), store: await this.getStore(), orders: [...this.orders.values()],
+      submissions: this.idempotency.entries(), transitions, audit: this.menuAudit,
+    };
+  }
 
   async getMenu(): Promise<MenuCatalog> {
     return {
@@ -386,6 +430,9 @@ const globalForProvider = globalThis as unknown as {
 };
 
 export function getOrderingProvider(): MockProvider {
+  const shared = transactions.getStore();
+  if (shared) return new MockProvider(shared.repo);
+  if (repositoryMode() !== "memory") throw new Error("Missing repository transaction");
   if (!globalForProvider.__bncMemoryRepo) {
     globalForProvider.__bncMemoryRepo = new MemoryRepository();
   }
@@ -404,6 +451,8 @@ export function getMemoryRepositoryForTests(): MemoryRepository {
 
 /** Only used by the authenticated facilitator in a dedicated demo process. */
 export function resetDemoRepository() {
-  getOrderingProvider();
-  return globalForProvider.__bncMemoryRepo!.reset();
+  const current = transactions.getStore();
+  state().submissions = [];
+  if (current) return current.repo.reset();
+  return getMemoryRepositoryForTests().reset();
 }

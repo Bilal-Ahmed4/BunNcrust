@@ -13,16 +13,6 @@ const inter = localFont({
   variable: "--font-latin",
 });
 
-const arabic = localFont({
-  src: [
-    { path: "../../styles/fonts/NotoSansArabic-Regular.ttf", weight: "400" },
-    { path: "../../styles/fonts/NotoSansArabic-Bold.ttf", weight: "700" },
-  ],
-  display: "swap",
-  preload: false,
-  variable: "--font-arabic",
-});
-
 export default async function LocaleLayout({
   children,
   params,
@@ -41,7 +31,11 @@ export default async function LocaleLayout({
   const dir = isRtlLocale(locale) ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir} className={`${inter.variable} ${arabic.variable}`}>
+    <html lang={locale} dir={dir} className={inter.variable}>
+      {locale === "ur" && <head>
+        <link rel="preload" href="/fonts/NotoSansArabic-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/NotoSansArabic-Bold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>}
       <body>
         <NextIntlClientProvider messages={messages} timeZone="Asia/Karachi">
           <DisplayProvider><Recorder />{children}</DisplayProvider>

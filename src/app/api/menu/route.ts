@@ -1,9 +1,10 @@
+import { demoRoute } from "@/lib/server/redis";
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { applyMockNetworkEffects } from "@/lib/server/latency";
 import { getOrderingProvider } from "@/lib/server/repo";
 
-export async function GET(request: NextRequest) {
+async function handleGET(request: NextRequest) {
   const chaosError = await applyMockNetworkEffects(request.headers);
   if (chaosError) return chaosError;
 
@@ -22,3 +23,5 @@ export async function GET(request: NextRequest) {
     },
   });
 }
+
+export const GET = demoRoute(handleGET);

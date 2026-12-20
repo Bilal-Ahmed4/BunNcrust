@@ -83,7 +83,7 @@ describe("Staff access", () => {
     expect(header).toMatch(/Secure/i);
     expect(await result.json()).toEqual({ role: "manager" });
     expect((await orders(req("orders"))).status).toBe(200);
-    expect(logout(req("logout", "POST", {})).status).toBe(200);
+    expect((await logout(req("logout", "POST", {}))).status).toBe(200);
     expect((await orders(req("orders"))).status).toBe(401);
   });
 

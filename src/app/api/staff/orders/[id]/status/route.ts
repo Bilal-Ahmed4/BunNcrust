@@ -1,3 +1,4 @@
+import { demoRoute } from "@/lib/server/redis";
 import type { NextRequest } from "next/server";
 import { apiErrorResponse } from "@/lib/server/errors";
 import { getOrderingProvider } from "@/lib/server/repo";
@@ -5,7 +6,7 @@ import { authorized, json } from "@/lib/server/staff-session";
 import { IdempotencyKey, OrderId } from "@/types/order";
 import { StatusUpdate } from "@/types/staff";
 
-export function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
+function handlePATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   return authorized(request, async () => {
     const id = OrderId.parse((await context.params).id);
     const key = IdempotencyKey.parse(request.headers.get("idempotency-key"));
@@ -14,3 +15,5 @@ export function PATCH(request: NextRequest, context: { params: Promise<{ id: str
     return result.ok ? json(result.data) : apiErrorResponse(result.code, result.details);
   });
 }
+
+export const PATCH = demoRoute(handlePATCH);

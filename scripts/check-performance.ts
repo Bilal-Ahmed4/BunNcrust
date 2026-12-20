@@ -70,7 +70,11 @@ async function run() {
         const cache = await caches.open("bnc-menu-v1");
         return (await cache.keys()).map(req => new URL(req.url).pathname);
       });
-      assert(cached.every(path => /^\/(en|ur)(\/menu)?$/.test(path) || path === "/api/menu" || path.startsWith("/_next/static/")));
+      assert(cached.every(path => /^\/(en|ur)(\/menu)?$/.test(path) || path === "/api/menu" || path.startsWith("/_next/static/") ||
+        /^\/fonts\/NotoSansArabic-(Regular|Bold)\.woff2$/.test(path)));
+      if (locale === "ur") {
+        for (const weight of ["Regular","Bold"]) assert(cached.includes("/fonts/NotoSansArabic-"+weight+".woff2"));
+      }
       samples.push({ locale, measured:lh.fetchTime, lighthouse:lh.lighthouseVersion,
         lcpMs:lh.audits["largest-contentful-paint"].numericValue,
         cls:lh.audits["cumulative-layout-shift"].numericValue, inpMs, offlineSearch:true,

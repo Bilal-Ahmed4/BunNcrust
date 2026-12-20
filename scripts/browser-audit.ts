@@ -6,7 +6,11 @@ declare global {
   interface Window { axe: typeof axe }
 }
 
-export const origin = "http://127.0.0.1:3000";
+export const origin = process.env.DEMO_A ?? "http://127.0.0.1:3000";
+export const participantOrigin = process.env.DEMO_B ?? origin;
+for (const url of [origin, participantOrigin]) {
+  assert(/^http:\/\/127\.0\.0\.1:\d+$/.test(url), "Browser checks require isolated local demos");
+}
 export const results: { sample: string; targets: number; errors: string[] }[] = [];
 
 export async function inspect(page: Page, sample: string) {

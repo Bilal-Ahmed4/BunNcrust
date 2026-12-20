@@ -1,1 +1,4 @@
-export { signal as POST } from "@/lib/server/study";
+import { demoRoute } from "@/lib/server/redis";
+import { signal } from "@/lib/server/study";
+
+export const POST = demoRoute(signal);

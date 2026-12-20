@@ -1,3 +1,4 @@
+import { transactions } from "./context";
 import { apiErrorResponse } from "./errors";
 import type { NextResponse } from "next/server";
 import type { ApiErrorResponse } from "@/types/api";
@@ -30,7 +31,7 @@ function sleep(ms: number): Promise<void> {
 export async function applyMockNetworkEffects(
   headers?: Headers
 ): Promise<NextResponse<ApiErrorResponse> | null> {
-  if (isUnitTestEnv()) {
+  if (isUnitTestEnv() || transactions.getStore()?.attempt) {
     return null;
   }
 
