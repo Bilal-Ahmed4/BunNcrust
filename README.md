@@ -2,7 +2,7 @@
 
 Bilingual (**English + Urdu RTL**), accessible (WCAG 2.2 AA target), mobile-first web ordering system and staff console for **Bun N Crust (H-13, Islamabad)**, built following a user-centred design process.
 
-> **Current phase (2026-12-19):** P1 conditionally closed; the user approved R1 and P4 Gates A–C. [Gate D](docs/04-implementation/gate-d.md) (staff console) is implemented and verified locally (`check:all`, `build`, `check-built-locales`, and Chrome `check-targets`/`check-customer`/`check-staff`), awaiting user approval before Gate E. See [structure and contracts](docs/04-implementation/architecture.md). **P2/P3 phase approvals remain open**, with source/pilot classification, owner business facts, physical-device/TalkBack checks, hosted CI, and native Urdu review pending.
+**Current phase · 2026-12-20.** R1 and P4 Gates A–E are approved. [Gate E](docs/04-implementation/gate-e.md) adds the bilingual facilitator, group totals, information page and offline menu. Gate F verification and deployment preparation are underway. P1 remains conditional and P2/P3 approvals, independent review, owner facts, physical-device checks and native Urdu review remain open.
 
 ## Design and next steps
 
@@ -31,6 +31,30 @@ npm install
 npm run check:all
 npm run dev
 ```
+
+## Gate E facilitator demo
+
+1. Stop other Next processes for this checkout. Run `npm run dev:study` in a private interactive terminal. It binds to loopback and generates temporary facilitator, manager and counter PINs. Use [English](http://127.0.0.1:3000/en/test) or [Urdu](http://127.0.0.1:3000/ur/test). Keep PINs and pairing links private.
+2. Use **Internal pilot** and P00 for a synthetic dry run. For human testing, follow the [protocol](docs/05-testing/test-plan.md) and obtain explicit permission for coded logging separately before selecting the checkbox. Use P01 onwards for customers and ST01 for staff. Only one study can run per server process.
+3. Copy the private link into a fresh private window on the same computer and wait for connection. Staff sign in with their own demo PIN. For T10, first submit a synthetic delivery with a long gate note in a separate customer window. Use only [test details](tests/fixtures/checkout.ts).
+4. Read each prompt, start the timer and use observation tags as needed. Stop before recording the outcome and optional SEQ. After the final task open SUS and enter any responses in order. Skips stay blank. Finishing locks the session. Download CSV or JSON and verify the file privately. CSV repeats the session questionnaire on each task row. Count it once per session.
+5. **Reset demo data clears the current study, every mock order and the demo catalog and store changes on this process.** Export first. Confirm, then wait through the ten-second Undo window. Sign out, close all private windows, clear test-device storage and stop the server. A restart loses in-memory data. Keep downloads outside Git.
+
+For automated checks, use an isolated server with a temporary 4–8 digit `TEST_MODE_PIN` in both the server and test shell. See [CI](.github/workflows/ci.yml) for the synthetic environment. `npm run check-study` resets the demo. Set `CHROME_PATH` to a compatible Chrome executable if the standard Chrome channel is unavailable.
+
+### Production menu measurements
+
+Stop dev, run `npm run build` and `npm run check-built-locales`, then `npm run start -- --hostname 127.0.0.1 --port 3000`. Run the following in a second terminal with Chrome installed.
+
+```bash
+mkdir -p test-results
+for locale in en ur; do
+  npx --yes lighthouse@13.8.0 "http://127.0.0.1:3000/$locale" --only-categories=performance --quiet --chrome-flags="--headless" --output=json --output-path="./test-results/lh-$locale.json"
+done
+npm run check-performance
+```
+
+The production service worker needs an online visit and reload to cache a locale menu. Search works on the warmed menu. Reconnect to place orders or run a study. Use a fresh browser profile for dev after production checks.
 
 ## Gate D staff demo
 
@@ -69,6 +93,10 @@ For the browser checks, start the development server with `npm run dev -- --host
 | `npm run validate-menu` | Validates `src/data/menu.seed.ts` (Appendix A.3 rules) |
 | `npm run check-i18n` | Verifies EN/UR key parity and Urdu review tracking |
 | `npm run check-contrast` | Measures WCAG contrast ratios across Light, Dark, and High Contrast tokens |
+| `npm run check-study` | Facilitator and paired participant, consent, counters, downloads, reset and sign-out |
+| `npm run check-polish` | Information page, T9 subtotals and absence of unpaired study requests |
+| `npm run check-performance` | Mobile Lighthouse LCP and CLS, synthetic INP, script gzip sizes and offline search |
+| `npm run sus-score -- <ten responses>` | Enter ten values from 1–5 in order. Use a dash for any skipped answer. |
 | `npm run check-staff` | Synthetic tablet T10, customer polling, keyboard navigation, availability Undo, axe, target geometry and logout |
 | `npm run check-customer` | Synthetic EN/UR browser journeys, axe and geometry checks against the demo |
 | `npm run check-targets` | Development gallery checks for axe, control sizes/gaps, overflow, focus, Undo and locale changes |

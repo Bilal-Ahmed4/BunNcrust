@@ -1,0 +1,10 @@
+{
+  "name": "Bun N Crust · Ordering demo",
+  "short_name": "Bun N Crust",
+  "start_url": "/en",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F6",
+  "theme_color": "#5B1217",
+  "icons": [{"src":"/bun.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

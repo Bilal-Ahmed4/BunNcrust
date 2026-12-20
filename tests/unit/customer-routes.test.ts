@@ -30,6 +30,22 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllGlobals(); });
 
+it("restores the validated offline catalog and rejects incompatible cached responses", async () => {
+  const catalog = structuredClone(await orderingApi.menu());
+  catalog.items[0]!.available = false;
+  const match = vi.fn().mockResolvedValueOnce(Response.json(catalog)).mockResolvedValueOnce(Response.json({ items: [] }));
+  vi.stubGlobal("caches", { match });
+  vi.stubGlobal("navigator", { onLine: false });
+  const shop = createCustomerStore();
+  await shop.refresh();
+  expect(shop.store.getState().network).toBe("offline");
+  expect(shop.store.getState().menu.items[0]!.available).toBe(false);
+  const fallback = createCustomerStore();
+  const original = fallback.store.getState().menu;
+  await fallback.refresh();
+  expect(fallback.store.getState().menu).toBe(original);
+});
+
 it("lets a slow background refresh finish and ignores a stale result after going offline", async () => {
   const shop = createCustomerStore();
   const fetch = vi.fn(globalThis.fetch);

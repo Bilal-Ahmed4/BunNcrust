@@ -1,3 +1,6 @@
+import { uuid } from "@/lib/uuid";
+export { uuid };
+import { pairing } from "@/lib/analytics/link";
 import { z } from "zod";
 import { createStore } from "zustand";
 import { MENU_SEED } from "@/data/menu.seed";
@@ -5,7 +8,7 @@ import { STORE_SEED } from "@/data/store.seed";
 import { CartDraft } from "./cart";
 import { preferenceKey } from "./prefs";
 import { CartLine, CreateOrderInput, DeliveryAddress, IdempotencyKey, Order, OrderLineSnapshot, OrderPricing, OrderContact, PublicOrder, type LocaleCode } from "@/types/order";
-import type { MenuItem, MenuCatalog } from "@/types/menu";
+import { type MenuItem, MenuCatalog } from "@/types/menu";
 import type { Store } from "@/types/store";
 import { calculateOrderPricing } from "@/lib/pricing";
 import { orderingApi, OrderingError } from "@/lib/api/client";
@@ -63,14 +66,6 @@ export function prepare({ cart, fields }: Session, locale: LocaleCode, store: St
   });
 }
 
-export function uuid() {
-  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  bytes[6] = (bytes[6]! & 15) | 64;
-  bytes[8] = (bytes[8]! & 63) | 128;
-  return Array.from(bytes, (b, i) => ([4, 6, 8, 10].includes(i) ? "-" : "") + b.toString(16).padStart(2, "0")).join("");
-}
-
 export function reorder(session: Session, order: Recent): Partial<Session> {
   const added = order.lines.map(line => CartLine.parse({ ...line, lineId: uuid(), unitPriceSeen: line.unitPrice }));
   const cart = session.cart;
@@ -86,8 +81,7 @@ export function rememberOrder(order: Order, session: Session, history: Recent[])
   };
 }
 
-const sessionKey = "bnc:draft:v1";
-const deviceKey = "bnc:history:v1";
+
 
 type State = {
   session: Session; device: z.infer<typeof Device>; removals: z.infer<typeof Removals>;
@@ -101,12 +95,21 @@ export function createCustomerStore() {
     ready: false, unsaved: false, network: "loading", submitting: false,
   }));
   const { getState: get, setState: set } = store;
+  let sessionKey = "bnc:draft:v1";
+  let deviceKey = "bnc:history:v1";
+  let paired = false;
+  const deviceStorage = () => paired ? sessionStorage : localStorage;
   function hydrate() {
     if (get().ready) return;
+    if (pairing()) {
+      paired = true;
+      sessionKey = "bnc:study:draft";
+      deviceKey = "bnc:study:history";
+    }
     let device = get().device;
     let unsaved = false;
     try {
-      device = Device.parse(JSON.parse(localStorage.getItem(deviceKey) ?? "{}"));
+      device = Device.parse(JSON.parse(deviceStorage().getItem(deviceKey) ?? "{}"));
     } catch { unsaved = true; }
     let session = newSession(device.saved);
     let removals: State["removals"] = [];
@@ -126,7 +129,7 @@ export function createCustomerStore() {
       if (state.session !== prev.session || state.removals !== prev.removals) {
         sessionStorage.setItem(sessionKey, JSON.stringify({ ...state.session, removals: state.removals }));
       }
-      if (state.device !== prev.device) localStorage.setItem(deviceKey, JSON.stringify(state.device));
+      if (state.device !== prev.device) deviceStorage().setItem(deviceKey, JSON.stringify(state.device));
     } catch { if (!state.unsaved) set({ unsaved: true }); }
   });
   let request = 0;
@@ -135,7 +138,17 @@ export function createCustomerStore() {
     const current = ++request;
     if (!navigator.onLine) {
       refreshing = false;
-      return set({ network: "offline" });
+      set({ network: "offline" });
+      // Keep fresh in-memory edits. On a cold start restore the last public
+      // catalog, validating it before replacing the bundled demo fallback.
+      if (get().menu === MENU_SEED && typeof caches !== "undefined") {
+        try {
+          const response = await caches.match("/api/menu", { cacheName: "bnc-menu-v1" });
+          const menu = response?.ok && MenuCatalog.parse(await response.json());
+          if (menu && current === request) set({ menu });
+        } catch { /* Cache unavailable or from an incompatible version. */ }
+      }
+      return;
     }
     refreshing = true;
     try {
@@ -207,7 +220,8 @@ export function createCustomerStore() {
     try {
       sessionStorage.removeItem(sessionKey);
       sessionStorage.removeItem("bnc:gallery");
-      for (const key of [preferenceKey, deviceKey]) localStorage.removeItem(key);
+      deviceStorage().removeItem(deviceKey);
+      localStorage.removeItem(preferenceKey);
       window.dispatchEvent(new StorageEvent("storage", { key: preferenceKey }));
       set({ unsaved: false });
       return true;

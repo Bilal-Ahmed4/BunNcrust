@@ -21,7 +21,7 @@
 - **Voluntary:** Taking part is completely your choice. You may skip any question or stop at any time without giving a reason. Declining or stopping will **not** affect your service or relationship with Bun N Crust.
 - **Anonymity:** Your real name, phone number, and address will **not** appear in our report, slides, or code repository. We refer to you only by a code (e.g., `INT-01`, `P01`).
 - **Photos / recordings:** If you allow photos or screen recordings, we will avoid capturing your face or blur faces before including anything in our university report.
-- **Retention:** Raw consent forms, audio, and recordings are stored privately in the team's restricted folder and deleted after course grading is complete (no later than `⟦ADD_END_OF_SEMESTER_DATE⟧`).
+- **Retention:** Raw consent forms, coded study exports, audio, and recordings are stored privately in the team's restricted folder and deleted after course grading is complete (no later than `⟦ADD_END_OF_SEMESTER_DATE⟧`).
 
 ### Consent Checkboxes (please tick each item you agree to)
 - [ ] I confirm I am **18 years or older**, have read (or had read aloud to me) the information above, and voluntarily agree to take part.
@@ -29,7 +29,7 @@
 - [ ] *(Optional)* I agree to **audio recording** for note accuracy (never published; deleted after grading).
 - [ ] *(Optional)* I agree to **screen recording** of the website/prototype during tasks.
 - [ ] *(Optional)* I agree to **non-identifying photos** (e.g., hands on phone; faces avoided or blurred if shown in the report).
-- [ ] *(For P5 usability testing)* I understand that in test mode the prototype logs anonymised **task taps, timings, and errors** under my participant code (`P##`).
+- [ ] *(Optional for P5)* I agree to coded logging of task times, control presses, field errors, navigation, Undo, language changes, observation tags, outcomes and questionnaire answers I choose to give. The study log excludes text I type into orders. I will use the test details provided.
 
 **Participant Code (filled by researcher):** `_____________`  
 **Participant Name:** `_____________________________`  
@@ -55,7 +55,7 @@
 - **رضاکارانہ شرکت:** آپ کی شرکت مکمل طور پر آپ کی مرضی پر ہے۔ آپ کسی بھی سوال کا جواب دینے سے انکار کر سکتے ہیں یا کسی بھی وقت سیشن روک سکتے ہیں۔ اس سے بن اینڈ کرسٹ کے ساتھ آپ کے تعلق یا سروس پر کوئی اثر نہیں پڑے گا۔
 - **رازداری:** آپ کا اصل نام، فون نمبر اور پتہ ہماری رپورٹ یا کوڈ میں شامل نہیں کیا جائے گا۔ صرف ایک کوڈ (مثلاً `INT-01`) استعمال ہوگا۔
 - **تصاویر اور ریکارڈنگ:** اگر آپ اجازت دیں تو تصاویر/اسکرین ریکارڈنگ میں چہرہ نہیں دکھایا جائے گا، یا رپورٹ میں شامل کرنے سے پہلے دھندلا (blur) کر دیا جائے گا۔
-- **ڈیٹا کا تحفظ:** اجازت نامے اور ریکارڈنگز ٹیم کے نجی فولڈر میں محفوظ رہیں گی اور سمسٹر کی گریڈنگ مکمل ہونے کے بعد حذف کر دی جائیں گی۔
+- **ڈیٹا کا تحفظ:** اجازت نامے، تحقیق کے کوڈ والے ریکارڈ اور ریکارڈنگز ٹیم کے نجی فولڈر میں محفوظ رہیں گی اور سمسٹر کی گریڈنگ مکمل ہونے کے بعد حذف کر دی جائیں گی۔ آخری تاریخ `⟦ADD_END_OF_SEMESTER_DATE⟧`۔
 
 ### اجازت کے خانے (جن باتوں سے آپ متفق ہوں ان پر نشان لگائیں)
 - [ ] میں تصدیق کرتا/کرتی ہوں کہ میری عمر **18 سال یا اس سے زیادہ** ہے، میں نے اوپر دی گئی معلومات پڑھ لی ہیں (یا مجھے پڑھ کر سنا دی گئی ہیں) اور میں اپنی مرضی سے شامل ہو رہا/رہی ہوں۔
@@ -63,7 +63,7 @@
 - [ ] *(اختیاری)* میں نوٹس کی درستگی کے لیے **آڈیو ریکارڈنگ** کی اجازت دیتا/دیتی ہوں۔
 - [ ] *(اختیاری)* میں فون/کمپیوٹر کی **اسکرین ریکارڈنگ** کی اجازت دیتا/دیتی ہوں۔
 - [ ] *(اختیاری)* میں **بغیر چہرے کی شناخت والی تصاویر** کی اجازت دیتا/دیتی ہوں۔
-- [ ] *(یوزایبلٹی ٹیسٹ کے لیے)* میں سمجھتا/سمجھتی ہوں کہ ٹیسٹ موڈ میں پروٹوٹائپ میرے کوڈ (`P##`) کے تحت بٹن دبانے، وقت اور غلطیوں کا غیر ذاتی ریکارڈ رکھے گا۔
+- [ ] *(یوزایبلٹی ٹیسٹ کے لیے اختیاری)* میں اپنے کوڈ کے تحت کام کا وقت، بٹن دبانے، فارم کی غلطیوں، صفحات کی تبدیلی، عمل واپس لینے، زبان بدلنے، مشاہدات کی اقسام، نتائج اور اپنی مرضی سے دیے گئے جوابات کا ریکارڈ رکھنے کی اجازت دیتا/دیتی ہوں۔ آرڈر میں لکھا ہوا متن تحقیق کے ریکارڈ میں شامل نہیں ہوگا۔ میں فراہم کردہ آزمائشی معلومات استعمال کروں گا/گی۔
 
 **شرکت کنندہ کا کوڈ (محقق پُر کرے):** `_____________`  
 **نام:** `_____________________________`  

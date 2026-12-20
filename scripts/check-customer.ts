@@ -121,7 +121,7 @@ async function journey(page: Page, locale: "en" | "ur") {
 }
 
 async function run() {
-  const browser = await chromium.launch({ channel: "chrome" });
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
   try {
     for (const locale of ["en", "ur"] as const) {
       const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });

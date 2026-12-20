@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-20",
+  "baseCommit": "9497d69826d0996f893297257111a8bd7e2fddd9",
+  "revision": "Uncommitted Gate E working tree. Synthetic local checks only.",
+  "sourceFiles": 166,
+  "sourceSHA256": "dc77aada8d35ef73ffd4c5fde224d4f6b5eb732a2360f5ff7990439413eeb805",
+  "coverage": "Sorted paths under src, scripts, tests, public plus package.json, package-lock.json, next.config.ts and .github/workflows/ci.yml. Concatenate UTF-8 path, NUL and raw SHA-256 of file bytes for each path, then SHA-256 the result.",
+  "performance": {
+    "at": "2026-12-20T06:54:47.545Z",
+    "commit": "working tree based on 9497d69",
+    "browser": "159.0.8154.112",
+    "interaction": "Synthetic touch and search, 390x844, no CPU throttle",
+    "samples": [
+      {
+        "locale": "en",
+        "measured": "2026-12-20T05:19:20.803Z",
+        "lighthouse": "13.8.0",
+        "lcpMs": 945.874,
+        "cls": 0,
+        "inpMs": 72,
+        "offlineSearch": true,
+        "jsGzipBytes": 146764
+      },
+      {
+        "locale": "ur",
+        "measured": "2026-12-20T05:19:33.445Z",
+        "lighthouse": "13.8.0",
+        "lcpMs": 929.106,
+        "cls": 0,
+        "inpMs": 80,
+        "offlineSearch": true,
+        "jsGzipBytes": 157179
+      }
+    ]
+  },
+  "browserChecks": {
+    "gallery": {
+      "at": "2026-12-20T05:13:12.224Z",
+      "samplesPassed": 44,
+      "targetsPerSample": {
+        "en/light/settings": 13,
+        "en/light/menu": 8,
+        "en/light/sheet": 2,
+        "en/light/staff": 7,
+        "en/light/states": 6,
+        "en/light/large-settings": 13,
+        "en/light/large-menu": 8,
+        "en/dark/settings": 13,
+        "en/dark/menu": 8,
+        "en/dark/sheet": 2,
+        "en/dark/staff": 7,
+        "en/dark/states": 6,
+        "en/dark/large-settings": 13,
+        "en/dark/large-menu": 8,
+        "en/hc/settings": 13,
+        "en/hc/menu": 8,
+        "en/hc/sheet": 2,
+        "en/hc/staff": 7,
+        "en/hc/states": 6,
+        "en/hc/large-settings": 13,
+        "en/hc/large-menu": 8,
+        "en/undo": 7,
+        "ur/light/settings": 13,
+        "ur/light/menu": 8,
+        "ur/light/sheet": 2,
+        "ur/light/staff": 7,
+        "ur/light/states": 6,
+        "ur/light/large-settings": 13,
+        "ur/light/large-menu": 8,
+        "ur/dark/settings": 13,
+        "ur/dark/menu": 8,
+        "ur/dark/sheet": 2,
+        "ur/dark/staff": 7,
+        "ur/dark/states": 6,
+        "ur/dark/large-settings": 13,
+        "ur/dark/large-menu": 8,
+        "ur/hc/settings": 13,
+        "ur/hc/menu": 8,
+        "ur/hc/sheet": 2,
+        "ur/hc/staff": 7,
+        "ur/hc/states": 6,
+        "ur/hc/large-settings": 13,
+        "ur/hc/large-menu": 8,
+        "ur/undo": 7
+      }
+    },
+    "staff": {
+      "at": "2026-12-20T05:22:25.639Z",
+      "samplesPassed": 14,
+      "targetsPerSample": {
+        "en/staff/login": 17,
+        "en/staff/T10-note": 19,
+        "en/staff/T10-ready": 19,
+        "en/staff/narrow": 19,
+        "en/staff/availability": 23,
+        "en/staff/settings": 23,
+        "en/staff/today": 12,
+        "ur/staff/login": 17,
+        "ur/staff/T10-note": 21,
+        "ur/staff/T10-ready": 21,
+        "ur/staff/narrow": 21,
+        "ur/staff/availability": 23,
+        "ur/staff/settings": 23,
+        "ur/staff/today": 12
+      }
+    },
+    "customer": {
+      "at": "2026-12-20T05:21:12.696Z",
+      "samplesPassed": 20,
+      "targetsPerSample": {
+        "en/T1-search": 12,
+        "en/T2-quantity-and-note": 10,
+        "en/T8-150-percent-and-language": 10,
+        "en/T3-undo": 7,
+        "en/T4-details": 15,
+        "en/T4-review": 7,
+        "en/T6-reorder": 15,
+        "en/T5-details": 20,
+        "en/T5-review": 7,
+        "en/T7-tracker": 8,
+        "ur/T1-search": 12,
+        "ur/T2-quantity-and-note": 10,
+        "ur/T8-150-percent-and-language": 10,
+        "ur/T3-undo": 7,
+        "ur/T4-details": 15,
+        "ur/T4-review": 7,
+        "ur/T6-reorder": 15,
+        "ur/T5-details": 20,
+        "ur/T5-review": 7,
+        "ur/T7-tracker": 8
+      }
+    },
+    "polish": {
+      "at": "2026-12-20T05:21:23.645Z",
+      "samplesPassed": 6,
+      "targetsPerSample": {
+        "en/info": 6,
+        "en/T9-expanded-label": 11,
+        "en/T9-review": 8,
+        "ur/info": 6,
+        "ur/T9-expanded-label": 11,
+        "ur/T9-review": 8
+      }
+    },
+    "study": {
+      "at": "2026-12-20T05:20:27.905Z",
+      "samplesPassed": 14,
+      "targetsPerSample": {
+        "en/test/pin": 4,
+        "en/test/setup": 7,
+        "en/test/cards": 16,
+        "en/test/running": 13,
+        "en/test/rate": 15,
+        "en/test/survey": 26,
+        "en/test/export": 6,
+        "ur/test/pin": 4,
+        "ur/test/setup": 7,
+        "ur/test/cards": 16,
+        "ur/test/running": 13,
+        "ur/test/rate": 15,
+        "ur/test/survey": 26,
+        "ur/test/export": 6
+      }
+    }
+  }
+}

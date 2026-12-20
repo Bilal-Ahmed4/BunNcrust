@@ -1,6 +1,6 @@
 # P4 Gate D · Staff console and customer updates
 
-19 December 2026 · Local working tree based on `99ed5bc`. Gate C was approved on 19 December. Gate D awaits review.
+19 December 2026 · Local working tree based on `99ed5bc`. Gate C was approved on 19 December. Gate D was approved on 20 December. See section 7 for the later CI result.
 
 ## 1. Done
 
@@ -75,4 +75,4 @@ Review Gate D results and approve to proceed to Gate E (facilitator mode `/test`
 
 ## 7. Approval
 
-Gate D verification is complete and awaits user approval. No Gate E implementation was started in this checkpoint.
+The user approved Gate D on 20 December 2026. [Hosted CI](https://github.com/Bilal-Ahmed4/BunNcrust/actions/runs/50582959789) passed on 9497d69. This supersedes the earlier local-only status and authorizes Gate E.

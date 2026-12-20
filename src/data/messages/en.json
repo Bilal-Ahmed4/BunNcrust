@@ -191,7 +191,17 @@
     "reorder": "Review and reorder",
     "forget": "Forget my data",
     "cleared": "Local order data cleared.",
-    "noZones": "Delivery paused. Takeaway only."
+    "noZones": "Delivery paused. Takeaway only.",
+    "info": "Delivery, pickup & privacy",
+    "dataTitle": "Your data",
+    "storage": "Use sample details. This tab keeps your draft and receipt. The device keeps five recent summaries. Saving contact details is optional. Use Forget my data in Past orders to clear this browser. Demo orders remain on the server until reset.",
+    "forWhom": "For whom? (optional)",
+    "nickname": "Use a nickname or code",
+    "split": "Item subtotals before delivery",
+    "unassigned": "Unassigned",
+    "copy": "Copy summary",
+    "copied": "Summary copied",
+    "selectCopy": "Select and copy the summary"
   },
   "staff": {
     "access": "Staff access",

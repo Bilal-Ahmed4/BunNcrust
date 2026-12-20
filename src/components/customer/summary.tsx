@@ -2,6 +2,7 @@
 
 import { formatPkMobileDisplay } from "@/lib/format/phone";
 import type { CartLine, CreateOrderInput, OrderPricing, Order, PublicOrder } from "@/types/order";
+import { Groups } from "./groups";
 import { Money, useShop } from "./shared";
 
 export function Totals({ pricing, delivery, final }: { pricing: OrderPricing; delivery: boolean; final?: boolean }) {
@@ -19,6 +20,7 @@ export function Instructions({ line }: { line: CartLine }) {
   return <>
     {item?.optionGroups.map(g => g.choices.map(c => Object.hasOwn(line.selected, g.id) && line.selected[g.id]?.includes(c.id) &&
       <p className="muted" key={c.id}>{label(g.label)} · {label(c.label)}</p>))}
+    {line.forWhom && <p><bdi>{line.forWhom}</bdi></p>}
     {line.note && <p className="written" dir="auto">{line.note}</p>}
   </>;
 }
@@ -54,6 +56,7 @@ export function Summary({ order, details, final }: {
       </div>}
       <p>{t(delivery ? "shop.cod" : "shop.counter")}</p>
     </section>
+    {details && <Groups lines={details.lines} prices={order.lines.map(l => l.lineTotal)} />}
     <Totals pricing={order.pricing} delivery={delivery} final={final} />
   </>;
 }

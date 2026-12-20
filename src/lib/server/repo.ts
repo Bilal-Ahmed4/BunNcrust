@@ -401,3 +401,9 @@ export function getMemoryRepositoryForTests(): MemoryRepository {
   getOrderingProvider();
   return globalForProvider.__bncMemoryRepo!; // safe: initialized immediately above
 }
+
+/** Only used by the authenticated facilitator in a dedicated demo process. */
+export function resetDemoRepository() {
+  getOrderingProvider();
+  return globalForProvider.__bncMemoryRepo!.reset();
+}

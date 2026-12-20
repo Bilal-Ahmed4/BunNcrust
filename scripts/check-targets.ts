@@ -4,7 +4,7 @@ import { chromium } from "playwright-core";
 import { inspect, origin, results } from "./browser-audit";
 
 async function run() {
-  const browser = await chromium.launch({ channel: "chrome" });
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
   try {
     for (const locale of ["en", "ur"]) {
       const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });

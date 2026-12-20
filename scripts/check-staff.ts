@@ -89,7 +89,7 @@ async function task(browser: Browser, locale: "en" | "ur") {
 }
 
 async function run() {
-  const browser = await chromium.launch({ channel: "chrome" });
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
   try {
     for (const locale of ["en", "ur"] as const) await task(browser, locale);
     assert.deepEqual(results.filter(r => r.errors.length), []);

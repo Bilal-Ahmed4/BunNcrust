@@ -18,7 +18,12 @@
     "check:all": "npm run typecheck && npm run lint && npm run test && npm run validate-menu && npm run check-i18n && npm run check-contrast",
     "check-staff": "node --import tsx scripts/check-staff.ts",
     "check-customer": "node --import tsx scripts/check-customer.ts",
-    "check-targets": "node --import tsx scripts/check-targets.ts"
+    "check-targets": "node --import tsx scripts/check-targets.ts",
+    "check-study": "node --import tsx scripts/check-study.ts",
+    "sus-score": "node --import tsx scripts/sus-score.ts",
+    "check-performance": "node --import tsx scripts/check-performance.ts",
+    "dev:study": "node --import tsx scripts/staff-demo.ts --study",
+    "check-polish": "node --import tsx scripts/check-polish.ts"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

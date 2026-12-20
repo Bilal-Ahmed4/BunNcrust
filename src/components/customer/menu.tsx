@@ -87,5 +87,6 @@ export function Menu() {
         </article>;
       })}
     </section>)}
+    <Nav href="/info">{t("shop.info")}</Nav>
   </Page>;
 }

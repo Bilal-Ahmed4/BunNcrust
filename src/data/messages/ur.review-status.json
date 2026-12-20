@@ -3,6 +3,7 @@
   "status": "needs_review",
   "reviewedBy": null,
   "reviewedOn": null,
+  "additionalPendingReview": ["src/components/test/copy.ts"],
   "keysPendingReview": [
     "app.*",
     "common.*",

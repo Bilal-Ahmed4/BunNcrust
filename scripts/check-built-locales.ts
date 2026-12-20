@@ -5,8 +5,8 @@ import ur from "../src/data/messages/ur.json";
 
 const manifest = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"));
 const prerendered = [...Object.keys(manifest.routes), ...Object.keys(manifest.dynamicRoutes)];
-assert(!prerendered.some(route => /^\/(en|ur|\[locale\])\/staff(?:\/|$)/.test(route)),
-  "Staff routes must check the session at request time");
+assert(!prerendered.some(route => /^\/(en|ur|\[locale\])\/(staff|test)(?:\/|$)/.test(route)),
+  "Staff and facilitator routes must check the session at request time");
 
 // Post-build smoke test for the statically rendered locale entry points.
 for (const [locale, dir, messages] of [["en", "ltr", en], ["ur", "rtl", ur]] as const) {
@@ -25,9 +25,10 @@ for (const [locale, dir, messages] of [["en", "ltr", en], ["ur", "rtl", ur]] as 
   const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   assert(body.includes(messages.shell.menu) && body.includes(messages.common.priceTbc));
   assert.equal(body.match(/data-item=/g)?.length, 7);
+  assert(!body.includes('href="/' + locale + '/test'), "Facilitator mode must stay unlinked");
   assert(!body.includes("Rs 0<") && !body.includes(messages.app.setupNotice));
   assert(body.includes('href="/' + locale + '/item/behari-kabab-pizza"'));
-  for (const route of ["menu", "checkout", "checkout/review", "orders"]) {
+  for (const route of ["menu", "info", "checkout", "checkout/review", "orders"]) {
     const page = readFileSync(`.next/server/app/${locale}/${route}.html`, "utf8");
     assert(page.includes('dir="' + dir + '"') && page.includes('id="main"'));
   }
@@ -35,5 +36,5 @@ for (const [locale, dir, messages] of [["en", "ltr", en], ["ur", "rtl", ur]] as 
   assert(gallery.includes("NEXT_HTTP_ERROR_FALLBACK;404") && !gallery.includes('id="gallery-view"'),
     "The component gallery must be unavailable in production");
   assert(html.includes('data-action="display"') && html.includes('data-action="language"'));
-  console.log(`/${locale} PASS (${dir}, viewport, demo configuration, seven menu items, customer routes, display controls, production gallery guard, no pre-rendered staff sessions)`);
+  console.log(`/${locale} PASS (${dir}, viewport, demo configuration, seven menu items, customer routes, display controls, production gallery guard, no pre-rendered staff or facilitator sessions)`);
 }

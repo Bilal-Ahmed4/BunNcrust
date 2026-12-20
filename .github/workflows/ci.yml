@@ -46,8 +46,23 @@ jobs:
       - name: Verify rendered locale entry points
         run: npm run check-built-locales
 
-      - name: Check gallery, customer and staff journeys in Chrome
+      - name: Measure mobile menu budgets and verify offline search
+        id: performance
         run: |
+          mkdir -p test-results
+          ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 2 --fail --silent --show-error http://127.0.0.1:3000/api/health
+          for locale in en ur; do
+            npx --yes lighthouse@13.8.0 "http://127.0.0.1:3000/$locale" --only-categories=performance --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path="./test-results/lh-$locale.json"
+          done
+          npm run check-performance
+
+      - name: Check gallery, customer, staff and facilitator journeys in Chrome
+        if: success() || (failure() && steps.performance.outcome == 'failure')
+        run: |
+          export TEST_MODE_PIN="$(node -p "require('node:crypto').randomInt(10000000, 99999999)")"
           export STAFF_SESSION_SECRET="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
           export STAFF_PINS="manager:$(node -p "require('node:crypto').randomInt(100000, 1000000)")"
           ./node_modules/.bin/next dev --hostname 127.0.0.1 --port 3000 &
@@ -58,6 +73,8 @@ jobs:
           npm run check-targets || result=1
           npm run check-customer || result=1
           npm run check-staff || result=1
+          npm run check-polish || result=1
+          npm run check-study || result=1
           exit "$result"
 
       - name: Retain synthetic browser checks
@@ -69,4 +86,8 @@ jobs:
             test-results/gallery.json
             test-results/customer.json
             test-results/staff.json
+            test-results/study.json
+            test-results/polish.json
+            test-results/lh-*.json
+            test-results/performance.json
           if-no-files-found: ignore

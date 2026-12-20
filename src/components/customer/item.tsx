@@ -77,6 +77,13 @@ export function Item({ id, editId }: { id: string; editId?: string }) {
         {!price.ok && <div role="alert" className="notice warning">{t("shop.choose")}
           <Button variant="outline" onClick={() => change({ selected: initialOptions(item) })}>{t("shop.defaults")}</Button>
         </div>}
+        <details className="person" open={!!existing?.forWhom}>
+          <summary>{t("shop.forWhom")}</summary>
+          <label className="field">{t("shop.nickname")}
+            <input type="text" dir="auto" autoComplete="off" name="forWhom" maxLength={30}
+              value={draft.forWhom ?? ""} onChange={e => change({ forWhom: e.target.value })} />
+          </label>
+        </details>
         <Note id="kitchen" value={draft.note} change={note => change({ note })} />
         <div className="spread">
           <strong>{t("shop.quantity")}</strong>

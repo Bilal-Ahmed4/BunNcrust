@@ -10,6 +10,16 @@ Suggested team roles from the brief: Bilal facilitates; Aqib records; Alok obser
 
 No real kitchen orders or payments. Use clearly labelled test contact/address data. Reset demo data between sessions and verify customer/staff share persistent demo state.
 
+## Gate E dry-run procedure · 2026-12-20
+
+The [local setup](../../README.md#gate-e-facilitator-demo) supports one study per process. Keep pilot, customer and staff records separate. Use synthetic details and a dedicated private browser. Confirm the retention date on the consent sheet before recruitment. Obtain separate permission for coded logging before pairing. If declined, leave the device unpaired and collect only what the participant permits. Stop on withdrawal and follow the agreed deletion procedure.
+
+Read each card from the facilitator window. Start after the prompt when the participant is ready. Stop before asking SEQ. Distinguish accidental actions (slips) from a mistaken plan (mistakes). Tag help and recovery separately. A mis-tap can also be a slip. Never sum overlapping categories as independent errors. Record unattempted tasks separately and keep stopped attempts distinct. Use restricted notes for context with permission.
+
+Automated counts include control activations by keyboard or pointer, validation signals, Back links and browser history traversal (including Forward), Undo and language controls. Lost, delayed or repeated signals can distort counts. Check observations against the timer and log interruptions. The study log excludes typed order text. The mock order service still processes the supplied test details.
+
+Finish once per session. Store exports privately, verify the code and task rows, then reset the demo. CSV repeats SUS on every task row. Deduplicate by session ID for questionnaire summaries. JSON retains ordered events. Clear each browser separately. Physical testing still requires a verified shared setup and a human pilot.
+
 ## Tasks
 
 Read scenario prompts, not button instructions. Use only actual owner-confirmed menu options or clearly disclosed test fixtures; do not invent pizza sizes or ingredients.
@@ -24,7 +34,10 @@ Read scenario prompts, not button instructions. Use only actual owner-confirmed 
 | T6 | Repeat the seeded previous order, if Should feature built | Review/reorder without automatic placement; changes noticed |
 | T7 | Find the current order status and expected readiness | Correct status and ETA interpretation |
 | T8 | Make text larger and switch to Urdu or high contrast | Settings changed and task state preserved |
+| T9 optional | Two colleagues want separate items in one order | Two correctly assigned item subtotals before delivery fees |
 | T10 staff | Accept a test order with a long gate note, then mark it ready | Full note visible; customer tracker reflects transition |
+
+For the current demo, T1 uses the Behari Kabab Pizza fixture. T2 uses quantity two and a kitchen note because verified modifiers are unavailable. T6 uses a prior synthetic order from the same study tab. For T10, create a synthetic delivery before timing and sign staff in separately.
 
 If a task is unavailable, record “not implemented/not tested,” the scope decision, and its effect. Never score an unsupported task as a participant failure.
 
@@ -40,7 +53,7 @@ After each task ask SEQ 1–7, from very difficult to very easy. After all tasks
 
 ## SUS response sheet and scoring
 
-Use the ten items already reproduced in MASTER_BRIEF Appendix C, unchanged unless a documented validated translation is used. Do not substitute Maze's usability score.
+Use the ten items from MASTER_BRIEF Appendix C in order, with its specified substitution of “ordering app” for “system”. The Urdu draft requires review before use. Leave any skipped response blank and the entire questionnaire unscored. Do not substitute Maze's usability score.
 
 | Participant | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | SUS |
 |---|---|---|---|---|---|---|---|---|---|---|---|

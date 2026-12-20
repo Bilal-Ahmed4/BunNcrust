@@ -1,6 +1,7 @@
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import localFont from "next/font/local";
+import { Recorder } from "@/components/test/recorder";
 import { DisplayProvider } from "@/components/a11y/display";
 import { notFound } from "next/navigation";
 import { isRtlLocale, routing } from "@/lib/i18n/routing";
@@ -43,7 +44,7 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dir} className={`${inter.variable} ${arabic.variable}`}>
       <body>
         <NextIntlClientProvider messages={messages} timeZone="Asia/Karachi">
-          <DisplayProvider>{children}</DisplayProvider>
+          <DisplayProvider><Recorder />{children}</DisplayProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
+  manifest: "/manifest.webmanifest",
   title: "Bun N Crust — Mobile Ordering Prototype",
   description:
     "Bilingual (English/Urdu), accessible mobile-first ordering prototype for Bun N Crust (H-13, Islamabad).",

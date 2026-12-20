@@ -1,10 +1,10 @@
 # Submission readiness and requirement coverage
 
-Last reviewed: 2026-12-18. **Project incomplete; no marks or acceptance guaranteed.** Sources: instructor requirements in docs/source/HCI_Project_Proposal_Requirements.md; team plan in MASTER_BRIEF.md; current repository and Figma inspection.
+Last reviewed on 2026-12-20. **Project incomplete; no marks or acceptance guaranteed.** Sources: instructor requirements in docs/source/HCI_Project_Proposal_Requirements.md; team plan in MASTER_BRIEF.md; current repository and Figma inspection.
 
 **2026-12-19 update:** Four low-fi and five early high-fi written-answer records are now logged; a separate feedback-driven R1 Figma revision is applied for you/Alok's review. [Critical analysis and source limits](03-hifi/feedback-analysis-2026-12-19.md). Customer/pilot classification, business facts, human/native/device reviews and phase approvals remain open. Existing Maze results describe the earlier design. The next formal usability study can evaluate the implemented app; do not describe it as an R1 prototype retest unless that actually happens.
 
-**P4 checkpoint, 2026-12-19.** The user approved R1 and Gates A–C. [Gate D](04-implementation/gate-d.md) implements staff actions against the in-process demo provider. Tablet acceptance and human T10 remain open. [Gate C](04-implementation/gate-c.md) covers the customer implementation and the outstanding browser checks. The [Gate B component report](04-implementation/gate-b.md) covers the development gallery, static checks and missing browser evidence. The earlier sequence below is historical. Current next steps are tracked in [PROGRESS](../PROGRESS.md).
+**P4 checkpoint · 2026-12-20.** The user approved R1 and Gates A–E. [Gate E](04-implementation/gate-e.md) adds facilitator tools and local browser and performance checks. Hosted verification of these changes, physical devices and human evidence remain open. See [PROGRESS](../PROGRESS.md).
 
 ## Course minimums versus team targets
 
@@ -19,7 +19,7 @@ The instructor separately requires at least five real customers for usability te
 | Proposal/requirements | 10% | Proposal sources; requirements/personas/scenarios; conditional P1 n=6/9 | Evidence paths/consent references and domain limits; manager details, native Urdu and device gaps; resolve or disclose team observation shortfall |
 | Low/high-fi with customer feedback | 20% | Low-fi kit and Figma; 24 high-fi draft screen frames | Record real low-fi feedback, decisions, high-fi revision and feedback; complete interactions/states; customer/manager design approval |
 | HCI principles/Fitts/Nielsen | 20% | Traceability; design targets; AI HE first pass covering all ten | Human HE #1 and final HE #2; actual Fitts geometry/distances; complete focus/contrast/reflow evidence and rationale |
-| Implementation | 20% | Bilingual customer and staff flows, mock API, synthetic integration checks | Browser and device acceptance, shared demo storage, facilitator, QA and deployment |
+| Implementation | 20% | Bilingual customer, staff and facilitator flows, mock API, synthetic browser checks | Device acceptance, shared demo storage, final QA and deployment |
 | Real-customer usability tests | 20% | Draft test protocol now available | ≥5 real customers on working system; task success/time/errors, ten-item SUS, findings/severity/fixes; separate staff walkthrough per team brief |
 | Final report/presentation | 10% | Source material and readiness map | Final report, slides, demo video, process walkthrough, references/evidence, AI disclosure and rehearsal |
 

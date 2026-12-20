@@ -1,8 +1,19 @@
 # Bun N Crust HCI Project — Progress Tracker
 
-**Current Phase:** `P4 Gate D staff console implemented and verified locally (automated + build + Chrome suites). Gate D approval pending; Gate E not started. User approved R1 and Gates A–C on 2026-12-19.`
-**Last Updated:** 2026-12-19
-**Repository:** `https://github.com/Bilal-Ahmed4/BunNcrust` (prior local P1 close/P2 checkpoint reported; remote synchronization not rechecked in this review)
+**Current Phase:** P4 Gate E approved on 2026-12-20. Gate F is in progress.
+**Last Updated:** 2026-12-20
+**Repository:** [Bilal-Ahmed4/BunNcrust](https://github.com/Bilal-Ahmed4/BunNcrust)
+
+## P4 Gate E · Facilitator and menu improvements (2026-12-20)
+
+- [Gate E report](docs/04-implementation/gate-e.md) and [local study instructions](README.md#gate-e-facilitator-demo). The unlinked EN/UR facilitator pairs a participant window, times tasks, records coded observations and optional ratings, and exports CSV or JSON. Added group totals, demo information, an offline menu, and browser and performance checks. Decisions TR-053–058 and ASM-24–27.
+- [Local results](docs/04-implementation/checks-gate-e-2026-12-20.json) on the working tree based on `9497d69` include 103/103 automated tests, 245 matching EN/UR keys, 60 contrast pairs, 29/29 static pages and both locale checks. The gallery passed 44/44, customer 20/20, staff 14/14, facilitator 14/14 and information/grouping 6/6. Both menus passed warmed offline search and local budgets. EN/UR LCP was 946/929 ms, CLS 0/0 and synthetic INP 72/80 ms. See the report for methods and limitations.
+- Tests use synthetic fixtures. No P5 recruitment or evidence. Before a real session, confirm consent and retention, review all Urdu copy including the facilitator, and verify a secure shared demo on the intended devices. The in-memory demo supports one active study. Export before resetting the entire demo.
+- The user approved Gate E on 20 December 2026. The earlier hosted run covers Gate D only. Gate F will track release checks and deployment.
+
+## Gate D approval · 2026-12-20
+
+The user approved Gate D after [9497d69](https://github.com/Bilal-Ahmed4/BunNcrust/commit/9497d69826d0996f893297257111a8bd7e2fddd9) and [hosted CI](https://github.com/Bilal-Ahmed4/BunNcrust/actions/runs/50582959789) passed. Approval covers the implementation checkpoint. Physical-device testing and human evidence are still open.
 
 ## P4 Gate D · Staff console and customer updates (2026-12-19)
 
@@ -10,7 +21,7 @@
 - Implemented bilingual staff console (`/staff/{login,orders,menu,settings,today}` and 7 `/api/staff/*` routes): masked PIN login with touch keypad, signed 8-hour `httpOnly` sessions, 5-attempts/minute rate limiting, role checks (`manager` vs. `counter`), three-lane order board with long notes, status progression/estimates, cancellation reason + 10s Undo, availability/manual open controls, manager settings, Karachi daily metrics, and 4s customer tracker polling. See TR-045–052 and ASM-20–23.
 - Verified after the final routing adjustment: `npm run check:all` passed (strict TypeScript, ESLint, **95/95 tests** in 11 suites, menu seed 4 active + 3 `priceTBC` / 0 warnings, **235** matched EN/UR keys `needs_review`, **60** contrast token pairs), `npm run build` (**24/24** static pages; all staff routes dynamic `ƒ`), `npm run check-built-locales` (`/en` LTR + `/ur` RTL, production gallery guard, no pre-rendered staff routes), and `git diff --check`.
 - Ran all three Chrome browser suites locally against an isolated `next dev` server with ephemeral synthetic credentials: **`check-targets` 44/44 PASS** (resolved the earlier 320px/150% stepper gap report), **`check-staff` 14/14 PASS** (synthetic tablet T10, customer polling, Undo, settings, today, logout), and **`check-customer` 20/20 PASS** after fixing `#gateNote` overflow (`<input>` → `<textarea rows={3}>` in `src/components/customer/checkout.tsx`) and waiting for Next.js 15/React 19 client-navigation `<title>` settling in `scripts/browser-audit.ts` / `scripts/check-customer.ts`.
-- Still open: Gate D user approval, Gate E (`/test`, `/api/test`), `/info`, shared Redis persistence for cross-device serverless deploys, commit/push & hosted CI, physical tablet/phone & TalkBack testing, print verification, P1 observation shortfall (`9` vs `≥ 10`), owner confirmations, native Urdu review, independent human HE #1 / Alok review, and ≥5 real-customer P5 testing. No commit, tag, push, deployment or Gate E code.
+- At the time of the initial Gate D report, open items included Gate D user approval, Gate E (`/test`, `/api/test`), `/info`, shared Redis persistence for cross-device serverless deploys, commit/push & hosted CI, physical tablet/phone & TalkBack testing, print verification, P1 observation shortfall (`9` vs `≥ 10`), owner confirmations, native Urdu review, independent human HE #1 / Alok review, and ≥5 real-customer P5 testing. No commit, tag, push, deployment or Gate E code.
 
 ## P4 Gate C · Customer ordering (2026-12-19)
 
@@ -103,10 +114,10 @@ The user replied “approved” to the Gate A report. Proceed to Gate B. The app
 The user approved R1 in chat ("approved now what is the next step"). This records user acceptance of the design and applied IA choices. Independent Alok review, manager business-fact confirmation, native Urdu review, customer retest and remaining P2/P3 criteria are not established by this approval. No phase-complete tag is created.
 
 ## Next
-1. **Gate D.** Implement the staff console and check customer synchronization. Retain open browser checks. Stop before Gate E.
+1. **Gate F.** Verify shared state, run the full suite, prepare deployment and rehearse on real devices.
 2. **Carried P1 Housekeeping / Remediation:** Add `≥ 1` eligible H-13 observation (to close the `9` vs `≥ 10` gap), log exclusion reasons in the private log for `INT-04`/`OBS-01`/`05`/`08`/`11`, replace `PRIVATE FOLDER PATH NOT PROVIDED` in `evidence/manifest.csv`, finish unreported `baseline-device-checklist.md` fields, confirm owner menu/hours/fees/zones/gates (`⟦CONFIRM WITH MANAGER⟧`), and obtain native Urdu review.
 3. **Finish P3 (`§17.2`, after the P2 gate):** Review R1, complete remaining interaction/state gaps and independent human HE #1/accessibility evidence. Existing high-fi feedback describes the old draft, not R1. Keep version-specific records if further prototype feedback is collected. P3 is not complete; no coded `/design/*` substitute without written instructor approval.
-4. **P4–P6:** Complete the remaining staff, facilitator and QA/deployment gates, conduct ≥5 real-customer tests on the working system, document fixes/HE #2, and prepare report/slides/demo video. See `docs/submission-readiness.md`.
+4. **P4–P6:** Complete the remaining approval, QA and deployment work, conduct ≥5 real-customer tests on the working system, document fixes/HE #2, and prepare report/slides/demo video. See `docs/submission-readiness.md`.
 
 ## Blockers & Human Asks
 - **P2 Review / Evidence Completion:** Four low-fi written records logged and R1 IA choices applied for review. Practice/customer classification and private references, manager business facts, native Urdu/font choice and formal phase approval remain pending. No manager session supplied.
@@ -122,4 +133,4 @@ The user approved R1 in chat ("approved now what is the next step"). This record
 ## Dependency Versions (installed)
 - `next`: `15.5.29` · `react` / `react-dom`: `19.3.1` · `next-intl`: `4.17.3` · `zod`: `3.25.76` · `zustand`: `5.1.0` · `lucide-react`: `0.511.0`
 - `typescript`: `5.9.3` · `tailwindcss`: `4.3.5` · `vitest`: `3.2.7` · `eslint`: `9.39.5` · `tsx`: `4.23.16`
-- Gate B browser development dependencies · `playwright-core` 1.58.2 and `axe-core` 4.14.1. No production dependency change.
+- Gate B browser development dependencies · `playwright-core` 1.58.2 and `axe-core` 4.14.1. No production dependency change. Gate E used Lighthouse 13.8.0 and Chrome Headless Shell 159.0.8154.112 as external test tools.

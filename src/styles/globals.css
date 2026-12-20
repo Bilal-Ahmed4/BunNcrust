@@ -238,6 +238,8 @@ svg { flex-shrink: 0; }
 .search { display: flex; align-items: center; gap: .75rem; padding-block: 0; }
 .search input { flex: 1; min-inline-size: 0; min-block-size: 50px; }
 .search input::placeholder { opacity: 1; color: var(--text-muted); }
+details:not([open]) > :not(summary) { display: none; }
+.person summary { display: list-item; padding-block: .75rem; min-block-size: 48px; margin-block-end: .625rem; cursor: pointer; color: var(--primary); font-weight: 600; }
 .customer legend { margin-block-end: .65rem; }
 .customer .dock .compact > [data-cta] { max-inline-size: none; }
 .customer .dock .spread { gap: .5rem; }

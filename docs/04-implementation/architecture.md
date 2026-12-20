@@ -1,6 +1,6 @@
 # P4 · Structure and contracts
 
-Updated 2026-12-19. [ADR-0001](../decisions/ADR-0001-architecture-and-stack.md) remains the stack decision. [ADR-0002](../decisions/ADR-0002-prototype-validation.md) and the user-approved [R1 page 146:30](https://www.figma.com/design/lFFBzBV81FWAFrA1oaNEkv?node-id=146-30) govern the customer flow. Gate C uses the Gate A contracts and Gate B controls. Gate D adds signed staff sessions and authenticated management routes.
+Updated 2026-12-20. [ADR-0001](../decisions/ADR-0001-architecture-and-stack.md) remains the stack decision. [ADR-0002](../decisions/ADR-0002-prototype-validation.md) and the user-approved [R1 page 146:30](https://www.figma.com/design/lFFBzBV81FWAFrA1oaNEkv?node-id=146-30) govern the customer flow. Gate C uses the Gate A contracts and Gate B controls. Gate D adds signed staff sessions and authenticated management routes.
 
 ## Route plan and conflicts
 
@@ -54,5 +54,11 @@ Replay reservations for staff changes cover in-flight work and repeat results wi
 
 - Gate B/C use the validated `src/stores/prefs.ts` and `cart.ts` shapes with Zustand. See [Gate C](gate-c.md) for draft, receipt and retry boundaries. No contact or address in the cart schema. Keep order notes private, provide local erasure and never include them in analytics.
 - The demo uses process-local session, throttle, replay and audit state. Staff PIN administration remains server-side. Roles, rate limits and durations are project assumptions. See [Gate D](gate-d.md).
-- Gate E owns the unlinked PIN-protected `/test` and `/api/test` events/export paths. TestSession accepts coded events with a narrow metadata allowlist. No free text or real sessions were collected here.
+
+## Gate E study boundaries
+
+- The unlinked dynamic `/[locale]/test` uses `GET/POST /api/test/session`. A server-only PIN unlocks a random four-hour HttpOnly session cookie scoped to `/api/test`. A new login replaces the previous access token. Five failed attempts in a minute block further attempts on this process. Missing PIN or explicitly disabled demo mode disables login.
+- After consent confirmation, a private link supplies a code and a random token in the URL fragment. The participant tab removes the pairing parameters from the visible URL and isolates study drafts and recent orders. `POST /api/test/events` expects the token in a header, the matching code and a strict allowlist of signal fields. An ordinary menu tab needs no study requests. Logout invalidates the link. The session remains available to the next authorized facilitator until reset or process loss.
+- One process holds a single study. The facilitator polls each second and a visible participant tab reports presence every 2.5 seconds. Server receipt times define task duration. Late or lost events make counts approximate. Only finished sessions allow `GET /api/test/export` with the session ID and CSV or JSON format. Exports exclude pairing secrets and typed order content. See [Gate E](gate-e.md).
+- In production, `public/sw.js` uses network-first fallback for query-free public menu navigations, the public catalog and Next static assets. It skips private and no-store responses, study and order APIs, and mutations. Checkout remains online. Revisit cache versioning and shared storage before deployment.
 - Before cross-device work, implement and test shared storage with atomic replay and status writes. Memory resets across processes. Production ignores fault-injection headers. Automated tests disable mock network effects. No private vendor calls or real payments. See [integration readiness](integration-readiness.md).

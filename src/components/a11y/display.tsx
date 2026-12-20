@@ -109,7 +109,7 @@ export function DisplaySettings({ done }: { done: () => void }) {
         <legend>{t("common.language")}</legend>
         <div className="options">
           {(["en", "ur"] as const).map((lang) => (
-            <Button key={lang} lang={lang} aria-pressed={locale === lang} variant="soft" onClick={() => switchTo(lang)}>
+            <Button key={lang} lang={lang} data-locale-change={locale !== lang ? "" : undefined} aria-pressed={locale === lang} variant="soft" onClick={() => switchTo(lang)}>
               {lang === "ur" ? t("display.urdu") : t("display.english")}
             </Button>
           ))}

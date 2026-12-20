@@ -20,7 +20,7 @@ export async function inspect(page: Page, sample: string) {
     const scope = document.querySelector("dialog[open]") ?? document;
     const errors: string[] = [];
     const nodes = [...scope.querySelectorAll<HTMLElement>(
-      "a[href],button,select,textarea,input,[role=button],[data-critical]"
+      "a[href],button,select,textarea,input,summary,[role=button],[data-critical]"
     )].filter((el) => el.getClientRects().length);
     const boxes = nodes.map((el) => el.getBoundingClientRect());
     if (document.documentElement.scrollWidth > innerWidth) errors.push("horizontal page overflow");
@@ -29,7 +29,7 @@ export async function inspect(page: Page, sample: string) {
       const rect = boxes[index]!;
       const min = node.hasAttribute("data-critical") ? 48 : 44;
       const height = node.hasAttribute("data-cta") ? 56 : min;
-      const name = node.getAttribute("aria-label") || node.innerText;
+      const name = node.getAttribute("aria-label") || node.id || node.getAttribute("name") || node.tagName;
       if (rect.width < min || rect.height < height) errors.push(`${name}: ${rect.width} × ${rect.height}`);
       if (node.scrollWidth > node.clientWidth + 1) errors.push(`${name}: content overflow`);
       for (const [offset, other] of boxes.slice(index + 1).entries()) {
@@ -38,7 +38,12 @@ export async function inspect(page: Page, sample: string) {
         if (!!node.closest(".dock") !== !!nodes[index + 1 + offset]?.closest(".dock")) continue;
         const dx = Math.max(0, rect.left - other.right, other.left - rect.right);
         const dy = Math.max(0, rect.top - other.bottom, other.top - rect.bottom);
-        if (Math.hypot(dx, dy) < 7.99) errors.push(`${name}: gap under 8px`);
+        const gap = Math.hypot(dx, dy);
+        if (gap < 7.99) {
+          const next = nodes[index + 1 + offset]!;
+          const target = next.id || next.getAttribute("name") || next.tagName;
+          errors.push(`${name} to ${target}: gap under 8px (${gap.toFixed(2)}px)`);
+        }
       }
     }
     return { targets: nodes.length, errors };

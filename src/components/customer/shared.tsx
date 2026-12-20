@@ -19,6 +19,9 @@ export function CustomerProvider({ children }: { children: ReactNode }) {
   const [actions] = useState(createCustomerStore);
   useEffect(() => {
     actions.hydrate();
+    if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
+      void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    }
     const refresh = () => { if (!document.hidden) void actions.refresh(); };
     refresh();
     const timer = window.setInterval(() => { if (!document.hidden) void actions.poll(); }, 4000);
