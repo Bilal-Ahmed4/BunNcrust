@@ -20,11 +20,11 @@ R1 sample quantities, order codes and addresses illustrate the design. The imple
 
 ## Implemented boundaries
 
-`src/lib/api/client.ts` validates JSON with the shared Zod schemas. The mock routes delegate to `MockProvider` over `MemoryRepository`. Pricing and transitions live in `src/lib/pricing.ts` and `src/lib/order-state.ts`. All money is integer PKR.
+`src/lib/api/client.ts` validates JSON with the shared Zod schemas. The mock routes delegate to `MockProvider`. The local mode uses a process-wide memory repository. Redis mode gives each request its own validated copy of the shared state. Pricing and transitions live in `src/lib/pricing.ts` and `src/lib/order-state.ts`. All money is integer PKR.
 
 | Endpoint | Input and result | Recovery or privacy |
 |---|---|---|
-| GET /api/health | Active mock provider, memory storage, demo and store state | An environment setting alone cannot enable Redis. |
+| GET /api/health | Active mock provider, storage mode, demo and store state | Uncached 503 on missing configuration, expired seed, invalid state or storage failure. |
 | GET /api/menu | MenuCatalog, ETag, conditional 304 and stale-while-revalidate | Recheck each line on submit. Never order a pending item or hotlink an image. |
 | GET /api/store | Store, uncached | Show demo status alongside estimates. Never derive actual hours from placeholders. |
 | POST /api/orders | UUID Idempotency-Key and CreateOrderInput. Returns private Order, 201 on first write, 200 on replay. | Retry the same normalized payload and key for 24 hours. A changed payload with a used key returns 409. Compare-and-insert prevents duplicate in-process writes. |
@@ -48,17 +48,26 @@ The R1 reference for the staff area is 146:795, 146:838 and 146:876. The console
 | GET and PUT /api/staff/settings | Store representation and ETag. The UI sends If-Match. Counter may change the open flag only. Manager may edit demo hours, existing zone availability, fee, minimum and ETA defaults. Confirmation notes remain unchanged. |
 | GET /api/staff/metrics | Today or last seven Karachi calendar days by creation date. Completed value includes applicable delivery fees. No real payments. |
 
-Replay reservations for staff changes cover in-flight work and repeat results within 24 hours of a request in the same process. A duplicate key with different parameters is a conflict. The public tracker projection stays unchanged. Timing edits are estimates in minutes since creation. Staff can send the configured pickup range or a revised estimate through the ticket form. Advancing status alone preserves a null pickup estimate. The customer menu checks store and catalog changes every four seconds while visible. The timer skips a tick if the previous refresh is still running. Explicit retries and connectivity changes supersede older reads.
+Replay reservations for staff changes cover in-flight work and repeat results within 24 hours of a request or until demo expiry or reset. A duplicate key with different parameters is a conflict. The public tracker projection stays unchanged. Timing edits are estimates in minutes since creation. Staff can send the configured pickup range or a revised estimate through the ticket form. Advancing status alone preserves a null pickup estimate. The customer menu checks store and catalog changes every four seconds while visible. The timer skips a tick if the previous refresh is still running. Explicit retries and connectivity changes supersede older reads.
 
 ## Remaining boundaries
 
 - Gate B/C use the validated `src/stores/prefs.ts` and `cart.ts` shapes with Zustand. See [Gate C](gate-c.md) for draft, receipt and retry boundaries. No contact or address in the cart schema. Keep order notes private, provide local erasure and never include them in analytics.
-- The demo uses process-local session, throttle, replay and audit state. Staff PIN administration remains server-side. Roles, rate limits and durations are project assumptions. See [Gate D](gate-d.md).
+- Local memory mode uses process-local session, throttle, replay and audit state. Staff PIN administration remains server-side. Roles, rate limits and durations are project assumptions. See [Gate D](gate-d.md).
 
 ## Gate E study boundaries
 
 - The unlinked dynamic `/[locale]/test` uses `GET/POST /api/test/session`. A server-only PIN unlocks a random four-hour HttpOnly session cookie scoped to `/api/test`. A new login replaces the previous access token. Five failed attempts in a minute block further attempts on this process. Missing PIN or explicitly disabled demo mode disables login.
-- After consent confirmation, a private link supplies a code and a random token in the URL fragment. The participant tab removes the pairing parameters from the visible URL and isolates study drafts and recent orders. `POST /api/test/events` expects the token in a header, the matching code and a strict allowlist of signal fields. An ordinary menu tab needs no study requests. Logout invalidates the link. The session remains available to the next authorized facilitator until reset or process loss.
-- One process holds a single study. The facilitator polls each second and a visible participant tab reports presence every 2.5 seconds. Server receipt times define task duration. Late or lost events make counts approximate. Only finished sessions allow `GET /api/test/export` with the session ID and CSV or JSON format. Exports exclude pairing secrets and typed order content. See [Gate E](gate-e.md).
+- After consent confirmation, a private link supplies a code and a random token in the URL fragment. The participant tab removes the pairing parameters from the visible URL and isolates study drafts and recent orders. `POST /api/test/events` expects the token in a header, the matching code and a strict allowlist of signal fields. An ordinary menu tab needs no study requests. Logout invalidates the link. The session remains available to the next authorized facilitator until reset, expiry or loss of the backing store.
+- Each isolated demo holds a single study. The facilitator polls each second and a visible participant tab reports presence every 2.5 seconds. Server receipt times define task duration. Late or lost events make counts approximate. Only finished sessions allow `GET /api/test/export` with the session ID and CSV or JSON format. Exports exclude pairing secrets and typed order content. See [Gate E](gate-e.md).
 - In production, `public/sw.js` uses network-first fallback for query-free public menu navigations, the public catalog and Next static assets. It skips private and no-store responses, study and order APIs, and mutations. Checkout remains online. Revisit cache versioning and shared storage before deployment.
-- Before cross-device work, implement and test shared storage with atomic replay and status writes. Memory resets across processes. Production ignores fault-injection headers. Automated tests disable mock network effects. No private vendor calls or real payments. See [integration readiness](integration-readiness.md).
+- Use shared Redis for multi-device rehearsals. Memory resets across processes. Production ignores fault-injection headers. Automated tests disable mock network effects. No private vendor calls or real payments. See [integration readiness](integration-readiness.md).
+
+
+## Gate F shared storage
+
+`src/lib/server/redis.ts` wraps the mock API and the staff page access check. Each request loads one versioned record at `bnc:v1:<namespace>`. Strict schemas validate the catalog, store, orders, idempotency entries, transitions, menu audit, staff access, facilitator state and request counters. AsyncLocalStorage isolates concurrent attempts. This approach fits a small class demo with a single active study. Each read transfers the full record and each write may replace it. The 2 MiB cap, 24-hour expiry and shared counters limit scale. See [release operations](release.md).
+
+The write path compares the original revision and replaces the value in one Redis script, retaining the original expiry. A concurrent update causes a fresh read and re-evaluation, up to 12 attempts. The handler keeps changes private until the commit succeeds. Never use this retry mechanism for external side effects. No real point-of-sale operations run inside it. A missing or invalid record fails closed. There is no fallback to an independent store when Redis is selected.
+
+Order submission allows 60 validated requests per minute per demo, including retries. Login counters allow five failures per minute for each portal. Counters use timestamps only. Login and logout, facilitator events, reset and replay share the same storage boundary. A facilitator reset clears order and study data while retaining operator access. The private reset command also invalidates staff and facilitator sessions.

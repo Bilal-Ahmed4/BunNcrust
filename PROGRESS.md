@@ -4,6 +4,13 @@
 **Last Updated:** 2026-12-20
 **Repository:** [Bilal-Ahmed4/BunNcrust](https://github.com/Bilal-Ahmed4/BunNcrust)
 
+## P4 Gate F · Shared demo and release QA (2026-12-20)
+
+- [Gate F report](docs/04-implementation/gate-f.md), [release and rehearsal guide](docs/04-implementation/release.md) and [dated local checks](docs/04-implementation/checks-gate-f-2026-12-20.json). The user approved Gate E. Gate F remains open.
+- [Hosted CI passed](https://github.com/Bilal-Ahmed4/BunNcrust/actions/runs/50595020817) on `6caa894`. Local verification covered 105 tests in 13 files, 29 generated pages, 245 shared translation keys, 60 token contrast pairs and 136 browser samples. Local production LCP was 945 ms EN and 929 ms UR after the font update. No human study evidence was created.
+- Added a shared Redis transaction around orders, staff and facilitator sessions, counters, reset and replay. Separate production processes passed synthetic browser and concurrency checks against local Redis. Created a free hosted database, verified its conditional writes and seeded a 24-hour demo. The release still needs Vercel deployment, end-to-end hosted verification, 4G, real-device rehearsal, physical print checks, assistive technology and a verified rollback tag. See TR-059–061 and ASM-28–30.
+- The P1 shortfall, owner and language checks, independent reviews, P2/P3 approvals and actual P5/P6 work remain open.
+
 ## P4 Gate E · Facilitator and menu improvements (2026-12-20)
 
 - [Gate E report](docs/04-implementation/gate-e.md) and [local study instructions](README.md#gate-e-facilitator-demo). The unlinked EN/UR facilitator pairs a participant window, times tasks, records coded observations and optional ratings, and exports CSV or JSON. Added group totals, demo information, an offline menu, and browser and performance checks. Decisions TR-053–058 and ASM-24–27.
@@ -114,7 +121,7 @@ The user replied “approved” to the Gate A report. Proceed to Gate B. The app
 The user approved R1 in chat ("approved now what is the next step"). This records user acceptance of the design and applied IA choices. Independent Alok review, manager business-fact confirmation, native Urdu review, customer retest and remaining P2/P3 criteria are not established by this approval. No phase-complete tag is created.
 
 ## Next
-1. **Gate F.** Verify shared state, run the full suite, prepare deployment and rehearse on real devices.
+1. **Gate F.** Complete Vercel deployment, validate the hosted service over mobile data, rehearse on real devices and record release evidence.
 2. **Carried P1 Housekeeping / Remediation:** Add `≥ 1` eligible H-13 observation (to close the `9` vs `≥ 10` gap), log exclusion reasons in the private log for `INT-04`/`OBS-01`/`05`/`08`/`11`, replace `PRIVATE FOLDER PATH NOT PROVIDED` in `evidence/manifest.csv`, finish unreported `baseline-device-checklist.md` fields, confirm owner menu/hours/fees/zones/gates (`⟦CONFIRM WITH MANAGER⟧`), and obtain native Urdu review.
 3. **Finish P3 (`§17.2`, after the P2 gate):** Review R1, complete remaining interaction/state gaps and independent human HE #1/accessibility evidence. Existing high-fi feedback describes the old draft, not R1. Keep version-specific records if further prototype feedback is collected. P3 is not complete; no coded `/design/*` substitute without written instructor approval.
 4. **P4–P6:** Complete the remaining approval, QA and deployment work, conduct ≥5 real-customer tests on the working system, document fixes/HE #2, and prepare report/slides/demo video. See `docs/submission-readiness.md`.
@@ -134,3 +141,4 @@ The user approved R1 in chat ("approved now what is the next step"). This record
 - `next`: `15.5.29` · `react` / `react-dom`: `19.3.1` · `next-intl`: `4.17.3` · `zod`: `3.25.76` · `zustand`: `5.1.0` · `lucide-react`: `0.511.0`
 - `typescript`: `5.9.3` · `tailwindcss`: `4.3.5` · `vitest`: `3.2.7` · `eslint`: `9.39.5` · `tsx`: `4.23.16`
 - Gate B browser development dependencies · `playwright-core` 1.58.2 and `axe-core` 4.14.1. No production dependency change. Gate E used Lighthouse 13.8.0 and Chrome Headless Shell 159.0.8154.112 as external test tools.
+- Gate F added no runtime npm dependency. The local release suite used Node 22.22.1, Redis 6.2.14, Python 3.14, Chrome Headless Shell 159.0.8154.112 and Lighthouse 13.8.0. The existing Noto faces were compressed with FontTools 4.69.1 and Brotli 1.2.1.

@@ -16,7 +16,7 @@ Route Handlers (/api/menu, /api/store, /api/orders, /api/staff/*)
 OrderingProvider (interface)
    ├── MockProvider (active implementation)
    │     ├── MemoryRepository (dev, CI, unit/e2e tests — in-process state)
-   │     └── RedisRepository  (planned P4 for cross-device usability tests & live demo)
+   │     └── RedisRepository  (shared demo state with atomic updates and 24-hour expiry)
    └── VendorProvider (future adapter — interface contract only, NOT implemented)
 ```
 

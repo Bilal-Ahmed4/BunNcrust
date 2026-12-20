@@ -2,7 +2,7 @@
 
 Bilingual (**English + Urdu RTL**), accessible (WCAG 2.2 AA target), mobile-first web ordering system and staff console for **Bun N Crust (H-13, Islamabad)**, built following a user-centred design process.
 
-**Current phase · 2026-12-20.** R1 and P4 Gates A–E are approved. [Gate E](docs/04-implementation/gate-e.md) adds the bilingual facilitator, group totals, information page and offline menu. Gate F verification and deployment preparation are underway. P1 remains conditional and P2/P3 approvals, independent review, owner facts, physical-device checks and native Urdu review remain open.
+**Current phase · 2026-12-20.** R1 and P4 Gates A–E are approved. [Gate E](docs/04-implementation/gate-e.md) adds the bilingual facilitator, group totals, information page and offline menu. [Gate F](docs/04-implementation/gate-f.md) covers local verification and deployment readiness. Hosted deployment and a real-device rehearsal are pending. P1 remains conditional and P2/P3 approvals, independent review, owner facts, physical-device checks and native Urdu review remain open.
 
 ## Design and next steps
 
@@ -18,8 +18,8 @@ Run the gallery, customer and staff checks before claiming browser acceptance. C
 
 ## Key Architectural Notes
 
-- **Mock-first & Integration Seam:** The app runs on `MockProvider` (`MemoryRepository` in local dev/CI; `RedisRepository` planned for P4 cross-device sessions). We never call the restaurant's third-party vendor endpoints or hotlink its images. See [integration-readiness.md](docs/04-implementation/integration-readiness.md).
-- **Serverless Caveat:** `MemoryRepository` does not persist across serverless invocations. Shared Redis storage is still required before a cross-device demo or usability session. Setting `REPOSITORY=redis` alone has no effect on the current mock provider.
+- **Mock-first & Integration Seam:** The app runs on `MockProvider` with local memory or a shared Redis demo. We never call the restaurant's third-party vendor endpoints or hotlink its images. See [integration-readiness.md](docs/04-implementation/integration-readiness.md).
+- **Serverless Caveat:** `MemoryRepository` does not persist across serverless invocations. Use the Redis configuration and seed step below before any multi-device demo. Hosted mode fails its health check when Redis is unavailable or the demo has expired.
 - **Demo Mode Banner:** `NEXT_PUBLIC_DEMO_MODE=true` is required for all academic/customer sessions so participants know orders are not sent to the kitchen.
 - **Privacy:** Never commit `.env*` secrets, the manager's phone number, consent forms, photos, or recordings. Only anonymised metadata goes into `evidence/manifest.csv`.
 
@@ -31,6 +31,15 @@ npm install
 npm run check:all
 npm run dev
 ```
+
+## Gate F release and rehearsal
+
+Read the [deployment, reset, rollback and live demo script](docs/04-implementation/release.md) before hosting. Use a dedicated namespace for the demo and separate credentials for previews. The server needs `REPOSITORY=redis`, `DEMO_NAMESPACE`, an Upstash REST URL and token, the demo banner, and synthetic staff and facilitator settings. Keep secrets in private server settings. No real orders, payments or kitchen integration.
+
+- Run `npm run demo:seed` in a private shell with those settings exported. It creates a demo for 24 hours or verifies an existing one without replacing it. Check `/api/health` for a healthy Redis demo before each session.
+- Export completed studies privately. The facilitator reset has ten seconds of Undo. For a complete and immediate operator reset including staff sessions, use `npm run demo:reset -- "$DEMO_NAMESPACE"` after verifying the namespace and ending all sessions. Clear test devices separately.
+- After a production build, run `npm run check-shared -- --browsers` with Python 3, Redis 6.2+ and Chrome. The harness starts its own loopback Redis and two independent Next processes. It uses a local REST bridge for the Redis commands. This checks concurrency, replay, sign-out, data reset and browser journeys with synthetic data. The hosted service and real hardware need a separate rehearsal.
+- The [Gate E local launcher](#gate-e-facilitator-demo) remains a single-computer, memory-only demo. The [staff launcher](#gate-d-staff-demo) also forces local memory.
 
 ## Gate E facilitator demo
 
@@ -93,6 +102,8 @@ For the browser checks, start the development server with `npm run dev -- --host
 | `npm run validate-menu` | Validates `src/data/menu.seed.ts` (Appendix A.3 rules) |
 | `npm run check-i18n` | Verifies EN/UR key parity and Urdu review tracking |
 | `npm run check-contrast` | Measures WCAG contrast ratios across Light, Dark, and High Contrast tokens |
+| `npm run check-shared` | Two production instances, real local Redis, concurrent requests, seed and reset |
+| `npm run check-shared -- --browsers` | Shared checks plus bilingual Chrome journeys, including slow item navigation and stock and price changes |
 | `npm run check-study` | Facilitator and paired participant, consent, counters, downloads, reset and sign-out |
 | `npm run check-polish` | Information page, T9 subtotals and absence of unpaired study requests |
 | `npm run check-performance` | Mobile Lighthouse LCP and CLS, synthetic INP, script gzip sizes and offline search |

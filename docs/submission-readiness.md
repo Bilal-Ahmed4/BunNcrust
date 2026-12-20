@@ -19,7 +19,7 @@ The instructor separately requires at least five real customers for usability te
 | Proposal/requirements | 10% | Proposal sources; requirements/personas/scenarios; conditional P1 n=6/9 | Evidence paths/consent references and domain limits; manager details, native Urdu and device gaps; resolve or disclose team observation shortfall |
 | Low/high-fi with customer feedback | 20% | Low-fi kit and Figma; 24 high-fi draft screen frames | Record real low-fi feedback, decisions, high-fi revision and feedback; complete interactions/states; customer/manager design approval |
 | HCI principles/Fitts/Nielsen | 20% | Traceability; design targets; AI HE first pass covering all ten | Human HE #1 and final HE #2; actual Fitts geometry/distances; complete focus/contrast/reflow evidence and rationale |
-| Implementation | 20% | Bilingual customer, staff and facilitator flows, mock API, synthetic browser checks | Device acceptance, shared demo storage, final QA and deployment |
+| Implementation | 20% | Bilingual customer, staff and facilitator flows, mock API, synthetic browser checks | Device acceptance, hosted Redis verification, final QA and deployment |
 | Real-customer usability tests | 20% | Draft test protocol now available | ≥5 real customers on working system; task success/time/errors, ten-item SUS, findings/severity/fixes; separate staff walkthrough per team brief |
 | Final report/presentation | 10% | Source material and readiness map | Final report, slides, demo video, process walkthrough, references/evidence, AI disclosure and rehearsal |
 
