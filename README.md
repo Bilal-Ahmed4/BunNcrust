@@ -2,7 +2,7 @@
 
 Bilingual (**English + Urdu RTL**), accessible (WCAG 2.2 AA target), mobile-first web ordering system and staff console for **Bun N Crust (H-13, Islamabad)**, built following a user-centred design process.
 
-**Current phase · 2026-12-20.** R1 and P4 Gates A–E are approved. [Gate E](docs/04-implementation/gate-e.md) adds the bilingual facilitator, group totals, information page and offline menu. [Gate F](docs/04-implementation/gate-f.md) covers local verification and deployment readiness. The verified source is deployed at [bun-n-crust.vercel.app](https://bun-n-crust.vercel.app). Complete hosted journeys, automatic Git deployments and a real-device rehearsal are pending. P1 remains conditional and P2/P3 approvals, independent review, owner facts, physical-device checks and native Urdu review remain open.
+**Current phase · 2026-12-20.** R1 and P4 Gates A–E are approved. [Gate E](docs/04-implementation/gate-e.md) adds the bilingual facilitator, group totals, information page and offline menu. [Gate F](docs/04-implementation/gate-f.md) covers local verification and deployment readiness. The verified source is deployed at [bun-n-crust.vercel.app](https://bun-n-crust.vercel.app). Vercel is connected to Bilal-Ahmed4/BunNcrust main. Automatic deployment verification, complete hosted journeys and a real-device rehearsal are pending. P1 remains conditional and P2/P3 approvals, independent review, owner facts, physical-device checks and native Urdu review remain open.
 
 ## Design and next steps
 
