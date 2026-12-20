@@ -15,9 +15,13 @@ async function run() {
     headers, data: {pin:process.env.STAFF_PINS!.split(":")[1]},
   });
   assert.equal(login.status(),200);
+  // The API client does not replay Secure cookies on HTTP loopback. Carry
+  // this synthetic login only to the same isolated server, as in check-shared.
+  const cookie = login.headers()["set-cookie"]?.split(";")[0];
+  assert(cookie);
   const update = async (available: boolean, basePrice: number) => {
     const r = await staff.request.patch(origin+"/api/staff/menu/behari-kabab-pizza",{
-      headers, data: {available,basePrice},
+      headers: {origin, cookie}, maxRedirects: 0, data: {available,basePrice},
     });
     assert.equal(r.status(),200);
   };
