@@ -49,7 +49,7 @@ Lighthouse 13.8.0 measured navigation. An unthrottled 390 Ã— 844 touch and keybo
 
 Vercel built the verified source revision `a3e2efb` using Node 22 and production-only settings. The deployment was marked READY and assigned [bun-n-crust.vercel.app](https://bun-n-crust.vercel.app). The initial HTTPS health check confirmed `ok=true`, `repository=redis` and `demoMode=true`. The follow-up request failed when outbound network access to the deployed host was blocked, so the complete hosted order and study journey is still unverified. At the subsequent Redis check the original empty seed remained in place. Its expiry is **21 December 2026, 12:23 PKT**. Re-seed before a later session as described in the release guide.
 
-The user approved replacing the Vercel project's separate `Bilal-Ahmed4/bun-n-crust` Git link with `Bilal-Ahmed4/BunNcrust`. The old link was disconnected. The intended connection initially failed because Vercel's GitHub app did not have access. After the user granted access, Vercel confirmed the correct repository, ID 1496721920, and production branch main. The initial production deployment was uploaded directly from a clean tracked-source archive. Automatic Git deployment is being verified. No commits were pushed to the separate repository or to TheBilalButt.
+The user approved replacing the Vercel project's separate `Bilal-Ahmed4/bun-n-crust` Git link with `Bilal-Ahmed4/BunNcrust`. The old link was disconnected. The intended connection initially failed because Vercel's GitHub app did not have access. After the user granted access, Vercel confirmed the correct repository, ID 1496721920, and production branch main. The initial production deployment was uploaded directly from a clean tracked-source archive. A push of commit `7233c02` triggered a Git-based production build. Vercel marked deployment `dpl_6iQ78X3CkDUBmTGvDhzE9gBP5JUh` READY, and inspection of the production domain resolved to that deployment. Automatic Git deployments are verified. No commits were pushed to the separate repository or to TheBilalButt.
 
 ## 5. Risks and blockers
 
@@ -57,7 +57,7 @@ The hosted URL exists. The complete hosted journey and mobile-data check are **â
 
 ## 6. Next step
 
-Verify the automatic Git deployment and a synthetic order over hosted HTTPS, then run the [real-device rehearsal](release.md#live-demo-script). Tag a verified release only after those checks.
+Verify a synthetic order over hosted HTTPS, then run the [real-device rehearsal](release.md#live-demo-script). Tag a verified release only after those checks.
 
 ## 7. Approval
 
