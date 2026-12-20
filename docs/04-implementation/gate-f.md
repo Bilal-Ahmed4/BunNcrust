@@ -45,13 +45,19 @@ The first local Gate F Urdu Lighthouse LCP was 3,687 ms. The revised build uses 
 
 Lighthouse 13.8.0 measured navigation. An unthrottled 390 × 844 touch and keyboard sample measured INP separately. The offline check verified both Urdu font files in cache. Browser tests used an isolated local Redis server and a REST bridge. The hosted database probe tested the actual atomic write script separately. The release still needs a hosted end-to-end run.
 
+### Hosted deployment · 20 December
+
+Vercel built the verified source revision `a3e2efb` using Node 22 and production-only settings. The deployment was marked READY and assigned [bun-n-crust.vercel.app](https://bun-n-crust.vercel.app). The initial HTTPS health check confirmed `ok=true`, `repository=redis` and `demoMode=true`. The follow-up request failed when outbound network access to the deployed host was blocked, so the complete hosted order and study journey is still unverified. At the subsequent Redis check the original empty seed remained in place. Its expiry is **21 December 2026, 12:23 PKT**. Re-seed before a later session as described in the release guide.
+
+The user approved replacing the Vercel project's separate `Bilal-Ahmed4/bun-n-crust` Git link with `Bilal-Ahmed4/BunNcrust`. The old link was disconnected. Connecting the intended repository failed because Vercel's GitHub app did not have access to it. The current deployment was uploaded directly from a clean tracked-source archive. No commits were pushed to the separate repository or to TheBilalButt.
+
 ## 5. Risks and blockers
 
-Hosted application URL and mobile-data check **⟦TO BE COLLECTED⟧**. Physical print, device, assistive technology, installation and rehearsal evidence are still pending. The namespace has a 2 MiB application cap and a fixed expiry. Use short rehearsals and save authorized exports privately before reset or expiry. The counters and study are shared per namespace.
+The hosted URL exists. The complete hosted journey and mobile-data check are **⟦TO BE COLLECTED⟧**. Physical print, device, assistive technology, installation and rehearsal evidence are still pending. The namespace has a 2 MiB application cap and a fixed expiry. Use short rehearsals and save authorized exports privately before reset or expiry. The counters and study are shared per namespace.
 
 ## 6. Next step
 
-Deploy the verified application to Vercel with the private Redis configuration, verify health and a synthetic order over HTTPS, then run the [real-device rehearsal](release.md#live-demo-script). Tag a verified release only after those checks.
+Complete the GitHub integration connection, verify a synthetic order over hosted HTTPS, then run the [real-device rehearsal](release.md#live-demo-script). Tag a verified release only after those checks.
 
 ## 7. Approval
 
