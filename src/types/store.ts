@@ -26,7 +26,10 @@ export const Store = z.object({
   hours: OpeningHours,
   defaultEtaTakeaway: EtaRange,
   defaultEtaDelivery: EtaRange,
-  deliveryZones: z.array(DeliveryZone).min(1),
+  deliveryZones: z.array(DeliveryZone).min(1).refine(
+    (zones) => new Set(zones.map((zone) => zone.id)).size === zones.length,
+    "duplicate_zone_id"
+  ),
   paymentMethods: z.array(z.literal("cash")).min(1),
   confirmationNote: z.string().optional(),
 });

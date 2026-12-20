@@ -55,7 +55,8 @@ describe("pricing engine", () => {
 
     expect(order.ok).toBe(false);
     if (!order.ok) {
-      expect(order.code).toBe("ITEM_SOLD_OUT");
+      expect(order.code).toBe("VALIDATION");
+      expect(order.details.reason).toBe("price_tbc");
     }
   });
 

@@ -17,7 +17,7 @@ export type ApiErrorCode = z.infer<typeof ApiErrorCode>;
 
 export const ApiErrorBody = z.object({
   code: ApiErrorCode,
-  message: z.string().min(1),
+  message: z.string().regex(/^error\.[A-Z_]+$/),
   details: z.record(z.string(), z.unknown()).optional(),
 });
 export type ApiErrorBody = z.infer<typeof ApiErrorBody>;

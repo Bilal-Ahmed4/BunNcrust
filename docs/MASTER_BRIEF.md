@@ -709,6 +709,8 @@ Roughly grade-6 reading level in English; short sentences; verbs on buttons ("Ad
 
 ## 15. Phase plan
 
+**Course minimum clarification (2026-12-18):** `docs/source/HCI_Project_Proposal_Requirements.md` requires initial research with at least five real users using interviews, surveys or observation. This brief's separate ≥5 interviews and ≥10 observations are stricter team targets. Retain their recorded gaps or explicitly review a scope change; do not describe ten observations as an instructor requirement. Phase 5 separately requires testing the implemented system with at least five real customers.
+
 | Phase | Weeks | Agent produces | Humans provide | Exit criteria |
 |---|---|---|---|---|
 | **P0 Setup** | 1 | Day-1 pack (recruitment message, consent, interview guide, observation sheet) · repo scaffold with CI · docs tree · ADR-0001 · traceability and evidence templates · baseline-audit analysis · non-UX groundwork (schemas, mock API, pricing, state machine, i18n scaffold, tokens) | Answers to §23 questions · owner's menu, photos and permissions · shared evidence folder · GitHub and Vercel projects · baseline screen recordings | Day-1 pack approved · CI green · baseline audit saved · open questions answered |

@@ -1,0 +1,3425 @@
+{
+  "auditDate": "2026-12-19",
+  "basis": "Figma native design/prototype inspection; not a participant retest",
+  "pageId": "146:30",
+  "totalDescendants": 1294,
+  "countsByType": {
+    "FRAME": 593,
+    "TEXT": 628,
+    "RECTANGLE": 39,
+    "INSTANCE": 34
+  },
+  "imageNodes": [],
+  "fontFamilies": [
+    "Inter",
+    "Noto Sans Arabic"
+  ],
+  "frameFonts": [
+    {
+      "id": "146:31",
+      "fontFamilies": [
+        "Inter",
+        "Noto Sans Arabic"
+      ]
+    },
+    {
+      "id": "146:166",
+      "fontFamilies": [
+        "Inter",
+        "Noto Sans Arabic"
+      ]
+    },
+    {
+      "id": "146:308",
+      "fontFamilies": [
+        "Inter",
+        "Noto Sans Arabic"
+      ]
+    },
+    {
+      "id": "146:646",
+      "fontFamilies": [
+        "Noto Sans Arabic",
+        "Inter"
+      ]
+    },
+    {
+      "id": "148:179",
+      "fontFamilies": [
+        "Noto Sans Arabic"
+      ]
+    },
+    {
+      "id": "148:213",
+      "fontFamilies": [
+        "Noto Sans Arabic"
+      ]
+    },
+    {
+      "id": "149:38",
+      "fontFamilies": [
+        "Noto Sans Arabic"
+      ]
+    }
+  ],
+  "interactionSourceCount": 122,
+  "badNavigationDestinations": [],
+  "interactions": [
+    {
+      "source": "146:40",
+      "interactions": [
+        {
+          "id": "27:205",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:42",
+      "interactions": [
+        {
+          "id": "27:204",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:57",
+      "interactions": [
+        {
+          "id": "27:203",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:92",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:64",
+      "interactions": [
+        {
+          "id": "27:197",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:153:41",
+              "variableValue": {
+                "type": "STRING",
+                "resolvedType": "STRING",
+                "value": "Behari Kabab Pizza"
+              }
+            },
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:153:42",
+              "variableValue": {
+                "type": "STRING",
+                "resolvedType": "STRING",
+                "value": "بہاری کباب پیزا"
+              }
+            },
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:166",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:71",
+      "interactions": [
+        {
+          "id": "27:198",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:153:41",
+              "variableValue": {
+                "type": "STRING",
+                "resolvedType": "STRING",
+                "value": "Malai Boti Pizza"
+              }
+            },
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:153:42",
+              "variableValue": {
+                "type": "STRING",
+                "resolvedType": "STRING",
+                "value": "ملائی بوٹی پیزا"
+              }
+            },
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:166",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:79",
+      "interactions": [
+        {
+          "id": "27:199",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:462",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:83",
+      "interactions": [
+        {
+          "id": "27:201",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:395",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:89",
+      "interactions": [
+        {
+          "id": "27:200",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:30",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:246",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:96",
+      "interactions": [
+        {
+          "id": "27:206",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:100",
+      "interactions": [
+        {
+          "id": "27:210",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:102",
+      "interactions": [
+        {
+          "id": "27:209",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:114",
+      "interactions": [
+        {
+          "id": "153:49",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "INSTANT"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:118",
+      "interactions": [
+        {
+          "id": "153:50",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:462",
+              "transition": {
+                "type": "INSTANT"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:135",
+      "interactions": [
+        {
+          "id": "27:208",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:146",
+      "interactions": [
+        {
+          "id": "27:211",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:163",
+      "interactions": [
+        {
+          "id": "27:212",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:30",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:246",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:170",
+      "interactions": [
+        {
+          "id": "27:214",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:174",
+      "interactions": [
+        {
+          "id": "27:218",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:176",
+      "interactions": [
+        {
+          "id": "27:217",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:197",
+      "interactions": [
+        {
+          "id": "27:216",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:30",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:246",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:204",
+      "interactions": [
+        {
+          "id": "27:219",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "GO_BACK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:208",
+      "interactions": [
+        {
+          "id": "27:222",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "149:38",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:217",
+      "interactions": [
+        {
+          "id": "27:221",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:227",
+      "interactions": [
+        {
+          "id": "27:225",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:620",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:235",
+      "interactions": [
+        {
+          "id": "27:223",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:551",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:237",
+      "interactions": [
+        {
+          "id": "27:224",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:593",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:242",
+      "interactions": [
+        {
+          "id": "27:220",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "GO_BACK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:250",
+      "interactions": [
+        {
+          "id": "27:226",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:254",
+      "interactions": [
+        {
+          "id": "27:230",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:694",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:256",
+      "interactions": [
+        {
+          "id": "27:229",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:266",
+      "interactions": [
+        {
+          "id": "153:45",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:166",
+              "transition": {
+                "type": "INSTANT"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:273",
+      "interactions": [
+        {
+          "id": "153:43",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:154:41",
+              "variableValue": {
+                "type": "BOOLEAN",
+                "resolvedType": "BOOLEAN",
+                "value": true
+              }
+            },
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:30",
+              "transition": {
+                "type": "INSTANT"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:305",
+      "interactions": [
+        {
+          "id": "27:228",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:308",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:312",
+      "interactions": [
+        {
+          "id": "27:231",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:246",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:316",
+      "interactions": [
+        {
+          "id": "27:235",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:213",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:318",
+      "interactions": [
+        {
+          "id": "27:234",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:333",
+      "interactions": [
+        {
+          "id": "27:233",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:336",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:340",
+      "interactions": [
+        {
+          "id": "27:236",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:344",
+      "interactions": [
+        {
+          "id": "27:240",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:744",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:346",
+      "interactions": [
+        {
+          "id": "27:241",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:379",
+      "interactions": [
+        {
+          "id": "27:238",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:395",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:392",
+      "interactions": [
+        {
+          "id": "27:237",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:399",
+      "interactions": [
+        {
+          "id": "27:242",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:403",
+      "interactions": [
+        {
+          "id": "27:246",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:405",
+      "interactions": [
+        {
+          "id": "27:245",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:415",
+      "interactions": [
+        {
+          "id": "27:244",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:246",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:419",
+      "interactions": [
+        {
+          "id": "27:243",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:444",
+      "interactions": [
+        {
+          "id": "27:247",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:459",
+      "interactions": [
+        {
+          "id": "27:248",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:495",
+      "interactions": [
+        {
+          "id": "27:249",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:510",
+      "interactions": [
+        {
+          "id": "27:250",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:525",
+      "interactions": [
+        {
+          "id": "27:251",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:532",
+      "interactions": [
+        {
+          "id": "27:252",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:246",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:548",
+      "interactions": [
+        {
+          "id": "27:253",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:246",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:558",
+      "interactions": [
+        {
+          "id": "27:258",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:560",
+      "interactions": [
+        {
+          "id": "27:257",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:582",
+      "interactions": [
+        {
+          "id": "27:254",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:584",
+      "interactions": [
+        {
+          "id": "27:256",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:593",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:590",
+      "interactions": [
+        {
+          "id": "27:255",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:246",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:597",
+      "interactions": [
+        {
+          "id": "27:259",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:601",
+      "interactions": [
+        {
+          "id": "27:261",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:617",
+      "interactions": [
+        {
+          "id": "27:260",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:624",
+      "interactions": [
+        {
+          "id": "27:262",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:629",
+      "interactions": [
+        {
+          "id": "27:264",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:643",
+      "interactions": [
+        {
+          "id": "27:263",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:650",
+      "interactions": [
+        {
+          "id": "27:266",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "149:38",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:652",
+      "interactions": [
+        {
+          "id": "27:265",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:667",
+      "interactions": [
+        {
+          "id": "27:267",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:153:41",
+              "variableValue": {
+                "type": "STRING",
+                "resolvedType": "STRING",
+                "value": "Behari Kabab Pizza"
+              }
+            },
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:153:42",
+              "variableValue": {
+                "type": "STRING",
+                "resolvedType": "STRING",
+                "value": "بہاری کباب پیزا"
+              }
+            },
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:179",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:674",
+      "interactions": [
+        {
+          "id": "27:269",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:153:41",
+              "variableValue": {
+                "type": "STRING",
+                "resolvedType": "STRING",
+                "value": "Malai Boti Pizza"
+              }
+            },
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:153:42",
+              "variableValue": {
+                "type": "STRING",
+                "resolvedType": "STRING",
+                "value": "ملائی بوٹی پیزا"
+              }
+            },
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:179",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:688",
+      "interactions": [
+        {
+          "id": "27:268",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:241",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:694",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:698",
+      "interactions": [
+        {
+          "id": "27:271",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "149:38",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:700",
+      "interactions": [
+        {
+          "id": "27:270",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:246",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:714",
+      "interactions": [
+        {
+          "id": "153:47",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:154:41",
+              "variableValue": {
+                "type": "BOOLEAN",
+                "resolvedType": "BOOLEAN",
+                "value": true
+              }
+            },
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:241",
+              "transition": {
+                "type": "INSTANT"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:741",
+      "interactions": [
+        {
+          "id": "27:272",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:213",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:748",
+      "interactions": [
+        {
+          "id": "27:274",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "149:38",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:750",
+      "interactions": [
+        {
+          "id": "27:273",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:336",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:792",
+      "interactions": [
+        {
+          "id": "27:275",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:833",
+      "interactions": [
+        {
+          "id": "27:276",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:838",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:835",
+      "interactions": [
+        {
+          "id": "27:277",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:848",
+      "interactions": [
+        {
+          "id": "27:279",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "146:886",
+      "interactions": [
+        {
+          "id": "27:281",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:34",
+      "interactions": [
+        {
+          "id": "27:226",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:38",
+      "interactions": [
+        {
+          "id": "27:230",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:241",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:40",
+      "interactions": [
+        {
+          "id": "27:229",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:50",
+      "interactions": [
+        {
+          "id": "153:46",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:166",
+              "transition": {
+                "type": "INSTANT"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:55",
+      "interactions": [
+        {
+          "id": "153:44",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:154:41",
+              "variableValue": {
+                "type": "BOOLEAN",
+                "resolvedType": "BOOLEAN",
+                "value": false
+              }
+            },
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:246",
+              "transition": {
+                "type": "INSTANT"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:89",
+      "interactions": [
+        {
+          "id": "27:228",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:92",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:96",
+      "interactions": [
+        {
+          "id": "27:231",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:30",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:100",
+      "interactions": [
+        {
+          "id": "27:235",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:291",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:102",
+      "interactions": [
+        {
+          "id": "27:234",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:117",
+      "interactions": [
+        {
+          "id": "27:233",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:120",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:124",
+      "interactions": [
+        {
+          "id": "27:236",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:128",
+      "interactions": [
+        {
+          "id": "27:240",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:319",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:130",
+      "interactions": [
+        {
+          "id": "27:241",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:163",
+      "interactions": [
+        {
+          "id": "27:238",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:395",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:176",
+      "interactions": [
+        {
+          "id": "27:237",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:31",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:189",
+      "interactions": [
+        {
+          "id": "27:217",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "149:38",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:187",
+      "interactions": [
+        {
+          "id": "27:218",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:166",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:183",
+      "interactions": [
+        {
+          "id": "27:214",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:210",
+      "interactions": [
+        {
+          "id": "27:216",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:241",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:694",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:223",
+      "interactions": [
+        {
+          "id": "27:234",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "149:38",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:221",
+      "interactions": [
+        {
+          "id": "27:235",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:308",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:217",
+      "interactions": [
+        {
+          "id": "27:231",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:694",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:238",
+      "interactions": [
+        {
+          "id": "27:233",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:744",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:245",
+      "interactions": [
+        {
+          "id": "27:271",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "149:38",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:247",
+      "interactions": [
+        {
+          "id": "27:270",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:30",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:263",
+      "interactions": [
+        {
+          "id": "153:48",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "SET_VARIABLE",
+              "variableId": "VariableID:154:41",
+              "variableValue": {
+                "type": "BOOLEAN",
+                "resolvedType": "BOOLEAN",
+                "value": false
+              }
+            },
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:694",
+              "transition": {
+                "type": "INSTANT"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:288",
+      "interactions": [
+        {
+          "id": "27:272",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:291",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:301",
+      "interactions": [
+        {
+          "id": "27:234",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "149:38",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:299",
+      "interactions": [
+        {
+          "id": "27:235",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:92",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:295",
+      "interactions": [
+        {
+          "id": "27:231",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:241",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:316",
+      "interactions": [
+        {
+          "id": "27:233",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:319",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:323",
+      "interactions": [
+        {
+          "id": "27:274",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "149:38",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:325",
+      "interactions": [
+        {
+          "id": "27:273",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "148:120",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "148:367",
+      "interactions": [
+        {
+          "id": "27:275",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "149:46",
+      "interactions": [
+        {
+          "id": "27:222",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:200",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "149:42",
+      "interactions": [
+        {
+          "id": "27:219",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "GO_BACK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "149:55",
+      "interactions": [
+        {
+          "id": "27:221",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:646",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "149:65",
+      "interactions": [
+        {
+          "id": "27:225",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:620",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "149:73",
+      "interactions": [
+        {
+          "id": "27:223",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:551",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "149:75",
+      "interactions": [
+        {
+          "id": "27:224",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NAVIGATE_TO",
+              "destinationId": "146:593",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_IN_AND_OUT"
+                },
+                "duration": 0.18000000715255737
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "149:80",
+      "interactions": [
+        {
+          "id": "27:220",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "GO_BACK"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "originalStudiedMenuInteraction": [
+    {
+      "id": "27:197",
+      "trigger": {
+        "type": "ON_CLICK"
+      },
+      "actions": [
+        {
+          "type": "NAVIGATE_TO",
+          "destinationId": "25:144",
+          "transition": {
+            "type": "DISSOLVE",
+            "easing": {
+              "type": "EASE_IN_AND_OUT"
+            },
+            "duration": 0.18000000715255737
+          }
+        }
+      ]
+    }
+  ],
+  "stateWiring": [
+    {
+      "id": "146:197",
+      "interactions": [
+        {
+          "id": "27:216",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:30",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:246",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "146:163",
+      "interactions": [
+        {
+          "id": "27:212",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:30",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:246",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "146:89",
+      "interactions": [
+        {
+          "id": "27:200",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:30",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:246",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "148:210",
+      "interactions": [
+        {
+          "id": "27:216",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:241",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:694",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "146:688",
+      "interactions": [
+        {
+          "id": "27:268",
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "CONDITIONAL",
+              "conditionalBlocks": [
+                {
+                  "condition": {
+                    "type": "VARIABLE_ALIAS",
+                    "resolvedType": "BOOLEAN",
+                    "value": {
+                      "type": "VARIABLE_ALIAS",
+                      "id": "VariableID:154:41"
+                    }
+                  },
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "148:241",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "actions": [
+                    {
+                      "type": "NAVIGATE_TO",
+                      "destinationId": "146:694",
+                      "transition": {
+                        "type": "INSTANT"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finalOverview": "Scope 146:30 \"P3 · Feedback revision · 19 Dec\"\n\nInteractions (124/124):\n- interaction 27:205 @ node 146:40 \"btn_ur\" | top-level 146:31 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:204 @ node 146:42 \"btn_aa\" | top-level 146:31 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:203 @ node 146:57 \"btn_cat_drawer\" | top-level 146:31 | ON_CLICK -> NAVIGATE_TO 146:92\n- interaction 27:197 @ node 146:64 \"btn_add_behari\" | top-level 146:31 | ON_CLICK -> SET_VARIABLE; SET_VARIABLE; NAVIGATE_TO 146:166\n- interaction 27:198 @ node 146:71 \"btn_add_malai\" | top-level 146:31 | ON_CLICK -> SET_VARIABLE; SET_VARIABLE; NAVIGATE_TO 146:166\n- interaction 27:199 @ node 146:79 \"btn_soldout\" | top-level 146:31 | ON_CLICK -> NAVIGATE_TO 146:462\n- interaction 27:201 @ node 146:83 \"btn_past_orders\" | top-level 146:31 | ON_CLICK -> NAVIGATE_TO 146:395\n- interaction 27:200 @ node 146:89 \"btn_view_cart\" | top-level 146:31 | ON_CLICK -> CONDITIONAL\n- interaction 27:206 @ node 146:96 \"btn_back_1a\" | top-level 146:92 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:210 @ node 146:100 \"btn_ur\" | top-level 146:92 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:209 @ node 146:102 \"btn_aa\" | top-level 146:92 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 153:49 @ node 146:114 \"Category · Some What Special Pizza\" | top-level 146:92 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 153:50 @ node 146:118 \"Category · Stuff Crust Pizza\" | top-level 146:92 | ON_CLICK -> NAVIGATE_TO 146:462\n- interaction 27:208 @ node 146:135 \"btn_back_menu\" | top-level 146:92 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:211 @ node 146:146 \"btn_close\" | top-level 146:138 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:212 @ node 146:163 \"btn_add_to_cart\" | top-level 146:138 | ON_CLICK -> CONDITIONAL\n- interaction 27:214 @ node 146:170 \"btn_back\" | top-level 146:166 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:218 @ node 146:174 \"btn_ur\" | top-level 146:166 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:217 @ node 146:176 \"btn_aa\" | top-level 146:166 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:216 @ node 146:197 \"btn_add_to_cart\" | top-level 146:166 | ON_CLICK -> CONDITIONAL\n- interaction 27:219 @ node 146:204 \"btn_close\" | top-level 146:200 | ON_CLICK -> GO_BACK\n- interaction 27:222 @ node 146:208 \"btn_ur\" | top-level 146:200 | ON_CLICK -> NAVIGATE_TO 149:38\n- interaction 27:221 @ node 146:217 \"btn_go_urdu\" | top-level 146:200 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:225 @ node 146:227 \"btn_go_scale150\" | top-level 146:200 | ON_CLICK -> NAVIGATE_TO 146:620\n- interaction 27:223 @ node 146:235 \"btn_go_dark\" | top-level 146:200 | ON_CLICK -> NAVIGATE_TO 146:551\n- interaction 27:224 @ node 146:237 \"btn_go_hc\" | top-level 146:200 | ON_CLICK -> NAVIGATE_TO 146:593\n- interaction 27:220 @ node 146:242 \"btn_apply_close\" | top-level 146:200 | ON_CLICK -> GO_BACK\n- interaction 27:226 @ node 146:250 \"btn_back\" | top-level 146:246 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:230 @ node 146:254 \"btn_ur\" | top-level 146:246 | ON_CLICK -> NAVIGATE_TO 146:694\n- interaction 27:229 @ node 146:256 \"btn_aa\" | top-level 146:246 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 153:45 @ node 146:266 \"Edit\" | top-level 146:246 | ON_CLICK -> NAVIGATE_TO 146:166\n- interaction 153:43 @ node 146:273 \"Takeaway\" | top-level 146:246 | ON_CLICK -> SET_VARIABLE; NAVIGATE_TO 148:30\n- interaction 27:228 @ node 146:305 \"btn_next_review\" | top-level 146:246 | ON_CLICK -> NAVIGATE_TO 146:308\n- interaction 27:231 @ node 146:312 \"btn_back\" | top-level 146:308 | ON_CLICK -> NAVIGATE_TO 146:246\n- interaction 27:235 @ node 146:316 \"btn_ur\" | top-level 146:308 | ON_CLICK -> NAVIGATE_TO 148:213\n- interaction 27:234 @ node 146:318 \"btn_aa\" | top-level 146:308 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:233 @ node 146:333 \"btn_place_order\" | top-level 146:308 | ON_CLICK -> NAVIGATE_TO 146:336\n- interaction 27:236 @ node 146:340 \"btn_order_again\" | top-level 146:336 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:240 @ node 146:344 \"btn_ur\" | top-level 146:336 | ON_CLICK -> NAVIGATE_TO 146:744\n- interaction 27:241 @ node 146:346 \"btn_aa\" | top-level 146:336 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:238 @ node 146:379 \"btn_past_orders\" | top-level 146:336 | ON_CLICK -> NAVIGATE_TO 146:395\n- interaction 27:237 @ node 146:392 \"btn_order_again\" | top-level 146:336 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:242 @ node 146:399 \"btn_back\" | top-level 146:395 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:246 @ node 146:403 \"btn_ur\" | top-level 146:395 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:245 @ node 146:405 \"btn_aa\" | top-level 146:395 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:244 @ node 146:415 \"btn_reorder\" | top-level 146:395 | ON_CLICK -> NAVIGATE_TO 146:246\n- interaction 27:243 @ node 146:419 \"btn_back_menu\" | top-level 146:395 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:247 @ node 146:444 \"btn_recover\" | top-level 146:423 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:248 @ node 146:459 \"btn_recover\" | top-level 146:447 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:249 @ node 146:495 \"btn_recover\" | top-level 146:462 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:250 @ node 146:510 \"btn_recover\" | top-level 146:498 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:251 @ node 146:525 \"btn_recover\" | top-level 146:513 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:252 @ node 146:532 \"btn_recover\" | top-level 146:528 | ON_CLICK -> NAVIGATE_TO 146:246\n- interaction 27:253 @ node 146:548 \"btn_recover\" | top-level 146:528 | ON_CLICK -> NAVIGATE_TO 146:246\n- interaction 27:258 @ node 146:558 \"btn_ur\" | top-level 146:551 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:257 @ node 146:560 \"btn_aa\" | top-level 146:551 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:254 @ node 146:582 \"btn_light\" | top-level 146:551 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:256 @ node 146:584 \"btn_hc\" | top-level 146:551 | ON_CLICK -> NAVIGATE_TO 146:593\n- interaction 27:255 @ node 146:590 \"btn_light\" | top-level 146:551 | ON_CLICK -> NAVIGATE_TO 146:246\n- interaction 27:259 @ node 146:597 \"btn_light\" | top-level 146:593 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:261 @ node 146:601 \"btn_aa\" | top-level 146:593 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:260 @ node 146:617 \"btn_light\" | top-level 146:593 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:262 @ node 146:624 \"btn_light\" | top-level 146:620 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:264 @ node 146:629 \"btn_aa\" | top-level 146:620 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:263 @ node 146:643 \"btn_light\" | top-level 146:620 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:266 @ node 146:650 \"btn_aa\" | top-level 146:646 | ON_CLICK -> NAVIGATE_TO 149:38\n- interaction 27:265 @ node 146:652 \"btn_en\" | top-level 146:646 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:267 @ node 146:667 \"btn_ur_checkout\" | top-level 146:646 | ON_CLICK -> SET_VARIABLE; SET_VARIABLE; NAVIGATE_TO 148:179\n- interaction 27:269 @ node 146:674 \"btn_ur_checkout2\" | top-level 146:646 | ON_CLICK -> SET_VARIABLE; SET_VARIABLE; NAVIGATE_TO 148:179\n- interaction 27:268 @ node 146:688 \"btn_ur_checkout\" | top-level 146:646 | ON_CLICK -> CONDITIONAL\n- interaction 27:271 @ node 146:698 \"btn_aa\" | top-level 146:694 | ON_CLICK -> NAVIGATE_TO 149:38\n- interaction 27:270 @ node 146:700 \"btn_en\" | top-level 146:694 | ON_CLICK -> NAVIGATE_TO 146:246\n- interaction 153:47 @ node 146:714 \"ٹیک اوے\" | top-level 146:694 | ON_CLICK -> SET_VARIABLE; NAVIGATE_TO 148:241\n- interaction 27:272 @ node 146:741 \"btn_ur_place\" | top-level 146:694 | ON_CLICK -> NAVIGATE_TO 148:213\n- interaction 27:274 @ node 146:748 \"btn_aa\" | top-level 146:744 | ON_CLICK -> NAVIGATE_TO 149:38\n- interaction 27:273 @ node 146:750 \"btn_en\" | top-level 146:744 | ON_CLICK -> NAVIGATE_TO 146:336\n- interaction 27:275 @ node 146:792 \"btn_ur_menu\" | top-level 146:744 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:276 @ node 146:833 \"btn_staff_signin\" | top-level 146:795 | ON_CLICK -> NAVIGATE_TO 146:838\n- interaction 27:277 @ node 146:835 \"btn_customer_menu\" | top-level 146:795 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:278 @ node 146:845 \"tab_menu_hours\" | top-level 146:838 | ON_CLICK -> NAVIGATE_TO 146:876\n- interaction 27:279 @ node 146:848 \"btn_customer_menu\" | top-level 146:838 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:280 @ node 146:881 \"tab_live_orders\" | top-level 146:876 | ON_CLICK -> NAVIGATE_TO 146:838\n- interaction 27:281 @ node 146:886 \"btn_customer_menu\" | top-level 146:876 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:226 @ node 148:34 \"btn_back\" | top-level 148:30 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:230 @ node 148:38 \"btn_ur\" | top-level 148:30 | ON_CLICK -> NAVIGATE_TO 148:241\n- interaction 27:229 @ node 148:40 \"btn_aa\" | top-level 148:30 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 153:46 @ node 148:50 \"Edit\" | top-level 148:30 | ON_CLICK -> NAVIGATE_TO 146:166\n- interaction 153:44 @ node 148:55 \"Delivery\" | top-level 148:30 | ON_CLICK -> SET_VARIABLE; NAVIGATE_TO 146:246\n- interaction 27:228 @ node 148:89 \"btn_next_review\" | top-level 148:30 | ON_CLICK -> NAVIGATE_TO 148:92\n- interaction 27:231 @ node 148:96 \"btn_back\" | top-level 148:92 | ON_CLICK -> NAVIGATE_TO 148:30\n- interaction 27:235 @ node 148:100 \"btn_ur\" | top-level 148:92 | ON_CLICK -> NAVIGATE_TO 148:291\n- interaction 27:234 @ node 148:102 \"btn_aa\" | top-level 148:92 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:233 @ node 148:117 \"btn_place_order\" | top-level 148:92 | ON_CLICK -> NAVIGATE_TO 148:120\n- interaction 27:236 @ node 148:124 \"btn_order_again\" | top-level 148:120 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:240 @ node 148:128 \"btn_ur\" | top-level 148:120 | ON_CLICK -> NAVIGATE_TO 148:319\n- interaction 27:241 @ node 148:130 \"btn_aa\" | top-level 148:120 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:238 @ node 148:163 \"btn_past_orders\" | top-level 148:120 | ON_CLICK -> NAVIGATE_TO 146:395\n- interaction 27:237 @ node 148:176 \"btn_order_again\" | top-level 148:120 | ON_CLICK -> NAVIGATE_TO 146:31\n- interaction 27:217 @ node 148:189 \"btn_aa\" | top-level 148:179 | ON_CLICK -> NAVIGATE_TO 149:38\n- interaction 27:218 @ node 148:187 \"btn_ur\" | top-level 148:179 | ON_CLICK -> NAVIGATE_TO 146:166\n- interaction 27:214 @ node 148:183 \"btn_back\" | top-level 148:179 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:216 @ node 148:210 \"btn_add_to_cart\" | top-level 148:179 | ON_CLICK -> CONDITIONAL\n- interaction 27:234 @ node 148:223 \"btn_aa\" | top-level 148:213 | ON_CLICK -> NAVIGATE_TO 149:38\n- interaction 27:235 @ node 148:221 \"btn_ur\" | top-level 148:213 | ON_CLICK -> NAVIGATE_TO 146:308\n- interaction 27:231 @ node 148:217 \"btn_back\" | top-level 148:213 | ON_CLICK -> NAVIGATE_TO 146:694\n- interaction 27:233 @ node 148:238 \"btn_place_order\" | top-level 148:213 | ON_CLICK -> NAVIGATE_TO 146:744\n- interaction 27:271 @ node 148:245 \"btn_aa\" | top-level 148:241 | ON_CLICK -> NAVIGATE_TO 149:38\n- interaction 27:270 @ node 148:247 \"btn_en\" | top-level 148:241 | ON_CLICK -> NAVIGATE_TO 148:30\n- interaction 153:48 @ node 148:263 \"ڈیلیوری\" | top-level 148:241 | ON_CLICK -> SET_VARIABLE; NAVIGATE_TO 146:694\n- interaction 27:272 @ node 148:288 \"btn_ur_place\" | top-level 148:241 | ON_CLICK -> NAVIGATE_TO 148:291\n- interaction 27:234 @ node 148:301 \"btn_aa\" | top-level 148:291 | ON_CLICK -> NAVIGATE_TO 149:38\n- interaction 27:235 @ node 148:299 \"btn_ur\" | top-level 148:291 | ON_CLICK -> NAVIGATE_TO 148:92\n- interaction 27:231 @ node 148:295 \"btn_back\" | top-level 148:291 | ON_CLICK -> NAVIGATE_TO 148:241\n- interaction 27:233 @ node 148:316 \"btn_place_order\" | top-level 148:291 | ON_CLICK -> NAVIGATE_TO 148:319\n- interaction 27:274 @ node 148:323 \"btn_aa\" | top-level 148:319 | ON_CLICK -> NAVIGATE_TO 149:38\n- interaction 27:273 @ node 148:325 \"btn_en\" | top-level 148:319 | ON_CLICK -> NAVIGATE_TO 148:120\n- interaction 27:275 @ node 148:367 \"btn_ur_menu\" | top-level 148:319 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:222 @ node 149:46 \"btn_ur\" | top-level 149:38 | ON_CLICK -> NAVIGATE_TO 146:200\n- interaction 27:219 @ node 149:42 \"btn_close\" | top-level 149:38 | ON_CLICK -> GO_BACK\n- interaction 27:221 @ node 149:55 \"btn_go_urdu\" | top-level 149:38 | ON_CLICK -> NAVIGATE_TO 146:646\n- interaction 27:225 @ node 149:65 \"btn_go_scale150\" | top-level 149:38 | ON_CLICK -> NAVIGATE_TO 146:620\n- interaction 27:223 @ node 149:73 \"btn_go_dark\" | top-level 149:38 | ON_CLICK -> NAVIGATE_TO 146:551\n- interaction 27:224 @ node 149:75 \"btn_go_hc\" | top-level 149:38 | ON_CLICK -> NAVIGATE_TO 146:593\n- interaction 27:220 @ node 149:80 \"btn_apply_close\" | top-level 149:38 | ON_CLICK -> GO_BACK"
+}

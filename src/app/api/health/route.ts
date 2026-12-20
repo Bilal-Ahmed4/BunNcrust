@@ -7,7 +7,7 @@ export async function GET() {
   return NextResponse.json({
     ok: true,
     provider: provider.kind,
-    repository: process.env.REPOSITORY ?? "memory",
+    repository: "memory",
     demoMode: process.env.NEXT_PUBLIC_DEMO_MODE !== "false",
     storeOpen: store.isOpen,
   });

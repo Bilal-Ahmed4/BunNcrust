@@ -13,6 +13,7 @@ describe("mock orders API route handlers", () => {
   it("creates an order idempotently, hides PII on public GET, and enforces cancel rules", async () => {
     const payload = {
       mode: "delivery",
+      deliveryFeeSeen: 100,
       lines: [
         {
           lineId: "l1",
@@ -32,7 +33,7 @@ describe("mock orders API route handlers", () => {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "idempotency-key": "test-idem-key-0001",
+        "idempotency-key": "c97c65be-09a1-4566-923f-59452943fc40",
       },
       body: JSON.stringify(payload),
     });
@@ -47,7 +48,7 @@ describe("mock orders API route handlers", () => {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "idempotency-key": "test-idem-key-0001",
+        "idempotency-key": "c97c65be-09a1-4566-923f-59452943fc40",
       },
       body: JSON.stringify(payload),
     });
@@ -63,7 +64,7 @@ describe("mock orders API route handlers", () => {
     );
     expect(getRes.status).toBe(200);
     const pub = await getRes.json();
-    expect(pub.contactName).toBe("Imran");
+    expect(pub.contactName).toBeUndefined();
     expect(pub.contact).toBeUndefined();
     expect(pub.address).toBeUndefined();
 

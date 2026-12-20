@@ -1,16 +1,78 @@
 # Bun N Crust HCI Project — Progress Tracker
 
-**Current Phase:** `P2 — Low-Fidelity Kit Drafted (awaiting customer & manager feedback sessions + IA/Urdu decisions before P3 Hi-Fi)`
-**Last Updated:** 2026-12-16
-**Repository:** `https://github.com/Bilal-Ahmed4/BunNcrust` (local commits up to `p1-complete`; unpushed)
+**Current Phase:** `P4 Gate D staff console implemented and verified locally (automated + build + Chrome suites). Gate D approval pending; Gate E not started. User approved R1 and Gates A–C on 2026-12-19.`
+**Last Updated:** 2026-12-19
+**Repository:** `https://github.com/Bilal-Ahmed4/BunNcrust` (prior local P1 close/P2 checkpoint reported; remote synchronization not rechecked in this review)
 
-## Done in P2 (Awaiting Feedback Sessions)
+## P4 Gate D · Staff console and customer updates (2026-12-19)
+
+- Gate C was approved by the user on 2026-12-19. [Gate D report](docs/04-implementation/gate-d.md) and [staff demo instructions](README.md#gate-d-staff-demo).
+- Implemented bilingual staff console (`/staff/{login,orders,menu,settings,today}` and 7 `/api/staff/*` routes): masked PIN login with touch keypad, signed 8-hour `httpOnly` sessions, 5-attempts/minute rate limiting, role checks (`manager` vs. `counter`), three-lane order board with long notes, status progression/estimates, cancellation reason + 10s Undo, availability/manual open controls, manager settings, Karachi daily metrics, and 4s customer tracker polling. See TR-045–052 and ASM-20–23.
+- Verified after the final routing adjustment: `npm run check:all` passed (strict TypeScript, ESLint, **95/95 tests** in 11 suites, menu seed 4 active + 3 `priceTBC` / 0 warnings, **235** matched EN/UR keys `needs_review`, **60** contrast token pairs), `npm run build` (**24/24** static pages; all staff routes dynamic `ƒ`), `npm run check-built-locales` (`/en` LTR + `/ur` RTL, production gallery guard, no pre-rendered staff routes), and `git diff --check`.
+- Ran all three Chrome browser suites locally against an isolated `next dev` server with ephemeral synthetic credentials: **`check-targets` 44/44 PASS** (resolved the earlier 320px/150% stepper gap report), **`check-staff` 14/14 PASS** (synthetic tablet T10, customer polling, Undo, settings, today, logout), and **`check-customer` 20/20 PASS** after fixing `#gateNote` overflow (`<input>` → `<textarea rows={3}>` in `src/components/customer/checkout.tsx`) and waiting for Next.js 15/React 19 client-navigation `<title>` settling in `scripts/browser-audit.ts` / `scripts/check-customer.ts`.
+- Still open: Gate D user approval, Gate E (`/test`, `/api/test`), `/info`, shared Redis persistence for cross-device serverless deploys, commit/push & hosted CI, physical tablet/phone & TalkBack testing, print verification, P1 observation shortfall (`9` vs `≥ 10`), owner confirmations, native Urdu review, independent human HE #1 / Alok review, and ≥5 real-customer P5 testing. No commit, tag, push, deployment or Gate E code.
+
+## P4 Gate C · Customer ordering (2026-12-19)
+
+- The user approved Gate B in chat. This authorizes Gate C with the earlier browser checks still open. [Gate C report](docs/04-implementation/gate-c.md) and [run instructions](README.md#gate-c-customer-flow). R1 page 146:30 governs. No Figma changes.
+- Implemented EN/UR menu and grouped browsing, bilingual search, full item and editing, sticky cart, Undo, guest details → final review → tracker. Added opt-in saved details, five recent summaries, reorder, local erasure, cancellation and print. The mock provider retains authority for prices, replay and status. Takeaway omits delivery fields and fee. All three priceTBC items are inquiry-only.
+- Passed TypeScript, ESLint, 66 tests in nine suites, menu validation (four active, three priceTBC), 171 matching translation keys (native review open), 60 token contrast pairs, production build (19 static pages), EN/UR generated markup and whitespace checks. Includes four client-to-handler tests and lost-response replay. No dependency changes.
+- Chrome failed at launch with a socket permission error. Localhost binding returned EPERM. Browser T1–T8, axe, geometry, keyboard, reflow, timing and device checks remain unverified. T2 uses quantity and a note pending real modifier data. Scripts are wired into CI. No hosted run, commit, push or deployment.
+- TR-040–044 and ASM-16–19 recorded. Repaired duplicate README content in [traceability](docs/hci-traceability.md). Original TR-018–022 and 030 are unresolved. TR-023–029 and 031–035 are explicitly reconstructed. See the recovery note.
+- The P1 shortfall, private references, independent Alok and heuristic reviews, native Urdu, manager facts and real customer testing remain open. No new research evidence.
+
+## P4 Gate B · Components (2026-12-19)
+
+- [Gate B report](docs/04-implementation/gate-b.md) and [gallery commands](README.md#gate-b-component-gallery). R1 page 146:30 remains the reference. Read English/Urdu headers, display settings and staff board with the school account. No Figma edits.
+- Added customer and staff shells, settings and language controls, 100/115/130/150% text, system/light/dark/high contrast, reduced motion, locally bundled Noto Sans Arabic, semantic buttons, dialog sheet, stepper and ten-second Undo. Includes loading, empty, error/retry, offline, closed, price pending, sold-out and price-change primitives. See TR-036–039.
+- Development previews at `/en/dev/components` and `/ur/dev/components`. Public entry remains a setup notice. The sample is isolated from real ordering. Live cart and checkout are Gate C, authenticated staff operations Gate D.
+- Strict TypeScript, lint and 45 tests in seven suites passed. Seed 4 active + 3 priceTBC, zero warnings. 96 matched EN/UR keys (needs_review) and 60 contrast token pairs passed. Production build and both generated locale checks passed, including the gallery guard. Clean scratch install with lifecycle scripts disabled succeeded. No live browser, device, customer or independent human sign-off.
+- Open browser checks in `scripts/check-targets.ts` and CI. Next dev failed with listen EPERM on localhost. Chrome launch also hit a sandbox socket restriction. Axe, measured targets/gaps, runtime theme and RTL reflow, keyboard, Undo and language switching remain unverified. No commit, push, hosted run or deployment.
+
+## Gate A approval · 2026-12-19
+
+The user replied “approved” to the Gate A report. Proceed to Gate B. The approval covers the implementation checkpoint only.
+
+## P4 Gate A · Structure and contracts (2026-12-19)
+
+- [Gate report and actual check output](docs/04-implementation/gate-a.md) · [Architecture, API and R1 conflicts](docs/04-implementation/architecture.md). Worktree based on `99ed5bc` with earlier edits retained. No commit, tag, push or deployment.
+- Checked R1 page `146:30` and both final reviews with the school account. Moved the bilingual setup page into `[locale]/(customer)`. Reserved the full item, details, final review, tracker, staff and facilitator paths. No customer ordering UI or Gate B components yet.
+- Reused P0 schemas, mock provider, status machine, integer PKR and CI. Added typed API client, contract checks for notes, delivery fee changes, takeaway isolation, pending prices, retry races, private summaries and redacted polling. Added draft cart and preference shapes for later Zustand wiring. See TR-031–035.
+- Local `npm run check:all` passed (strict tsc, lint, 35 tests in six files, 2 categories / 4 active + 3 priceTBC, 0 seed warnings, 54 matched keys, 54 contrast token pairs). Production build and built EN/LTR + UR/RTL viewport/demo checks passed. No native Urdu or device sign-off. Dependencies unchanged. Local Inter Latin 4.001 replaces the network fetch.
+- Hosted CI remains unverified. In a separate scratch copy, normal offline install hit an esbuild postinstall EPERM. With install scripts disabled in that isolated copy, offline installation, all quality checks, the build and both locale checks passed. The project keeps normal CI installation. The ZIP, extracted files and private evidence remain untouched.
+
+## Documentation and Design Review Update (2026-12-18)
+- Linked the existing Figma file and P2/P3 pages in `docs/03-hifi/prototype-link.md`; the earlier no-file/no-connector assumptions are superseded.
+- Inspected current P3 structure: 24 screen frames, one font research frame, one status banner; 85 navigation source controls, 78 inside screen frames. These counts do not establish complete functionality.
+- Added P3 screen/state specifications and coverage gaps, design-system handoff, AI-assisted HE #1 covering all ten heuristics, partial accessibility review, Fitts geometry table v1, empty high-fi feedback log, and an honest changes ledger.
+- Added `docs/02-lowfi/maze-study-plan.md`, proposed `ADR-0002`, `docs/05-testing/test-plan.md`, and `docs/submission-readiness.md`. The later Maze setup below supersedes the initial protocol-only status.
+- Found open prototype problems: Malai Add opens Behari detail; price-pending is conflated with sold-out; quantity/Edit/Takeaway/cancel/staff advance controls lack interactions. See HE-01-01–10. This documentation review made no Figma edits.
+- Clarified course minimum: initial research with ≥5 real users using interviews/surveys/observation. The separate ≥10 observation requirement is the team's stricter MASTER_BRIEF target; its shortfall remains open.
+- Corrected README phase and Figma assumptions. No new customer feedback, human heuristic ratings, Urdu approval, device measurements or phase approval were invented.
+
+## Maze setup update (2026-12-18)
+- Created and published two studies in the user's Maze project: [Low-Fi Customer Feedback](https://t.maze.co/624854197) and [High-Fi Draft Feedback](https://t.maze.co/624857673). Both public links reached their welcome screen. Publication is instrument setup, not completed research.
+- Low-fi: 8 static-screen exploration tasks and 5 optional written follow-ups compare menu, item and checkout alternatives and ask about Urdu readability. High-fi: 2 configured navigation goals, 1 tracker exploration and 4 optional written follow-ups. It evaluates the existing early draft, not a revision derived from new customer feedback.
+- Imported Figma designs; added a dedicated `Maze · Low-Fi customer study` page (`60:6`) with 12 phone-only copies and flow starts, plus a start on original P2. Source artwork and P3 interactions were not revised by this setup. No first-click success regions were configured.
+- Required adult/voluntary consent has No → Thank you and Yes → first task. Both refusal routes and entry to first tasks were checked in Maze's non-recording preview; low-fi Finish task → written follow-up was checked. Audio, camera and screen recordings are off; all device classes allowed, no Maze mobile-app requirement. No responses were submitted through the live links.
+- Full high-fi navigation completion and physical-phone compatibility remain unverified. Run a preview pilot on a real phone before recruitment. The account showed a trial and 2 of 3 studies used at setup; future entitlement/expiry was not established. No paid panel or upgrade was purchased.
+- Setup details, limitations and publication screenshots: `docs/02-lowfi/maze-study-setup-2026-12-18.md`. P2/P3 gates remain open; no real feedback, approvals, commits, tags or pushes were created.
+
+## Feedback-driven revision (2026-12-19)
+- Recorded the previously inspected Maze snapshot in the LF/HF feedback logs: four low-fi written records and five early high-fi written records. Recruitment identity, practice classification and separate signed-consent references remain unverified; no new participants or answers generated.
+- Critically assessed preferences and contradictions in `docs/03-hifi/feedback-analysis-2026-12-19.md`. Grouping remains optional with menu-first entry; full-page item and actual two-step checkout adopted for review. Currency-format change and unknown menu facts deferred; the quantity-success claim was not accepted as working-feature evidence.
+- Applied [R1 in Figma](https://www.figma.com/design/lFFBzBV81FWAFrA1oaNEkv?node-id=146-30), page **P3 · Feedback revision · 19 Dec**. Original studied P3/P2 pages and published Maze study versions retained. R1 has 33 frames (24 copied reference/screens plus 9 matched state/language counterparts).
+- Changed Text size labels, explicit fee/estimated totals and time wording, Urdu reflow, full-page item path, details → final review, matched takeaway states and selected-item/mode persistence. Unconfirmed prices no longer imply sold out in revised views. Existing inactive quantity/cancel/print/staff behaviour is not claimed complete.
+- Inspected editable structure, product fonts and native connections: 124 interactions in overview; targeted destination audit found none outside R1. Screenshots inspected and targeted clipping fixes made. Before/after exports and native audit saved under `docs/03-hifi/review/2026-12-19/`. No app tests or usability improvement measurements run.
+- Updated ADR-0002 for applied choices awaiting you/Alok's review. Owner business facts/native Urdu/device evidence remain pending. No approval, complete tag, commit or push made.
+
+## Done in P2 (Customer Records Logged; Team Review Pending)
 - Built `docs/02-lowfi/` kit using verified `menu.seed.ts`, `store.seed.ts`, and `en.json`/`ur.json` copy only (`priceTBC` & `⟦CONFIRM WITH MANAGER⟧` placeholders retained):
   - `screen-inventory.md` (`S-01`–`S-08`, §10 states, TalkBack & Urdu RTL mapping)
   - `flows.md` (Mermaid flows for Customer `F1`–`F9`, Returning/Privacy `F6`/`NFR-08`, Staff Console `F10`, Facilitator Mode `F11`)
   - `wireframes.md` (greyscale annotated `WF-01`–`WF-08` including **4 Urdu RTL wireframes** `WF-01-UR`, `WF-02-UR`, `WF-04-UR`, `WF-05-UR` + 10" Staff Order Board `WF-07`)
   - `alternatives.md` (3 risky IA alternatives: Categories `1A`/`1B`, Customisation `2A`/`2B`, Review `3A`/`3B` + `Noto Nastaliq` vs `Noto Naskh` Urdu font probe)
-  - `printable-a5-templates.md`, `feedback-session-guide.md`, and empty `feedback-log.md` (`⟦TO BE COLLECTED⟧`).
+  - `printable-a5-templates.md`, `feedback-session-guide.md`, and `feedback-log.md` (initially empty; Maze findings recorded 2026-12-19).
 - Updated `docs/hci-traceability.md` (`TR-001`–`TR-017`).
 
 ## Done in P1 (Conditionally Closed `p1-complete`)
@@ -36,13 +98,18 @@
 - Completed automated browser baseline audit of `https://bunncrust.com` (`2026-12-14`–`2026-12-15`, `390 × 844` @ 3× DPR) in gitignored `private-evidence/baseline-audit/`.
 - Created & updated governance docs (`assumptions.md`, `ai-usage-log.md`, `hci-traceability.md`, `ADR-0001`, `integration-readiness.md`) and built strict TypeScript non-UX groundwork + CI.
 
+## User approval (2026-12-19)
+
+The user approved R1 in chat ("approved now what is the next step"). This records user acceptance of the design and applied IA choices. Independent Alok review, manager business-fact confirmation, native Urdu review, customer retest and remaining P2/P3 criteria are not established by this approval. No phase-complete tag is created.
+
 ## Next
-1. **Complete P2 Feedback & Decisions (P2 remains open):** Conduct moderated customer (H-13 Urdu, TalkBack/low-vision, and general users) and H-13 manager/staff walkthroughs using `docs/02-lowfi/feedback-session-guide.md`, log findings in `docs/02-lowfi/feedback-log.md` (`FB-LF-xx`), resolve the 3 IA alternatives + Urdu font choice (`Noto Nastaliq` vs `Noto Naskh` → `ADR-0002`), and only then close & tag `p2-complete`.
+1. **Gate D.** Implement the staff console and check customer synchronization. Retain open browser checks. Stop before Gate E.
 2. **Carried P1 Housekeeping / Remediation:** Add `≥ 1` eligible H-13 observation (to close the `9` vs `≥ 10` gap), log exclusion reasons in the private log for `INT-04`/`OBS-01`/`05`/`08`/`11`, replace `PRIVATE FOLDER PATH NOT PROVIDED` in `evidence/manifest.csv`, finish unreported `baseline-device-checklist.md` fields, confirm owner menu/hours/fees/zones/gates (`⟦CONFIRM WITH MANAGER⟧`), and obtain native Urdu review.
-3. **P3 Hi-Fi (`§17.2`, after P2 closes):** Produce Figma design specs, variable/token tables, and complete screen/state specs for **Alok's Figma workflow** (no coded `/design/*` prototype without written instructor approval).
+3. **Finish P3 (`§17.2`, after the P2 gate):** Review R1, complete remaining interaction/state gaps and independent human HE #1/accessibility evidence. Existing high-fi feedback describes the old draft, not R1. Keep version-specific records if further prototype feedback is collected. P3 is not complete; no coded `/design/*` substitute without written instructor approval.
+4. **P4–P6:** Complete the remaining staff, facilitator and QA/deployment gates, conduct ≥5 real-customer tests on the working system, document fixes/HE #2, and prepare report/slides/demo video. See `docs/submission-readiness.md`.
 
 ## Blockers & Human Asks
-- **P2 Feedback Collection (Blocking P2 Close):** `0` P2 customer/manager feedback sessions collected yet (`feedback-log.md` is empty; IA & Urdu font choices remain open).
+- **P2 Review / Evidence Completion:** Four low-fi written records logged and R1 IA choices applied for review. Practice/customer classification and private references, manager business facts, native Urdu/font choice and formal phase approval remain pending. No manager session supplied.
 - **P1 Observation Floor (Carried Open After Conditional P1 Close):** Current included sample is `6` interviews / `9` observations (`-1` short of `≥ 10`). Earlier sessions describe H-12/NUST, while newer interviews and observations include H-13.
 - **Owner-confirmed operational details & Manifest Paths:** Full owner menu/prices/photos, manager operational details (`⟦CONFIRM WITH MANAGER⟧`), and real restricted-folder paths in `evidence/manifest.csv`.
 - **Hours confirmation:** User-provided Google hours (2 p.m.–2 a.m.) differ from the H-13 Foodpanda schedule currently displayed (3 p.m.–midnight, then midnight–2:30 a.m.); confirm restaurant and delivery hours with the manager before publishing them.
@@ -50,8 +117,9 @@
 
 ## Key Decisions
 - **ADR-0001:** Next.js App Router + strict TS (`noUncheckedIndexedAccess`, zero `any`) + Zod + `next-intl` EN/UR RTL + `MockProvider` / `VendorProvider` seam + integer PKR.
-- **P3 Workflow (`ASM-03` Confirmed 2026-12-16):** Alok builds the clickable P3 Hi-Fi prototype in Figma from agent-authored P3 specs/tokens; do not create a coded prototype unless written instructor approval is supplied.
+- **P3 Workflow (`ASM-03`, updated 2026-12-19):** The user approved R1. Maze records describe earlier versions. Independent Alok review, complete interactions and phase evidence remain open. Do not substitute a coded prototype without written instructor approval.
 
 ## Dependency Versions (installed)
 - `next`: `15.5.29` · `react` / `react-dom`: `19.3.1` · `next-intl`: `4.17.3` · `zod`: `3.25.76` · `zustand`: `5.1.0` · `lucide-react`: `0.511.0`
 - `typescript`: `5.9.3` · `tailwindcss`: `4.3.5` · `vitest`: `3.2.7` · `eslint`: `9.39.5` · `tsx`: `4.23.16`
+- Gate B browser development dependencies · `playwright-core` 1.58.2 and `axe-core` 4.14.1. No production dependency change.

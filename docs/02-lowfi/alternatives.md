@@ -86,6 +86,8 @@ Step 2 of 2: Name + Phone + Block/Gate Note + Grand Total -> [ Place order ]
 
 ## 4. Urdu Typography Preference Probe (`ASM-06`, §8.2, `INT-07`, `BASE-04`)
 
+**Current Figma limitation (2026-12-18):** U1 uses actual Noto Nastaliq Urdu; U2 is explicitly a Noto Sans Arabic stand-in because Noto Naskh was unavailable in the inspected runtime. Use actual Naskh before running the proposed comparison, or formally revise the comparison in ADR-0002. A stand-in preference must not be reported as a Naskh result. “Verified copy” below means copied from the project data, not native-language approval.
+
 Participants who read Urdu (`INT-03`, `INT-05`, `INT-07` profile + Urdu team reviewers) compare two unstylised sample cards rendering verified strings from `ur.json` and `menu.seed.ts`:
 
 - **Candidate U1 — Noto Nastaliq Urdu (`line-height ≥ 1.9`, stepped slightly larger):**

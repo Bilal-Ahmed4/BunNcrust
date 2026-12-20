@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { CreateOrderInput } from "@/types/order";
+import { CreateOrderInput, IdempotencyKey } from "@/types/order";
 import { apiErrorResponse } from "@/lib/server/errors";
 import { applyMockNetworkEffects } from "@/lib/server/latency";
 import { getOrderingProvider } from "@/lib/server/repo";
@@ -8,11 +8,11 @@ export async function POST(request: NextRequest) {
   const chaosError = await applyMockNetworkEffects(request.headers);
   if (chaosError) return chaosError;
 
-  const idempotencyKey = request.headers.get("idempotency-key")?.trim();
-  if (!idempotencyKey || idempotencyKey.length < 8) {
+  const idempotencyKey = IdempotencyKey.safeParse(request.headers.get("idempotency-key"));
+  if (!idempotencyKey.success) {
     return apiErrorResponse("VALIDATION", {
       field: "Idempotency-Key",
-      reason: "idempotency_key_required",
+      reason: "uuid_required",
     });
   }
 
@@ -35,11 +35,14 @@ export async function POST(request: NextRequest) {
 
   const result = await getOrderingProvider().createOrder(
     parsed.data,
-    idempotencyKey
+    idempotencyKey.data
   );
   if (!result.ok) {
     return apiErrorResponse(result.code, result.details);
   }
 
-  return NextResponse.json(result.data, { status: result.statusCode ?? 201 });
+  return NextResponse.json(result.data, {
+    status: result.statusCode ?? 201,
+    headers: { "Cache-Control": "no-store" },
+  });
 }

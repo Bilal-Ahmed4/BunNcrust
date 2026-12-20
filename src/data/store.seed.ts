@@ -1,11 +1,11 @@
-import type { Store } from "@/types/store";
+import { Store } from "@/types/store";
 
 /**
  * Operational store configuration seed.
  * All zone fees, minimums, and opening hours are placeholders marked
  * `⟦CONFIRM WITH MANAGER⟧` until verified in P1.
  */
-export const STORE_SEED: Store = {
+export const STORE_SEED: Store = Store.parse({
   name: "Bun N Crust",
   isOpen: true,
   hours: {
@@ -50,5 +50,5 @@ export const STORE_SEED: Store = {
     },
   ],
   paymentMethods: ["cash"],
-  confirmationNote: "Cash on delivery / at counter only. Verify hours, zones, fees & minimums with manager.",
-};
+  confirmationNote: "Demo only. ⟦CONFIRM WITH MANAGER⟧ hours, open status, zones, gates, fees, minimums, ETAs and cash policy.",
+});

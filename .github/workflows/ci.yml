@@ -42,3 +42,31 @@ jobs:
 
       - name: Next.js build
         run: npm run build
+
+      - name: Verify rendered locale entry points
+        run: npm run check-built-locales
+
+      - name: Check gallery, customer and staff journeys in Chrome
+        run: |
+          export STAFF_SESSION_SECRET="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
+          export STAFF_PINS="manager:$(node -p "require('node:crypto').randomInt(100000, 1000000)")"
+          ./node_modules/.bin/next dev --hostname 127.0.0.1 --port 3000 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 2 --fail --silent --show-error http://127.0.0.1:3000/api/health
+          result=0
+          npm run check-targets || result=1
+          npm run check-customer || result=1
+          npm run check-staff || result=1
+          exit "$result"
+
+      - name: Retain synthetic browser checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-checks
+          path: |
+            test-results/gallery.json
+            test-results/customer.json
+            test-results/staff.json
+          if-no-files-found: ignore

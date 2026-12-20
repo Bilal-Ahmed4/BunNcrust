@@ -34,6 +34,7 @@ describe("domain schemas and formatters", () => {
       CreateOrderInput.safeParse({
         ...base,
         mode: "delivery",
+        deliveryFeeSeen: 100,
         address: { sector: "h-13", line1: "Street 4, House 12, H-13" },
       }).success
     ).toBe(true);

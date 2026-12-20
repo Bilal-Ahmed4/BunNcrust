@@ -1,0 +1,1298 @@
+{
+  "date": "2026-12-18",
+  "source": "Figma connector read-only inspection",
+  "fileKey": "lFFBzBV81FWAFrA1oaNEkv",
+  "scope": "P3 page 2:2; navigation inventory, not behaviour validation",
+  "frames": [
+    {
+      "id": "24:33",
+      "name": "P3 Draft Status Banner",
+      "w": 4180,
+      "h": 124,
+      "copy": "BUN N CRUST H-13 — P3 HIGH-FIDELITY DRAFT (PENDING P2 FEEDBACK & MANAGER CONFIRMATION) | Prototype status: DRAFT — 0 P2 customer/staff sessions conducted so far. Do NOT close P2 or mark IA/Urdu font decisions final. Unknown prices (Stuff Crust priceTBC), store hours, delivery fees/zones, and H-13 gate rules remain marked * or [CONFIRM WITH MANAGER]. Token values match BunNcrust/src/styles/tokens.css; rendered WCAG/TalkBack/Android device tests remain UNMEASURED until human testing."
+    },
+    {
+      "id": "25:4",
+      "name": "P3-S01 · Menu Discovery (Option 1A · Light)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Bun N Crust | H-13 · Islamabad | Call | اردو | Aa | Our menu | Demo: open · 30–45 min | Delivery Rs 100* · Min Rs 500* | Search the menu | All | Pizza | Categories | Some What Special Pizza | Behari Kabab Pizza | Rs 1,350 | + Add | Malai Boti Pizza | Rs 1,350 | + Add | Stuff Crust Pizza | Kabab Crust Pizza | Price to be confirmed | Sold out | *Hours, fees and ETA await manager confirmation. | Past orders | 1 item | Rs 1,350 | View cart"
+    },
+    {
+      "id": "25:79",
+      "name": "P3-S01B · Category Nav Alt 1B (UNDECIDED)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Back | Categories | اردو | Aa | Find your next order | All | Pizza styles | Sides* | Some What Special Pizza | 4 items · Rs 1,350 | Stuff Crust Pizza | Prices pending confirmation | Traditional Pizza | Menu details pending | Fries · Rolls & wraps | Menu details pending | Oven baked wings | Menu details pending | Browse menu"
+    },
+    {
+      "id": "25:144",
+      "name": "P3-S02 · Item Customisation Sheet (Option 2A)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Behari Kabab Pizza | Rs 1,350 | Close | Some What Special Pizza | Options and prices await confirmation. | Kitchen note (optional) | Add a note for the kitchen | Quantity | − | 1 | + | Add to cart · Rs 1,350"
+    },
+    {
+      "id": "25:183",
+      "name": "P3-S02B · Item Customisation Full Page (Alt 2B)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Back | Your pizza | اردو | Aa | Behari Kabab Pizza | Some What Special Pizza | Rs 1,350 | Options and prices await confirmation. | Kitchen note (optional) | Add a note for the kitchen | Quantity | − | 1 | + | Add to cart · Rs 1,350"
+    },
+    {
+      "id": "25:228",
+      "name": "P3-S03 · Display, Contrast & Language (F7/F8)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Back | Display | اردو | Make it comfortable | Language | English | اردو | Text size | 100% | 115% | 130% | 150% | Behari Kabab Pizza · Rs 1,350 | Appearance | Light | Dark | High contrast | Reduce motion · follows your device | Preferences are saved on this device. | Save preferences"
+    },
+    {
+      "id": "25:278",
+      "name": "P3-S04 · Review & Guest COD Checkout (Option 3A)",
+      "w": 390,
+      "h": 1180,
+      "copy": "Demo · Orders are not sent | Back | Review order | اردو | Aa | Check your order | Review everything before sending. | Behari Kabab Pizza | 1 item · Rs 1,350 | Edit | Delivery or takeaway | Delivery | Takeaway | Sample delivery fee: Rs 100* · 30–45 min* | Full name | Your name | Mobile number | 03XX XXXXXXX | Sector | H-13 | Block / street | Your block and street | Landmark or gate note | Add directions for the rider | Pay with cash | Cash on delivery or at the counter. | Items                              Rs 1,350 | Delivery*                           Rs 100 | Total                               Rs 1,450* | *Demo fee. Manager confirmation pending. | Place demo order · Rs 1,450*"
+    },
+    {
+      "id": "25:350",
+      "name": "P3-S04B · Two-Step Checkout Alt (3B)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Back | Review order | اردو | Aa | Ready to order? | Step 2 of 2 · Review | Behari Kabab Pizza | 1 item · Rs 1,350 | Delivery · H-13 | Your contact and address stay here while you review. | Cash on delivery | Demo fee Rs 100* · Total Rs 1,450* | *Fees await manager confirmation. | Place demo order · Rs 1,450*"
+    },
+    {
+      "id": "25:394",
+      "name": "P3-S05 · Order Confirmation & Tracker (F5)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Back | Your order | اردو | Aa | Order received | Demo order #BNC-104 | Estimated time | 30–45 min* | Demo timeline · no live updates | ✓ | Order received | 2 | Confirmed | 3 | Preparing | 4 | On the way | 5 | Completed | 1 × Behari Kabab Pizza · Rs 1,350 | *ETA and fees await manager confirmation. | Past orders | Order summary | Behari Kabab Pizza · Rs 1,350 | Total, cash · Rs 1,450* | Your full delivery note appears here. | Save or print summary | Cancel order | You can cancel before preparation starts. | Back to menu"
+    },
+    {
+      "id": "25:440",
+      "name": "P3-S06 · Past Orders & 1-Tap Reorder (F6)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Back | Past orders | اردو | Aa | Your recent orders | Saved only on this device. | #BNC-104 · Demo | Behari Kabab Pizza | 1 item · Rs 1,350 | Review and reorder | Reordering opens review. Prices and availability may change. | Browse menu"
+    },
+    {
+      "id": "26:4",
+      "name": "P3-S01-Loading · Skeleton Shimmer",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Bun N Crust | H-13 · Islamabad | Loading your menu | The menu is loading. | Try again"
+    },
+    {
+      "id": "26:53",
+      "name": "P3-S01-Closed · Store Closed Guard",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Bun N Crust | H-13 · Islamabad | We’re closed | You can still browse the menu. Opening hours await manager confirmation. | Browse menu"
+    },
+    {
+      "id": "26:84",
+      "name": "P3-S01-SoldOut · Sold-Out & Price TBC",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Bun N Crust | H-13 · Islamabad | Currently unavailable | Stuff Crust prices and availability await manager confirmation. | Kabab Crust Pizza | Price to be confirmed | Sold out | Cheese Crust Pizza | Price to be confirmed | Sold out | Chicken Crust Pizza | Price to be confirmed | Sold out | See the menu"
+    },
+    {
+      "id": "26:129",
+      "name": "P3-S01-Offline · Network Offline Banner",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Bun N Crust | H-13 · Islamabad | You’re offline | Your cart is saved. Reconnect, then try again. | Try again"
+    },
+    {
+      "id": "26:157",
+      "name": "P3-S01-Empty · Empty Search & Bag",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Bun N Crust | H-13 · Islamabad | No dishes found | Try a different search or browse the full menu. | Clear search"
+    },
+    {
+      "id": "26:188",
+      "name": "P3-S04-Error · Validation & Error Summary",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Back | Bun N Crust | H-13 · Islamabad | Check your details | Enter a valid mobile number. Your cart and other details are saved. | Mobile number | 03XX XXXXXXX | Please enter your mobile number. | 1 × Behari Kabab Pizza · Rs 1,350 | Back to checkout"
+    },
+    {
+      "id": "26:224",
+      "name": "P3-T-Dark · Menu Discovery (Dark Mode)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Bun N Crust | H-13 · Islamabad | اردو | Aa | Our menu | Demo: open · Fees and ETA pending | Some What Special Pizza | Behari Kabab Pizza | Rs 1,350 | + Add | Malai Boti Pizza | Rs 1,350 | + Add | Light | High contrast | 1 item | Rs 1,350 | View cart"
+    },
+    {
+      "id": "26:269",
+      "name": "P3-T-HighContrast · Checkout (HC >=7:1 Spec)",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Back | Review order | Aa | Check your order | 1 × Behari Kabab Pizza | Rs 1,350 | Mobile number | 03XX XXXXXXX | Enter a valid mobile number. | Demo total · Rs 1,450* | *Delivery fee awaits manager confirmation. | Back to menu"
+    },
+    {
+      "id": "26:304",
+      "name": "P3-T-Scale150 · 150% Text Scale Reflow",
+      "w": 390,
+      "h": 844,
+      "copy": "Demo · Orders are not sent | Back | Bun N Crust | H-13 · Islamabad | Aa | Our menu | 150% text sample | Behari Kabab Pizza | Rs 1,350 | + Add | Malai Boti Pizza | Rs 1,350 | Back to menu"
+    },
+    {
+      "id": "26:336",
+      "name": "P3-S01-UR · Menu Discovery (Urdu RTL)",
+      "w": 390,
+      "h": 844,
+      "copy": "پروٹوٹائپ — آرڈر نہیں بھیجے جاتے | Aa | EN | کال | بن اینڈ کرسٹ | H-13 · Islamabad | مینو | نمونہ · اوقات اور فیس کی تصدیق باقی ہے | پیزا یا ڈش تلاش کریں | سم واٹ اسپیشل پیزا | شامل کریں | بہاری کباب پیزا | Rs 1,350 | شامل کریں | ملائی بوٹی پیزا | Rs 1,350 | ختم ہو گیا | کباب کرسٹ پیزا | قیمت کی تصدیق باقی ہے | کارٹ دیکھیں | 1 آئٹم | Rs 1,350"
+    },
+    {
+      "id": "26:397",
+      "name": "P3-S04-UR · Checkout (Urdu RTL)",
+      "w": 390,
+      "h": 844,
+      "copy": "پروٹوٹائپ — آرڈر نہیں بھیجے جاتے | Aa | EN | کال | اپنا آرڈر چیک کریں | H-13 · Islamabad | آپ کا آرڈر | بہاری کباب پیزا · Rs 1,350 | ڈیلیوری یا ٹیک اوے | ٹیک اوے | ڈیلیوری | نام | آپ کا نام | موبائل نمبر | 03XX XXXXXXX | سیکٹر | H-13 | بلاک / گلی | آپ کا پتہ | گیٹ نمبر یا ہدایت | رائیڈر کے لیے ضروری بات لکھیں | نقد ادائیگی | نمونہ · فیس کی تصدیق باقی ہے | آرڈر بھیجیں · Rs 1,450*"
+    },
+    {
+      "id": "26:438",
+      "name": "P3-S05-UR · Tracker (Urdu RTL)",
+      "w": 390,
+      "h": 844,
+      "copy": "پروٹوٹائپ — آرڈر نہیں بھیجے جاتے | Aa | EN | آپ کا آرڈر | H-13 · Islamabad | آرڈر موصول ہو گیا | Demo · #BNC-104 | 30–45 min* | آرڈر موصول ہو گیا | ✓ | آرڈر کنفرم ہو گیا | 2 | تیار ہو رہا ہے | 3 | راستے میں ہے | 4 | مکمل | 5 | نمونہ · اوقات اور فیس کی تصدیق باقی ہے | خلاصہ | بہاری کباب پیزا · Rs 1,350 | کل رقم (نقد) · Rs 1,450* | آپ کی مکمل ہدایت یہاں ظاہر ہوگی۔ | خلاصہ محفوظ یا پرنٹ کریں | آرڈر منسوخ کریں | تیاری شروع ہونے تک منسوخ کر سکتے ہیں۔ | مینو دیکھیں"
+    },
+    {
+      "id": "43:129",
+      "name": "P3-U · Urdu font research — undecided",
+      "w": 860,
+      "h": 844,
+      "copy": "Urdu typography · Research | U1 / U2 undecided · 84 strings await native review | U1 · Noto Nastaliq Urdu | Actual Nastaliq preview | بن اینڈ کرسٹ | بہاری کباب پیزا | اپنا آرڈر چیک کریں | کارٹ میں شامل کریں | U2 · Noto Naskh Arabic | Noto Sans Arabic stand-in. Naskh unavailable in this Figma runtime. | بن اینڈ کرسٹ | بہاری کباب پیزا | اپنا آرڈر چیک کریں | کارٹ میں شامل کریں | Do not use the U2 stand-in to claim a valid Naskh preference result. Test the actual fonts with Urdu readers before deciding."
+    },
+    {
+      "id": "27:4",
+      "name": "P3-F10-Login · Staff PIN Sign-In (/staff)",
+      "w": 1024,
+      "h": 768,
+      "copy": "Bun N Crust | Staff access | Demo · no live orders connected | Enter staff PIN | •  •  •  • | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Clear | 0 | Delete | Open demo order board | Customer menu"
+    },
+    {
+      "id": "27:55",
+      "name": "P3-F10-Board · Live Orders Queue (/staff/orders)",
+      "w": 1024,
+      "h": 768,
+      "copy": "Bun N Crust | H-13 · Staff demo | Orders | Menu & hours | Customer menu | Orders | Sample orders only · No live restaurant connection | New · 1 | #BNC-104 · Demo | Delivery · Cash Rs 1,450* | 1 × Behari Kabab Pizza | Delivery instructions | [Sample delivery note]\nFull directions stay visible here. | Accept order | Preparing · 1 | #BNC-103 · Demo | Takeaway · Cash Rs 1,350 | 1 × Malai Boti Pizza | Mark ready | Ready · 0 | Orders ready for pickup or dispatch appear here."
+    },
+    {
+      "id": "27:101",
+      "name": "P3-F10-Availability · Availability & Hours (/staff/menu)",
+      "w": 1024,
+      "h": 768,
+      "copy": "Bun N Crust | H-13 · Staff demo | Orders | Menu & hours | Customer menu | Store settings | Demo settings | Ordering status | Sample: open. This does not change live ordering. | Opening hours | Pending manager confirmation | Delivery rules | Fees, minimum order, zones and gate rules await manager confirmation. | Menu availability | Draft data · Confirm prices and availability with the manager | Behari Kabab Pizza | Rs 1,350 | Available* | Malai Boti Pizza | Rs 1,350 | Available* | Pepperoni Pizza | Rs 1,350 | Available* | Supreme Pizza | Rs 1,350 | Available* | Kabab Crust Pizza | Price pending | Unavailable* | Cheese Crust Pizza | Price pending | Unavailable* | Chicken Crust Pizza | Price pending | Unavailable*"
+    }
+  ],
+  "controls": [
+    {
+      "id": "25:16",
+      "name": "btn_ur",
+      "w": 48,
+      "h": 48,
+      "root": "25:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:336"
+        }
+      ]
+    },
+    {
+      "id": "25:18",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "25:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "25:37",
+      "name": "btn_cat_drawer",
+      "w": 190,
+      "h": 48,
+      "root": "25:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:79"
+        }
+      ]
+    },
+    {
+      "id": "25:47",
+      "name": "btn_add_behari",
+      "w": 96,
+      "h": 48,
+      "root": "25:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:144"
+        }
+      ]
+    },
+    {
+      "id": "25:56",
+      "name": "btn_add_malai",
+      "w": 96,
+      "h": 48,
+      "root": "25:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:144"
+        }
+      ]
+    },
+    {
+      "id": "25:66",
+      "name": "btn_soldout",
+      "w": 96,
+      "h": 48,
+      "root": "25:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:84"
+        }
+      ]
+    },
+    {
+      "id": "25:69",
+      "name": "btn_past_orders",
+      "w": 350,
+      "h": 48,
+      "root": "25:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:440"
+        }
+      ]
+    },
+    {
+      "id": "25:72",
+      "name": "btn_view_cart",
+      "w": 192,
+      "h": 56,
+      "root": "25:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "25:85",
+      "name": "btn_back_1a",
+      "w": 56,
+      "h": 48,
+      "root": "25:79",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:91",
+      "name": "btn_ur",
+      "w": 48,
+      "h": 48,
+      "root": "25:79",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:336"
+        }
+      ]
+    },
+    {
+      "id": "25:93",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "25:79",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "25:137",
+      "name": "btn_back_menu",
+      "w": 358,
+      "h": 56,
+      "root": "25:79",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:152",
+      "name": "btn_close",
+      "w": 48,
+      "h": 48,
+      "root": "25:144",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:175",
+      "name": "btn_add_to_cart",
+      "w": 350,
+      "h": 56,
+      "root": "25:144",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "25:189",
+      "name": "btn_back",
+      "w": 56,
+      "h": 48,
+      "root": "25:183",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:195",
+      "name": "btn_ur",
+      "w": 48,
+      "h": 48,
+      "root": "25:183",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:336"
+        }
+      ]
+    },
+    {
+      "id": "25:197",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "25:183",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "25:221",
+      "name": "btn_add_to_cart",
+      "w": 358,
+      "h": 56,
+      "root": "25:183",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "25:234",
+      "name": "btn_close",
+      "w": 56,
+      "h": 48,
+      "root": "25:228",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:240",
+      "name": "btn_ur",
+      "w": 48,
+      "h": 48,
+      "root": "25:228",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:336"
+        }
+      ]
+    },
+    {
+      "id": "25:251",
+      "name": "btn_go_urdu",
+      "w": 171,
+      "h": 56,
+      "root": "25:228",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:336"
+        }
+      ]
+    },
+    {
+      "id": "25:259",
+      "name": "btn_go_scale150",
+      "w": 81,
+      "h": 48,
+      "root": "25:228",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:304"
+        }
+      ]
+    },
+    {
+      "id": "25:265",
+      "name": "btn_go_dark",
+      "w": 106,
+      "h": 48,
+      "root": "25:228",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:224"
+        }
+      ]
+    },
+    {
+      "id": "25:268",
+      "name": "btn_go_hc",
+      "w": 122,
+      "h": 48,
+      "root": "25:228",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:269"
+        }
+      ]
+    },
+    {
+      "id": "25:271",
+      "name": "btn_apply_close",
+      "w": 358,
+      "h": 56,
+      "root": "25:228",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:284",
+      "name": "btn_back",
+      "w": 56,
+      "h": 48,
+      "root": "25:278",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:290",
+      "name": "btn_ur",
+      "w": 48,
+      "h": 48,
+      "root": "25:278",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:397"
+        }
+      ]
+    },
+    {
+      "id": "25:292",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "25:278",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "25:343",
+      "name": "btn_place_order",
+      "w": 358,
+      "h": 56,
+      "root": "25:278",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:394"
+        }
+      ]
+    },
+    {
+      "id": "25:356",
+      "name": "btn_back",
+      "w": 56,
+      "h": 48,
+      "root": "25:350",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "25:362",
+      "name": "btn_ur",
+      "w": 48,
+      "h": 48,
+      "root": "25:350",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:397"
+        }
+      ]
+    },
+    {
+      "id": "25:364",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "25:350",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "25:387",
+      "name": "btn_place_order",
+      "w": 358,
+      "h": 56,
+      "root": "25:350",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:394"
+        }
+      ]
+    },
+    {
+      "id": "25:400",
+      "name": "btn_order_again",
+      "w": 56,
+      "h": 48,
+      "root": "25:394",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:406",
+      "name": "btn_ur",
+      "w": 48,
+      "h": 48,
+      "root": "25:394",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:438"
+        }
+      ]
+    },
+    {
+      "id": "25:408",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "25:394",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "25:428",
+      "name": "btn_past_orders",
+      "w": 350,
+      "h": 48,
+      "root": "25:394",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:440"
+        }
+      ]
+    },
+    {
+      "id": "25:433",
+      "name": "btn_order_again",
+      "w": 358,
+      "h": 56,
+      "root": "25:394",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:446",
+      "name": "btn_back",
+      "w": 56,
+      "h": 48,
+      "root": "25:440",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:452",
+      "name": "btn_ur",
+      "w": 48,
+      "h": 48,
+      "root": "25:440",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:336"
+        }
+      ]
+    },
+    {
+      "id": "25:454",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "25:440",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "25:465",
+      "name": "btn_reorder",
+      "w": 318,
+      "h": 56,
+      "root": "25:440",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "25:471",
+      "name": "btn_back_menu",
+      "w": 358,
+      "h": 56,
+      "root": "25:440",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:28",
+      "name": "btn_alt1b",
+      "w": 175,
+      "h": 48,
+      "root": null,
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:79"
+        }
+      ]
+    },
+    {
+      "id": "25:98",
+      "name": "btn_switch_1a",
+      "w": 175,
+      "h": 48,
+      "root": null,
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "25:154",
+      "name": "btn_alt2b",
+      "w": 175,
+      "h": 48,
+      "root": null,
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:183"
+        }
+      ]
+    },
+    {
+      "id": "25:200",
+      "name": "btn_alt2a",
+      "w": 175,
+      "h": 48,
+      "root": null,
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:144"
+        }
+      ]
+    },
+    {
+      "id": "25:295",
+      "name": "btn_alt3b",
+      "w": 175,
+      "h": 48,
+      "root": null,
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:350"
+        }
+      ]
+    },
+    {
+      "id": "25:367",
+      "name": "btn_alt3a",
+      "w": 175,
+      "h": 48,
+      "root": null,
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "25:430",
+      "name": "btn_go_staff",
+      "w": 175,
+      "h": 48,
+      "root": null,
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "27:55"
+        }
+      ]
+    },
+    {
+      "id": "26:46",
+      "name": "btn_recover",
+      "w": 358,
+      "h": 56,
+      "root": "26:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:77",
+      "name": "btn_recover",
+      "w": 358,
+      "h": 56,
+      "root": "26:53",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:122",
+      "name": "btn_recover",
+      "w": 358,
+      "h": 56,
+      "root": "26:84",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:147",
+      "name": "btn_recover",
+      "w": 358,
+      "h": 56,
+      "root": "26:129",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:178",
+      "name": "btn_recover",
+      "w": 358,
+      "h": 56,
+      "root": "26:157",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:192",
+      "name": "btn_recover",
+      "w": 56,
+      "h": 48,
+      "root": "26:188",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "26:215",
+      "name": "btn_recover",
+      "w": 358,
+      "h": 56,
+      "root": "26:188",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "26:234",
+      "name": "btn_ur",
+      "w": 48,
+      "h": 48,
+      "root": "26:224",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:336"
+        }
+      ]
+    },
+    {
+      "id": "26:236",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "26:224",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "26:256",
+      "name": "btn_light",
+      "w": 171,
+      "h": 48,
+      "root": "26:224",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:258",
+      "name": "btn_hc",
+      "w": 171,
+      "h": 48,
+      "root": "26:224",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:269"
+        }
+      ]
+    },
+    {
+      "id": "26:262",
+      "name": "btn_light",
+      "w": 192,
+      "h": 56,
+      "root": "26:224",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "26:273",
+      "name": "btn_light",
+      "w": 56,
+      "h": 48,
+      "root": "26:269",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:281",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "26:269",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "26:297",
+      "name": "btn_light",
+      "w": 358,
+      "h": 56,
+      "root": "26:269",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:308",
+      "name": "btn_light",
+      "w": 56,
+      "h": 48,
+      "root": "26:304",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:316",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "26:304",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "26:329",
+      "name": "btn_light",
+      "w": 358,
+      "h": 56,
+      "root": "26:304",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:341",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "26:336",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "26:343",
+      "name": "btn_en",
+      "w": 48,
+      "h": 48,
+      "root": "26:336",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "26:362",
+      "name": "btn_ur_checkout",
+      "w": 96,
+      "h": 48,
+      "root": "26:336",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:397"
+        }
+      ]
+    },
+    {
+      "id": "26:371",
+      "name": "btn_ur_checkout2",
+      "w": 96,
+      "h": 48,
+      "root": "26:336",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:397"
+        }
+      ]
+    },
+    {
+      "id": "26:389",
+      "name": "btn_ur_checkout",
+      "w": 192,
+      "h": 56,
+      "root": "26:336",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:397"
+        }
+      ]
+    },
+    {
+      "id": "26:402",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "26:397",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "26:404",
+      "name": "btn_en",
+      "w": 48,
+      "h": 48,
+      "root": "26:397",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:278"
+        }
+      ]
+    },
+    {
+      "id": "26:431",
+      "name": "btn_ur_place",
+      "w": 358,
+      "h": 56,
+      "root": "26:397",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:438"
+        }
+      ]
+    },
+    {
+      "id": "26:443",
+      "name": "btn_aa",
+      "w": 48,
+      "h": 48,
+      "root": "26:438",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:228"
+        }
+      ]
+    },
+    {
+      "id": "26:445",
+      "name": "btn_en",
+      "w": 48,
+      "h": 48,
+      "root": "26:438",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:394"
+        }
+      ]
+    },
+    {
+      "id": "26:466",
+      "name": "btn_ur_menu",
+      "w": 358,
+      "h": 56,
+      "root": "26:438",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "26:336"
+        }
+      ]
+    },
+    {
+      "id": "27:48",
+      "name": "btn_staff_signin",
+      "w": 372,
+      "h": 56,
+      "root": "27:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "27:55"
+        }
+      ]
+    },
+    {
+      "id": "27:7",
+      "name": "btn_customer_menu",
+      "w": 372,
+      "h": 48,
+      "root": "27:4",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "27:61",
+      "name": "tab_menu_hours",
+      "w": 156,
+      "h": 48,
+      "root": "27:55",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "27:101"
+        }
+      ]
+    },
+    {
+      "id": "27:66",
+      "name": "btn_customer_menu",
+      "w": 212,
+      "h": 48,
+      "root": "27:55",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    },
+    {
+      "id": "27:105",
+      "name": "tab_live_orders",
+      "w": 132,
+      "h": 48,
+      "root": "27:101",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "27:55"
+        }
+      ]
+    },
+    {
+      "id": "27:112",
+      "name": "btn_customer_menu",
+      "w": 212,
+      "h": 48,
+      "root": "27:101",
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "25:4"
+        }
+      ]
+    }
+  ]
+}
+

@@ -66,6 +66,8 @@ function parseThemes(css: string): Record<"light" | "dark" | "hc", Record<string
 }
 
 const PAIRS: Array<{ fg: string; bg: string; minRatio: number; label: string }> = [
+  { fg: "primary", bg: "bg", minRatio: 4.5, label: "primary on bg" },
+  { fg: "primary", bg: "surface", minRatio: 4.5, label: "primary on surface" },
   { fg: "text", bg: "bg", minRatio: 4.5, label: "text on bg" },
   { fg: "text", bg: "surface", minRatio: 4.5, label: "text on surface" },
   { fg: "text", bg: "surface-2", minRatio: 4.5, label: "text on surface-2" },
@@ -105,9 +107,10 @@ function main(): void {
       }
       const ratio = contrastRatio(fgHex, bgHex);
       checked++;
-      if (ratio < pair.minRatio) {
+      const required = themeName === "hc" ? 7 : pair.minRatio;
+      if (ratio < required) {
         console.error(
-          `[FAIL] ${themeName} ${pair.label} (${fgHex} on ${bgHex}): ${ratio.toFixed(2)}:1 < ${pair.minRatio}:1`
+          `[FAIL] ${themeName} ${pair.label} (${fgHex} on ${bgHex}): ${ratio.toFixed(2)}:1 < ${required}:1`
         );
         failures++;
       }

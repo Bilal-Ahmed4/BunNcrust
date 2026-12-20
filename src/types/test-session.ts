@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ApiErrorCode } from "./api";
 import { LocaleCode } from "./order";
 
 export const TestEventType = z.enum([
@@ -14,22 +15,28 @@ export const TestEventType = z.enum([
 export type TestEventType = z.infer<typeof TestEventType>;
 
 export const TestEvent = z.object({
-  id: z.string().min(1),
-  sessionId: z.string().min(1),
+  id: z.string().uuid(),
+  sessionId: z.string().uuid(),
   participantCode: z.string().regex(/^P\d{2,}$/),
-  taskId: z.string().min(1),
+  taskId: z.string().regex(/^T[1-9]\d?$/),
   type: TestEventType,
   at: z.string().datetime(),
-  meta: z.record(z.string(), z.unknown()).optional(),
-});
+  meta: z.object({
+    locale: LocaleCode.optional(),
+    error: ApiErrorCode.optional(),
+    elapsedMs: z.number().int().nonnegative().optional(),
+  }).strict().optional(),
+}).strict();
 export type TestEvent = z.infer<typeof TestEvent>;
 
 export const TestSession = z.object({
-  id: z.string().min(1),
+  id: z.string().uuid(),
   participantCode: z.string().regex(/^P\d{2,}$/),
   locale: LocaleCode,
   startedAt: z.string().datetime(),
   endedAt: z.string().datetime().optional(),
   events: z.array(TestEvent).default([]),
-});
+}).strict().refine((session) => session.events.every(
+  (event) => event.sessionId === session.id && event.participantCode === session.participantCode
+), "event_session_mismatch");
 export type TestSession = z.infer<typeof TestSession>;

@@ -1,28 +1,38 @@
-import type { Order } from "@/types/order";
+import { isDeepStrictEqual } from "node:util";
+import type { CreateOrderInput, Order } from "@/types/order";
 
 const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
-interface CachedIdempotentOrder {
+interface CachedSubmission {
+  input: CreateOrderInput;
   order: Order;
   expiresAt: number;
 }
 
-export class MemoryIdempotencyStore {
-  private readonly cache = new Map<string, CachedIdempotentOrder>();
+export type Replay =
+  | { ok: true; data: Order; statusCode: 200 }
+  | { ok: false; code: "CONFLICT" };
 
-  get(key: string): Order | null {
+export class MemoryIdempotencyStore {
+  private readonly cache = new Map<string, CachedSubmission>();
+
+  get(key: string, input: CreateOrderInput): Replay | null {
+    const now = Date.now();
+    // Insertion order is expiry order, since keys are only written on first use.
+    for (const [id, entry] of this.cache) {
+      if (entry.expiresAt > now) break;
+      this.cache.delete(id);
+    }
     const entry = this.cache.get(key);
     if (!entry) return null;
-    if (Date.now() > entry.expiresAt) {
-      this.cache.delete(key);
-      return null;
-    }
-    return entry.order;
+    if (!isDeepStrictEqual(entry.input, input)) return { ok: false, code: "CONFLICT" };
+    return { ok: true, data: structuredClone(entry.order), statusCode: 200 };
   }
 
-  set(key: string, order: Order): void {
+  set(key: string, input: CreateOrderInput, order: Order): void {
     this.cache.set(key, {
-      order,
+      input: structuredClone(input),
+      order: structuredClone(order),
       expiresAt: Date.now() + TWENTY_FOUR_HOURS_MS,
     });
   }

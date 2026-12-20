@@ -1,4 +1,4 @@
-import type { Category, MenuCatalog, MenuItem } from "@/types/menu";
+import { type Category, MenuCatalog, type MenuItem } from "@/types/menu";
 
 /**
  * Category chips observed in Proposal Figure 2 whose individual item names/prices
@@ -169,7 +169,7 @@ export const SEED_ITEMS: MenuItem[] = [
   },
 ];
 
-export const MENU_SEED: MenuCatalog = {
+export const MENU_SEED: MenuCatalog = MenuCatalog.parse({
   categories: SEED_CATEGORIES,
   items: SEED_ITEMS,
-};
+});

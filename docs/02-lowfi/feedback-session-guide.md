@@ -1,5 +1,7 @@
 # Phase 2 — Low-Fidelity Feedback Session Guide (`§17.1`)
 
+**Method update (2026-12-18):** Maze first-click tasks and follow-up questions may support this walkthrough; see [maze-study-plan.md](maze-study-plan.md). Existing high-fi screens are early drafts, not evidence of low-fi feedback or approval. Keep low-fi findings, subsequent revision and high-fi feedback as separate dated records. A read-aloud script is a label-comprehension exercise, not a TalkBack operability check. Use actual fonts for the font comparison; the current Naskh-labelled Figma sample is explicitly a Sans stand-in and cannot establish a Naskh preference.
+
 **Purpose:** Evaluate the `docs/02-lowfi/` greyscale paper / A5 wireframes, the **three risky IA alternatives** (`alternatives.md`), **Urdu font readability** (`Noto Nastaliq Urdu` vs `Noto Naskh Arabic`), and optional **TalkBack label comprehension** with target customers (aiming for H-13 diversity) and the **Bun N Crust H-13 manager/counter staff** before building P3 Hi-Fi screens.
 
 **Ethics & Privacy Rules (`MASTER_BRIEF` §16.3, §17.1, §20.6):**

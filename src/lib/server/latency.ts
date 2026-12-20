@@ -34,9 +34,7 @@ export async function applyMockNetworkEffects(
     return null;
   }
 
-  const allowChaosHeader =
-    process.env.NODE_ENV !== "production" ||
-    process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+  const allowChaosHeader = process.env.NODE_ENV !== "production";
 
   const chaos = allowChaosHeader
     ? (headers?.get("x-chaos")?.toLowerCase() as ChaosMode | undefined)

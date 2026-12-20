@@ -1,14 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
+import { CancelInput, OrderId } from "@/types/order";
 import { apiErrorResponse } from "@/lib/server/errors";
 import { applyMockNetworkEffects } from "@/lib/server/latency";
 import { getOrderingProvider, toPublicOrder } from "@/lib/server/repo";
-
-const CancelInput = z
-  .object({
-    reason: z.string().trim().max(160).optional(),
-  })
-  .optional();
 
 export async function POST(
   request: NextRequest,
@@ -18,7 +12,8 @@ export async function POST(
   if (chaosError) return chaosError;
 
   const { id } = await context.params;
-  let body: unknown = undefined;
+  if (!OrderId.safeParse(id).success) return apiErrorResponse("NOT_FOUND");
+  let body: unknown = {};
   try {
     const text = await request.text();
     if (text.trim().length > 0) {
@@ -35,11 +30,11 @@ export async function POST(
 
   const result = await getOrderingProvider().cancelOrderByCustomer(
     id,
-    parsed.data?.reason
+    parsed.data.reason
   );
   if (!result.ok) {
     return apiErrorResponse(result.code, result.details);
   }
 
-  return NextResponse.json(toPublicOrder(result.data));
+  return NextResponse.json(toPublicOrder(result.data), { headers: { "Cache-Control": "no-store" } });
 }

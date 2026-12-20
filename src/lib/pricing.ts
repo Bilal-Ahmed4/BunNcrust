@@ -34,7 +34,10 @@ export function computeItemUnitPrice(
   const groupById = new Map<string, OptionGroup>(item.optionGroups.map((g) => [g.id, g]));
 
   for (const group of item.optionGroups) {
-    const pickedIds = selected[group.id] ?? [];
+    const pickedIds = Object.hasOwn(selected, group.id) ? selected[group.id] ?? [] : [];
+    if (new Set(pickedIds).size !== pickedIds.length) {
+      return { ok: false, reason: "duplicate_option", groupId: group.id };
+    }
     const minRequired = group.required ? Math.max(1, group.min) : group.min;
 
     if (pickedIds.length < minRequired) {
@@ -48,27 +51,27 @@ export function computeItemUnitPrice(
     }
 
     const choiceMap = new Map(group.choices.map((c) => [c.id, c]));
-    const defaultChoice = group.choices.find((c) => c.isDefault);
+    // basePrice includes all default choices, including multiple-choice groups.
+    for (const choice of group.choices) {
+      if (choice.isDefault) unitPrice -= choice.priceDelta;
+    }
 
     for (const cid of pickedIds) {
       const choice = choiceMap.get(cid);
       if (!choice || !choice.available) {
         return { ok: false, reason: "option_unavailable", groupId: group.id };
       }
-      // basePrice already includes default choice; apply delta relative to default if single-choice
-      const defaultDelta =
-        group.kind === "single" && defaultChoice ? defaultChoice.priceDelta : 0;
-      unitPrice += choice.priceDelta - defaultDelta;
+      unitPrice += choice.priceDelta;
     }
   }
 
   for (const groupId of Object.keys(selected)) {
-    if (!groupById.has(groupId) && (selected[groupId]?.length ?? 0) > 0) {
+    if (!groupById.has(groupId)) {
       return { ok: false, reason: "unknown_option_group", groupId };
     }
   }
 
-  if (!Number.isInteger(unitPrice) || unitPrice < 0) {
+  if (!Number.isSafeInteger(unitPrice) || unitPrice < 0) {
     return { ok: false, reason: "invalid_computed_price" };
   }
 
@@ -84,6 +87,7 @@ export function calculateOrderPricing(params: {
   store: Store;
   mode: FulfilmentMode;
   sectorId?: string;
+  deliveryFeeSeen?: Rupees;
   checkPriceChanges?: boolean;
 }): PricingResult {
   const { lines, menuItems, store, mode, sectorId, checkPriceChanges = true } = params;
@@ -94,7 +98,7 @@ export function calculateOrderPricing(params: {
 
   const itemMap = new Map<string, MenuItem>(menuItems.map((item) => [item.id, item]));
   const snapshots: OrderLineSnapshot[] = [];
-  const priceChanges: Array<{ itemId: string; seen: number; current: number }> = [];
+  const priceChanges: Array<{ lineId: string; itemId: string; seen: number; current: number }> = [];
   let subtotal = 0;
 
   for (const line of lines) {
@@ -107,14 +111,17 @@ export function calculateOrderPricing(params: {
       };
     }
 
-    if (!item.available || item.priceTBC) {
+    if (item.priceTBC) {
+      return { ok: false, code: "VALIDATION", details: { itemId: item.id, reason: "price_tbc" } };
+    }
+
+    if (!item.available) {
       return {
         ok: false,
         code: "ITEM_SOLD_OUT",
         details: {
           itemId: item.id,
           itemNameEn: item.name.en,
-          priceTBC: item.priceTBC,
         },
       };
     }
@@ -130,6 +137,7 @@ export function calculateOrderPricing(params: {
 
     if (checkPriceChanges && line.unitPriceSeen !== computed.unitPrice) {
       priceChanges.push({
+        lineId: line.lineId,
         itemId: item.id,
         seen: line.unitPriceSeen,
         current: computed.unitPrice,
@@ -138,6 +146,9 @@ export function calculateOrderPricing(params: {
 
     const lineTotal = computed.unitPrice * line.quantity;
     subtotal += lineTotal;
+    if (!Number.isSafeInteger(subtotal)) {
+      return { ok: false, code: "VALIDATION", details: { reason: "invalid_computed_price" } };
+    }
 
     snapshots.push({
       ...line,
@@ -180,6 +191,17 @@ export function calculateOrderPricing(params: {
       };
     }
     deliveryFee = selectedZone.fee;
+    if (checkPriceChanges && params.deliveryFeeSeen !== undefined && params.deliveryFeeSeen !== deliveryFee) {
+      return {
+        ok: false,
+        code: "PRICE_CHANGED",
+        details: { deliveryFee: { seen: params.deliveryFeeSeen, current: deliveryFee } },
+      };
+    }
+  }
+
+  if (!Number.isSafeInteger(subtotal + deliveryFee)) {
+    return { ok: false, code: "VALIDATION", details: { reason: "invalid_computed_price" } };
   }
 
   return {

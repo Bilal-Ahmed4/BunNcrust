@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type { ApiErrorCode, ApiErrorResponse } from "@/types/api";
+import { type ApiErrorCode, ApiErrorResponse } from "@/types/api";
 
 const STATUS_MAP: Record<ApiErrorCode, number> = {
   ITEM_SOLD_OUT: 409,
@@ -19,13 +19,15 @@ export function apiErrorBody(
   code: ApiErrorCode,
   details?: Record<string, unknown>
 ): ApiErrorResponse {
-  return {
+  return ApiErrorResponse.parse({
     error: {
       code,
-      message: `error.${code}`,
+      message: code === "VALIDATION" && details?.reason === "price_tbc"
+        ? "error.PRICE_TBC"
+        : `error.${code}`,
       ...(details ? { details } : {}),
     },
-  };
+  });
 }
 
 export function apiErrorResponse(

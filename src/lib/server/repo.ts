@@ -1,13 +1,22 @@
 import crypto from "node:crypto";
+import { storeRevision } from "./revisions";
 import { MENU_SEED } from "@/data/menu.seed";
 import { STORE_SEED } from "@/data/store.seed";
 import { calculateOrderPricing } from "@/lib/pricing";
 import { canTransitionOrderStatus } from "@/lib/order-state";
 import { MemoryIdempotencyStore } from "./idempotency";
 import type { ApiErrorCode } from "@/types/api";
-import type { MenuCatalog, MenuItem } from "@/types/menu";
-import type { CreateOrderInput, Order, OrderStatus, PublicOrder } from "@/types/order";
-import type { Store } from "@/types/store";
+import { MenuCatalog, type MenuItem } from "@/types/menu";
+import { CreateOrderInput, Order, type OrderStatus, PublicOrder, IdempotencyKey } from "@/types/order";
+import { Store, type StaffRole } from "@/types/store";
+import { itemRevision, type StatusUpdate, type ItemUpdate } from "@/types/staff";
+import { isDeepStrictEqual } from "node:util";
+
+type Transition = {
+  orderId: string; update: StatusUpdate; expires: number; result: Promise<ProviderResult<Order>>;
+};
+type MenuChange = { at: string; actor: StaffRole; itemId: string; before: ItemUpdate; after: ItemUpdate };
+
 
 export type ProviderResult<T> =
   | { ok: true; data: T; statusCode?: number }
@@ -34,10 +43,13 @@ export interface OrderingProvider {
   updateOrderStatusByStaff(
     orderId: string,
     nextStatus: OrderStatus,
-    reason?: string
+    reason?: string,
+    options?: Pick<StatusUpdate, "expectedStatus" | "etaMinutes">
   ): Promise<ProviderResult<Order>>;
+  transitionOnce(orderId: string, update: StatusUpdate, key: string): Promise<ProviderResult<Order>>;
+  changeItem(id: string, change: ItemUpdate, actor: StaffRole, expected?: string): Promise<ProviderResult<MenuItem>>;
   setItemAvailability(itemId: string, available: boolean): Promise<ProviderResult<MenuItem>>;
-  updateStore(store: Store): Promise<Store>;
+  updateStore(store: Store, expected?: string): Promise<Store | null>;
 }
 
 /**
@@ -52,13 +64,15 @@ export interface VendorProvider extends OrderingProvider {
 export interface Repository {
   getMenu(): Promise<MenuCatalog>;
   getStore(): Promise<Store>;
-  saveStore(store: Store): Promise<Store>;
-  saveMenuItem(item: MenuItem): Promise<MenuItem>;
+  saveStore(store: Store, expected?: string): Promise<Store | null>;
+  saveMenuItem(item: MenuItem, expected?: string): Promise<MenuItem | null>;
   getOrder(id: string): Promise<Order | null>;
-  saveOrder(order: Order): Promise<Order>;
+  updateOrder(order: Order, expectedStatus: OrderStatus): Promise<ProviderResult<Order>>;
   listOrders(): Promise<Order[]>;
-  getIdempotentOrder(key: string): Promise<Order | null>;
-  saveIdempotentOrder(key: string, order: Order): Promise<void>;
+  replay(key: string, input: CreateOrderInput): Promise<ProviderResult<Order> | null>;
+  insertOnce(key: string, input: CreateOrderInput, order: Order): Promise<ProviderResult<Order>>;
+  readonly transitions: Map<string, Transition>;
+  readonly menuAudit: MenuChange[];
   reset(): Promise<void>;
 }
 
@@ -67,6 +81,8 @@ export class MemoryRepository implements Repository {
   private items = structuredClone(MENU_SEED.items);
   private store = structuredClone(STORE_SEED);
   private orders = new Map<string, Order>();
+  readonly transitions = new Map<string, Transition>();
+  readonly menuAudit: MenuChange[] = [];
   private readonly idempotency = new MemoryIdempotencyStore();
 
   async getMenu(): Promise<MenuCatalog> {
@@ -80,18 +96,18 @@ export class MemoryRepository implements Repository {
     return structuredClone(this.store);
   }
 
-  async saveStore(store: Store): Promise<Store> {
-    this.store = structuredClone(store);
+  async saveStore(store: Store, expected?: string): Promise<Store | null> {
+    if (expected && storeRevision(this.store) !== expected) return null;
+    this.store = Store.parse(store);
     return structuredClone(this.store);
   }
 
-  async saveMenuItem(item: MenuItem): Promise<MenuItem> {
-    const idx = this.items.findIndex((x) => x.id === item.id);
-    if (idx >= 0) {
-      this.items[idx] = structuredClone(item);
-    } else {
-      this.items.push(structuredClone(item));
-    }
+  async saveMenuItem(item: MenuItem, expected?: string): Promise<MenuItem | null> {
+    const items = [...this.items];
+    const index = items.findIndex((current) => current.id === item.id);
+    if (expected && (index < 0 || expected !== itemRevision(items[index]!))) return null;
+    items[index < 0 ? items.length : index] = item;
+    this.items = MenuCatalog.parse({ categories: this.categories, items }).items;
     return structuredClone(item);
   }
 
@@ -100,9 +116,12 @@ export class MemoryRepository implements Repository {
     return found ? structuredClone(found) : null;
   }
 
-  async saveOrder(order: Order): Promise<Order> {
-    this.orders.set(order.id, structuredClone(order));
-    return structuredClone(order);
+  async updateOrder(order: Order, expectedStatus: OrderStatus): Promise<ProviderResult<Order>> {
+    if (this.orders.get(order.id)?.status !== expectedStatus) {
+      return { ok: false, code: "CONFLICT" };
+    }
+    this.orders.set(order.id, Order.parse(order));
+    return { ok: true, data: order };
   }
 
   async listOrders(): Promise<Order[]> {
@@ -111,12 +130,17 @@ export class MemoryRepository implements Repository {
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 
-  async getIdempotentOrder(key: string): Promise<Order | null> {
-    return this.idempotency.get(key);
+  async replay(key: string, input: CreateOrderInput) {
+    return this.idempotency.get(key, input);
   }
 
-  async saveIdempotentOrder(key: string, order: Order): Promise<void> {
-    this.idempotency.set(key, structuredClone(order));
+  async insertOnce(key: string, input: CreateOrderInput, order: Order): Promise<ProviderResult<Order>> {
+    // Check and write without yielding. A shared repository must do this atomically too.
+    const replay = this.idempotency.get(key, input);
+    if (replay) return replay;
+    this.orders.set(order.id, structuredClone(order));
+    this.idempotency.set(key, input, order);
+    return { ok: true, data: order, statusCode: 201 };
   }
 
   async reset(): Promise<void> {
@@ -125,6 +149,8 @@ export class MemoryRepository implements Repository {
     this.store = structuredClone(STORE_SEED);
     this.orders.clear();
     this.idempotency.clear();
+    this.transitions.clear();
+    this.menuAudit.length = 0;
   }
 }
 
@@ -145,10 +171,12 @@ export class MockProvider implements OrderingProvider {
     input: CreateOrderInput,
     idempotencyKey: string
   ): Promise<ProviderResult<Order>> {
-    const existing = await this.repo.getIdempotentOrder(idempotencyKey);
-    if (existing) {
-      return { ok: true, data: existing, statusCode: 200 };
-    }
+    const submission = CreateOrderInput.safeParse(input);
+    const key = IdempotencyKey.safeParse(idempotencyKey);
+    if (!submission.success || !key.success) return { ok: false, code: "VALIDATION" };
+    input = submission.data;
+    const replay = await this.repo.replay(key.data, input);
+    if (replay) return replay;
 
     const [menu, store] = await Promise.all([this.repo.getMenu(), this.repo.getStore()]);
     const priced = calculateOrderPricing({
@@ -156,7 +184,8 @@ export class MockProvider implements OrderingProvider {
       menuItems: menu.items,
       store,
       mode: input.mode,
-      sectorId: input.address?.sector,
+      sectorId: input.mode === "delivery" ? input.address.sector : undefined,
+      deliveryFeeSeen: input.mode === "delivery" ? input.deliveryFeeSeen : undefined,
       checkPriceChanges: true,
     });
 
@@ -168,29 +197,24 @@ export class MockProvider implements OrderingProvider {
     const id = crypto.randomBytes(9).toString("base64url");
     const shortNum = crypto.randomInt(1000, 9999);
 
-    const order: Order = {
+    const order = Order.parse({
       id,
       code: `BC-${shortNum}`,
       mode: input.mode,
       lines: priced.lines,
       contact: input.contact,
-      address: input.address,
+      orderNote: input.orderNote,
+      ...(input.mode === "delivery" ? { address: input.address } : {}),
       paymentMethod: input.paymentMethod,
       locale: input.locale,
       status: "received",
       statusHistory: [{ status: "received", at: now, by: "customer" }],
       pricing: priced.pricing,
-      etaMinutes:
-        input.mode === "delivery"
-          ? store.defaultEtaDelivery
-          : store.defaultEtaTakeaway,
+      etaMinutes: input.mode === "delivery" ? store.defaultEtaDelivery : null,
       createdAt: now,
-    };
+    });
 
-    await this.repo.saveOrder(order);
-    await this.repo.saveIdempotentOrder(idempotencyKey, order);
-
-    return { ok: true, data: order, statusCode: 201 };
+    return this.repo.insertOnce(key.data, input, order);
   }
 
   async getOrder(orderId: string): Promise<Order | null> {
@@ -233,8 +257,7 @@ export class MockProvider implements OrderingProvider {
       ],
     };
 
-    await this.repo.saveOrder(updated);
-    return { ok: true, data: updated };
+    return this.repo.updateOrder(updated, order.status);
   }
 
   async listOrders(filter?: { status?: OrderStatus; q?: string }): Promise<Order[]> {
@@ -251,16 +274,45 @@ export class MockProvider implements OrderingProvider {
     });
   }
 
+  async transitionOnce(orderId: string, update: StatusUpdate, key: string): Promise<ProviderResult<Order>> {
+    const now = Date.now();
+    const cache = this.repo.transitions;
+    for (const [id, entry] of cache) {
+      if (entry.expires > now) break;
+      cache.delete(id);
+    }
+    const prior = cache.get(key);
+    if (prior) {
+      if (prior.orderId !== orderId || !isDeepStrictEqual(prior.update, update)) {
+        return { ok: false, code: "CONFLICT" } as const;
+      }
+      return structuredClone(await prior.result);
+    }
+    // Register the in-flight work before yielding, including for concurrent retries.
+    const result = this.updateOrderStatusByStaff(orderId, update.status, update.reason, update);
+    cache.set(key, { orderId, update, result, expires: now + 86_400_000 });
+    try {
+      return structuredClone(await result);
+    } catch (error) {
+      cache.delete(key);
+      throw error;
+    }
+  }
+
   async updateOrderStatusByStaff(
     orderId: string,
     nextStatus: OrderStatus,
-    reason?: string
+    reason?: string,
+    options?: Pick<StatusUpdate, "expectedStatus" | "etaMinutes">
   ): Promise<ProviderResult<Order>> {
     const order = await this.repo.getOrder(orderId);
     if (!order) {
       return { ok: false, code: "NOT_FOUND" };
     }
 
+    if (options?.expectedStatus && options.expectedStatus !== order.status) {
+      return { ok: false, code: "CONFLICT" };
+    }
     const check = canTransitionOrderStatus({
       from: order.status,
       to: nextStatus,
@@ -275,6 +327,7 @@ export class MockProvider implements OrderingProvider {
 
     const updated: Order = {
       ...order,
+      ...(options?.etaMinutes ? { etaMinutes: options.etaMinutes } : {}),
       status: nextStatus,
       ...(nextStatus === "cancelled" && reason ? { cancelReason: reason.trim() } : {}),
       statusHistory: [
@@ -288,35 +341,43 @@ export class MockProvider implements OrderingProvider {
       ],
     };
 
-    await this.repo.saveOrder(updated);
-    return { ok: true, data: updated };
+    return this.repo.updateOrder(updated, order.status);
   }
 
   async setItemAvailability(
     itemId: string,
     available: boolean
   ): Promise<ProviderResult<MenuItem>> {
-    const menu = await this.repo.getMenu();
-    const item = menu.items.find((i) => i.id === itemId);
-    if (!item) {
-      return { ok: false, code: "NOT_FOUND", details: { itemId } };
-    }
-    const updated: MenuItem = { ...item, available };
-    await this.repo.saveMenuItem(updated);
-    return { ok: true, data: updated };
+    return this.changeItem(itemId, { available }, "counter");
   }
 
-  async updateStore(store: Store): Promise<Store> {
-    return this.repo.saveStore(store);
+  async changeItem(itemId: string, change: ItemUpdate, actor: StaffRole, expected?: string): Promise<ProviderResult<MenuItem>> {
+    const item = (await this.repo.getMenu()).items.find(i => i.id === itemId);
+    if (!item) return { ok: false, code: "NOT_FOUND" };
+    if (item.priceTBC) {
+      return { ok: false, code: "VALIDATION", details: { itemId, reason: "price_tbc" } };
+    }
+    if (change.basePrice !== undefined && actor !== "manager") return { ok: false, code: "UNAUTHORIZED" };
+    const next = { ...item, ...change };
+    const saved = await this.repo.saveMenuItem(next, expected ?? itemRevision(item));
+    if (!saved) return { ok: false, code: "CONFLICT" };
+    const audit = this.repo.menuAudit;
+    audit.push({
+      actor, itemId, at: new Date().toISOString(),
+      before: { available: item.available, basePrice: item.basePrice },
+      after: { available: next.available, basePrice: next.basePrice },
+    });
+    if (audit.length > 500) audit.shift();
+    return { ok: true, data: next };
+  }
+
+  async updateStore(store: Store, expected?: string): Promise<Store | null> {
+    return this.repo.saveStore(store, expected);
   }
 }
 
 export function toPublicOrder(order: Order): PublicOrder {
-  const { contact, address: _address, ...rest } = order;
-  return {
-    ...rest,
-    contactName: contact.name,
-  };
+  return PublicOrder.parse(order);
 }
 
 const globalForProvider = globalThis as unknown as {
