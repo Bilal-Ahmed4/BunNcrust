@@ -14,7 +14,7 @@ The expanded catalog makes the menu and stock list more realistic. The category 
 
 ## Hosted storage
 
-The original production key `bnc:v1:bunncrust-main` had a fixed expiry on 21 December at 12:23 PKT. On 20 December the Upstash connector verified the existing key, then extended its expiry to **1 February 2027 at 00:00 PKT** (`EXPIREAT` returned 1 and the subsequent TTL was 3,647,821 seconds). The byte length remained 9,395; the three existing orders were preserved. No reset, token changes, or new resources. Keep research exports private and date retention according to consent; the long-lived demonstration key is for synthetic demo orders. Fresh seeds still default to one day, with `DEMO_TTL_SECONDS` available to explicitly choose 1–60 days. Repeated seeds and resets do not extend expiry. The catalog expansion needs a source deployment and a non-destructive existing-key update; do not reset the hosted namespace to apply it.
+The original production key `bnc:v1:bunncrust-main` had a fixed expiry on 21 December at 12:23 PKT. On 20 December the Upstash connector verified the existing key, then extended its expiry to **1 February 2027 at 00:00 PKT** (`EXPIREAT` returned 1 and the subsequent TTL was 3,647,821 seconds). The byte length remained 9,395; the three existing orders were preserved. No reset, token changes, or new resources. Keep research exports private and date retention according to consent; the long-lived demonstration key is for synthetic demo orders. Fresh seeds still default to one day, with `DEMO_TTL_SECONDS` available to explicitly choose 1–60 days. Repeated seeds and resets do not extend expiry. The catalog expansion was deployed and applied without resetting the namespace (see below).
 
 ## Local verification
 
@@ -23,9 +23,22 @@ The original production key `bnc:v1:bunncrust-main` had a fixed expiry on 21 Dec
 - Two isolated production Next processes backed by disposable Redis passed concurrent order replay, staff transition, redaction, stock/price races, study event deduplication and reset. Full local Chrome checks passed: 58 customer (including actual size prices), 14 staff, 14 facilitator, 6 polish, 4 recovery samples.
 - After the compact menu disclosure change, production build, 106 tests, 248 matched EN/UR translation keys, 60 contrast token pairs, and both built locale checks passed again. `npm run check-catalog` passed eight focused real Chrome samples across EN and UR: compact menu, expanded delivery details, 320px/150% menu, and captured size choice at 320px/150%. Product photo loading was observed. No real participant, physical-device or hosted write test is claimed.
 
+## Production deployment and catalog refresh
+
+- Commit `2360f6b2cdc4164952d7f3d9219f61a14f20aa58` was pushed only to `Bilal-Ahmed4/BunNcrust` main. [Vercel deployment](https://vercel.com/bilal-ahmed4s-projects/bun-n-crust/Bd6ib7628WLXzn6ndZyRUUKomFnb) reported success via GitHub status. [CI run 50634313782](https://github.com/Bilal-Ahmed4/BunNcrust/actions/runs/50634313782) passed unit tests, build, performance and warmed offline search, shared Redis concurrency, staff/facilitator and the gallery. It failed in the polish browser check because two information links now match the same selector. The correction intentionally opens the delivery disclosure and chooses its unique information link. The focused catalog accessibility suite is now part of the isolated shared browser checks. On resumption the corrected `check-polish` passed 6/6 and `check-catalog` passed 8/8 on an isolated local production process; typecheck, lint and diff hygiene passed.
+- The hosted Redis catalog-only update verified the original seven-item catalog and absence of a study or staff menu edits. The atomic write preserved every other snapshot byte, three orders and the expiration (`KEEPTTL`), and readback matched the source JSON exactly. Follow-up read confirmed 20 categories, 76 entries, three orders, no active study and a remaining TTL of 3,632,442 seconds. No reset, resource creation or credentials change.
+- Fresh hosted HTTPS page and full order journey still require verification from an actual browser/device. Prior direct hosted access was blocked; the browser inventory on resumption contained no available tabs or browsers. This is a verified deployment and storage update, not a completed live-device rehearsal.
+
+## Instructor rehearsal (6–8 minutes)
+
+1. Show the demo notice, search Cheese Crust Pizza and select Regular/Large/Extra Large (Rs 1,450/2,050/3,050). Add a drink and demonstrate Undo. Choose takeaway or delivery, use synthetic contact details, show the review and place one mock order.
+2. On a second device sign in privately to the staff console, find the new code and advance confirmed → preparing → ready. Show the phone tracker update and read the estimate. Keep private tracking links and credentials off recordings.
+3. Show Urdu, 150% text size, high contrast, pinch zoom and a warmed offline menu. Relate the design choices to the baseline and genuine earlier Maze feedback.
+4. Show facilitator task timing and export with a synthetic rehearsal code separately from any real study. Do not reset an active shared rehearsal or study; preserve authorized exports privately.
+
 ## Acceptance remaining
 
-- Local synthetic browser and cross-process verification passed. Publish the verified source and apply a non-destructive hosted catalog refresh.
+- Expanded source published and hosted catalog refreshed; close the corrected CI run before tagging a tested release.
 - Verify the hosted production revision and catalog after deployment, including the full HTTPS customer-to-staff journey and physical devices (Wi-Fi/mobile data, print, TalkBack).
 - Obtain owner menu/photos, missing size and modifier information, current delivery rules and Urdu review.
 - Preserve actual P1 and Maze records and existing version-specific limitations. Complete separate real P5 sessions before reporting metrics. Final slides, report and fallback video remain open.

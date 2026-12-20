@@ -122,7 +122,7 @@ with tempfile.TemporaryDirectory() as directory, contextlib.ExitStack() as stack
     env["DEMO_A"], env["DEMO_B"] = server(stack), server(stack)
     check("node", "--import", "tsx", "scripts/check-shared.ts")
     if "--browsers" in sys.argv:
-        for suite in ("check-study", "check-staff", "check-polish", "check-recovery", "check-customer"):
+        for suite in ("check-study", "check-staff", "check-polish", "check-recovery", "check-customer", "check-catalog"):
             check("npm", "run", suite)
     check("npm", "run", "demo:reset", "--", env["DEMO_NAMESPACE"])
     check("node", "--import", "tsx", "scripts/check-shared.ts", "after-reset")

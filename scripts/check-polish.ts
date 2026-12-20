@@ -21,7 +21,10 @@ async function run() {
       await initialStore;
       await p.waitForSelector("html[data-theme]");
       await p.evaluate(async () => { await document.fonts.ready; });
-      await p.locator('a[href$="/info"]').click();
+      const details = p.locator(".menu-details");
+      await details.locator("summary").click();
+      assert.equal(await details.locator('a[href$="/info"]:visible').count(), 1);
+      await details.locator('a[href$="/info"]').click();
       await p.waitForURL(base + "/info");
       await p.getByRole("heading",{name:t.shop.dataTitle}).waitFor();
       await inspect(p,locale+"/info");
