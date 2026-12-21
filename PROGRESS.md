@@ -1,14 +1,14 @@
 # Bun N Crust HCI Project — Progress Tracker
 
 **Current Phase:** P4 Gate E approved on 2026-12-20. Gate F is in progress.
-**Last Updated:** 2026-12-20
+**Last Updated:** 2026-12-21
 **Repository:** [Bilal-Ahmed4/BunNcrust](https://github.com/Bilal-Ahmed4/BunNcrust)
 
 ## Authentic catalog completion · 2026-12-20
 
 - User asked to complete authentic photography; all 84 matching original visible storefront product assets and official branch logo retrieved from recorded public image references. [Catalog provenance](docs/04-implementation/catalog-assets.md). The 84 image assets include original promotional graphics. Three contact footers cropped. No research evidence or private API requests.
 - Full captured 84-item/21-category catalog, 77 priced and seven inquiry-only. Added verified Deal For 2 included flavour choices and clarified archived promotional price provenance. Photos and logo now local, larger thumbnails and improved mobile image layout. Owner confirmation of remaining options/delivery settings and native Urdu review remain open.
-- Local check:all passed 107 tests, 84 validated image files, 248 EN/UR keys and 60 contrast pairs; production build 29 pages, built locales and 10 focused Chrome samples passed. Deployment pending; no hosted reset.
+- Local check:all passed 107 tests, 84 validated image files, 248 EN/UR keys and 60 contrast pairs; production build 29 pages, built locales and 10 focused Chrome samples passed. Revision `4207503` deployed successfully. The hosted catalog was updated without resetting orders, study state or TTL; exact readback confirms 84 items and three existing orders preserved. Expiry remains 1 February 2027 00:00 PKT. [CI 50663062762](https://github.com/Bilal-Ahmed4/BunNcrust/actions/runs/50663062762) passed all 107 tests, 150 browser checks (106 shared + 44 gallery), two-process Redis/reset, performance and offline checks. [Dated verification](docs/04-implementation/checks-catalog-assets-2026-12-20.json). Actual hosted journeys and real-device rehearsal remain pending.
 
 ## Demo readiness refresh · 2026-12-20
 
